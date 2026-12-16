@@ -42,7 +42,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/test_runner/plugin.cfg")
+enabled=PackedStringArray("res://addons/test_runner/plugin.cfg", "res://addons/universe98_tools/plugin.cfg")
 
 [rendering]
 

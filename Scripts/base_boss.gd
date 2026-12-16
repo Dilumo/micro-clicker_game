@@ -16,6 +16,11 @@ extends TextureRect
 @export var stop_interval_min: float = 5.0
 @export var stop_interval_max: float = 10.0
 @export var sound: Node
+## Falas por categoria (Data/boss/lines.tres); edite no dock "Universe 98" do editor
+@export var lines: BossLines
+## Categoria usada nos trancos aleatórios
+@export var idle_category := "idle"
+## Reserva, se não houver recurso de falas
 @export var messages: Array[String] = []
 ## Fração do menor lado da tela que o olho ocupa
 @export var eye_fill: float = 0.82
@@ -83,7 +88,10 @@ func trigger_pause() -> void:
 	_next_pause = randf_range(stop_interval_min, stop_interval_max)
 	iris.position = _iris_rest
 	Sfx.play(sound)
-	if messages.size() > 0:
-		EventBus.notify.emit("The Boss", messages[randi() % messages.size()], "boss")
+	var line := lines.pick(idle_category) if lines else ""
+	if line.is_empty() and messages.size() > 0:
+		line = messages[randi() % messages.size()]
+	if not line.is_empty():
+		EventBus.notify.emit("The Boss", line, "boss")
 	await get_tree().create_timer(shake_duration + 0.5).timeout
 	_paused = false

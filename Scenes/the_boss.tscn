@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://brh6y7wx3e5o6"]
+[gd_scene load_steps=6 format=3 uid="uid://brh6y7wx3e5o6"]
 
 [ext_resource type="Texture2D" uid="uid://yjywn6wt1sjg" path="res://Assets/Sprites/the_boss/base.png" id="4_k0gsf"]
 [ext_resource type="Texture2D" uid="uid://ctqla7ldxkv1f" path="res://Assets/Sprites/the_boss/eye_ball.png" id="5_5kgme"]
 [ext_resource type="Script" path="res://Scripts/base_boss.gd" id="5_uvf53"]
+[ext_resource type="Resource" path="res://Data/boss/lines.tres" id="6_lines"]
 [ext_resource type="AudioStream" uid="uid://5h0rwmvlhvvn" path="res://Assets/Sounds/the_boss/tectecturin.wav" id="7_ahu8p"]
 
 [node name="TheBoss" type="Control"]
@@ -38,7 +39,7 @@ iris = NodePath("eye_ball")
 stop_interval_min = 30.0
 stop_interval_max = 300.0
 sound = NodePath("../../talking")
-messages = Array[String](["Did you know I have a secret plan to dominate the universe? But shhh... it's a secret. For now.", "Clicking is like meditating. It's a way to find inner peace... or to make me happy. Both.", "The universe is a big puzzle, and each click is a piece. And I'm the architect.", "You know, I've tried teaching others to click, but they're too slow. You're special.", "Clicking is like making art. And I'm the Picasso of clicking.", "Life is short, but clicking is eternal.", "Have you ever stopped to think about the power you have in your hands? Literally.", "I'm your spiritual guide, but I'm also your boss. Click!", "The universe is a big stage, and you're the main actor. But I'm the director.", "Clicking is like exercising for the brain. Or for the fingers. Or for the soul.", "You're tired? Me too. But the universe doesn't stop because of me.", "Clicking is like breathing. You can't live without it.", "You are the chosen one. Or at least, that's what I want you to think."])
+lines = ExtResource("6_lines")
 
 [node name="eye_ball" type="TextureRect" parent="screen/base_boss"]
 layout_mode = 0
