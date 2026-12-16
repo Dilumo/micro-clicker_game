@@ -28,12 +28,12 @@ extends TextureRect
 @export var eye_fill: float = 0.82
 
 const MOOD_LOOK := {
-	"sleeping": {"iris": Color(0.55, 0.7, 0.65), "pupil": 0.42, "open": 0.12, "float": 0.7, "tremor": 0.0, "blink": 0.0},
-	"curious": {"iris": Color(1, 1, 1), "pupil": 0.48, "open": 1.0, "float": 2.0, "tremor": 0.0, "blink": 4.5},
-	"satisfied": {"iris": Color(0.75, 1.35, 0.8), "pupil": 0.56, "open": 0.8, "float": 1.4, "tremor": 0.0, "blink": 6.0},
-	"impatient": {"iris": Color(1.35, 1.15, 0.45), "pupil": 0.4, "open": 1.0, "float": 3.5, "tremor": 0.6, "blink": 1.6},
-	"furious": {"iris": Color(1.7, 0.35, 0.35), "pupil": 0.32, "open": 0.7, "float": 5.0, "tremor": 1.8, "blink": 0.0},
-	"revelation": {"iris": Color(1.45, 0.6, 1.55), "pupil": 0.64, "open": 1.08, "float": 1.0, "tremor": 0.3, "blink": 0.0},
+	"sleeping": {"iris": Color(0.55, 0.7, 0.65), "pupil": 0.42, "lid": 0.82, "low": 0.1, "float": 0.7, "tremor": 0.0, "blink": 0.0},
+	"curious": {"iris": Color(1, 1, 1), "pupil": 0.48, "lid": 0.0, "low": 0.0, "float": 2.0, "tremor": 0.0, "blink": 4.5},
+	"satisfied": {"iris": Color(0.75, 1.35, 0.8), "pupil": 0.56, "lid": 0.22, "low": 0.12, "float": 1.4, "tremor": 0.0, "blink": 6.0},
+	"impatient": {"iris": Color(1.35, 1.15, 0.45), "pupil": 0.4, "lid": 0.1, "low": 0.0, "float": 3.5, "tremor": 0.6, "blink": 1.6},
+	"furious": {"iris": Color(1.7, 0.35, 0.35), "pupil": 0.32, "lid": 0.38, "low": 0.22, "float": 5.0, "tremor": 1.8, "blink": 0.0},
+	"revelation": {"iris": Color(1.45, 0.6, 1.55), "pupil": 0.64, "lid": 0.0, "low": 0.0, "float": 1.0, "tremor": 0.3, "blink": 0.0},
 }
 
 var _float_offset: float = randf() * TAU
@@ -48,6 +48,20 @@ var _tremor := 0.0
 var _look_tween: Tween
 var _blink_timer: Timer
 
+## Pálpebras desenhadas por cima do olho (0 = aberta, 1 = fechada). O olho continua redondo;
+## antes ele era achatado (scale.y) e virava um disco.
+const LID_COLOR := Color("1c3327")
+const LID_EDGE := Color("0b140f")
+var _lid: Control
+var lid_top := 0.0:
+	set(v):
+		lid_top = v
+		if _lid: _lid.queue_redraw()
+var lid_bottom := 0.0:
+	set(v):
+		lid_bottom = v
+		if _lid: _lid.queue_redraw()
+
 
 func _ready() -> void:
 	_next_pause = randf_range(stop_interval_min, stop_interval_max)
@@ -55,6 +69,12 @@ func _ready() -> void:
 	_blink_timer.one_shot = true
 	_blink_timer.timeout.connect(_blink)
 	add_child(_blink_timer)
+	_lid = Control.new()
+	_lid.name = "Lids"
+	_lid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lid.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_lid.draw.connect(_draw_lids)
+	eye_base.add_child(_lid)
 	EventBus.boss_mood_changed.connect(func(new_mood: String, _old: String) -> void: set_mood(new_mood))
 	var holder := get_parent() as Control
 	if holder:
@@ -99,8 +119,47 @@ func set_mood(new_mood: String) -> void:
 		_look_tween.kill()
 	_look_tween = create_tween().set_parallel()
 	_look_tween.tween_property(iris, "self_modulate", look.iris, 0.4)
-	_look_tween.tween_property(eye_base, "scale:y", look.open, 0.35).set_trans(Tween.TRANS_BACK)
+	_look_tween.tween_property(self, "lid_top", look.lid, 0.35).set_trans(Tween.TRANS_BACK)
+	_look_tween.tween_property(self, "lid_bottom", look.low, 0.35)
 	_schedule_blink()
+
+
+func _draw_lids() -> void:
+	var sz := _lid.size
+	var c := sz / 2.0
+	var r := minf(sz.x, sz.y) * 0.47
+	if lid_top > 0.001:
+		_draw_lid(c, r, lid_top, true)
+	if lid_bottom > 0.001:
+		_draw_lid(c, r, lid_bottom, false)
+
+
+## Uma pálpebra: o pedaço do círculo do olho entre a borda dele e uma linha curva.
+func _draw_lid(c: Vector2, r: float, amount: float, top: bool) -> void:
+	var dir := 1.0 if top else -1.0
+	var k := clampf(amount, 0.0, 1.0)
+	var edge_y := c.y - dir * r + dir * 2.0 * r * k
+	var sag := r * 0.22 * sin(PI * k) * dir  # a borda da pálpebra é curva
+	var circle := PackedVector2Array()
+	for i in 48:
+		var a := TAU * i / 48.0
+		circle.append(c + Vector2(cos(a), sin(a)) * r)
+	var edge := PackedVector2Array()
+	for i in 17:
+		var t := i / 16.0
+		edge.append(Vector2(c.x - r - 2.0 + (2.0 * r + 4.0) * t, edge_y + sag * sin(PI * t)))
+	var region := PackedVector2Array([Vector2(c.x - r - 2.0, c.y - dir * (r + 4.0)), Vector2(c.x + r + 2.0, c.y - dir * (r + 4.0))])
+	for i in range(edge.size() - 1, -1, -1):
+		region.append(edge[i])
+	for poly in Geometry2D.intersect_polygons(circle, region):
+		_lid.draw_colored_polygon(poly, LID_COLOR)
+	# Linha dos cílios só dentro do olho
+	var lash := PackedVector2Array()
+	for p in edge:
+		if p.distance_to(c) <= r:
+			lash.append(p)
+	if lash.size() >= 2:
+		_lid.draw_polyline(lash, LID_EDGE, maxf(2.0, r * 0.06), true)
 
 
 func _schedule_blink() -> void:
@@ -112,11 +171,11 @@ func _schedule_blink() -> void:
 
 
 func _blink() -> void:
-	var open: float = MOOD_LOOK.get(mood, MOOD_LOOK.curious).open
+	var open: float = MOOD_LOOK.get(mood, MOOD_LOOK.curious).lid
 	if not (_look_tween and _look_tween.is_running()):
 		var t := create_tween()
-		t.tween_property(eye_base, "scale:y", 0.08, 0.06)
-		t.tween_property(eye_base, "scale:y", open, 0.09)
+		t.tween_property(self, "lid_top", 1.0, 0.06)
+		t.tween_property(self, "lid_top", open, 0.09)
 	_schedule_blink()
 
 
