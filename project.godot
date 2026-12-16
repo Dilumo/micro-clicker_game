@@ -28,6 +28,7 @@ GlobalUpgrades="*res://Scripts/global/GlobalUpgrades.gd"
 NotificationSystem="*res://Scripts/global/NotificationSystem.gd"
 TestReport="*res://Scripts/debug/test_report.gd"
 InputReplay="*res://Scripts/debug/input_replay.gd"
+DataCheck="*res://Scripts/debug/data_check.gd"
 
 [display]
 
