@@ -6,6 +6,7 @@ extends ColorRect
 
 
 func _ready() -> void:
+	add_to_group("screen_noise")
 	if disable_on_mobile and is_mobile():
 		visible = false
 

@@ -56,6 +56,11 @@ func _ready() -> void:
 	for child in windows_root.get_children():
 		if child is Win98Window:
 			_register(child)
+	# Janelas postas depois (ex.: por outro módulo) também entram
+	windows_root.child_entered_tree.connect(func(child: Node) -> void:
+		if child is Win98Window and not child in _windows:
+			_register.call_deferred(child)
+			_layout.call_deferred())
 	EventBus.points_changed.connect(_on_points_changed)
 	EventBus.reset_points_changed.connect(_on_reset_points_changed)
 	_on_points_changed(GameState.points_bar)
@@ -103,6 +108,8 @@ func _register(w: Win98Window) -> void:
 	_menu_list.add_child(item)
 	_menu_list.move_child(item, _menu_items.size())
 	_menu_items[w] = item
+	if w.program:
+		w.minimize()
 
 
 func _check_empty(window_id: int) -> void:
@@ -135,7 +142,7 @@ func _first_window() -> Win98Window:
 	if is_instance_valid(start_window) and start_window in _windows:
 		return start_window
 	for w in _windows:
-		if w.compact_dock == "none":
+		if w.compact_dock == "none" and not w.program:
 			return w
 	return _windows[0] if _windows.size() > 0 else null
 
@@ -151,6 +158,8 @@ func _on_window_activated(w: Win98Window) -> void:
 
 
 func _on_window_minimized(w: Win98Window, minimized: bool) -> void:
+	if w.program and not minimized:
+		EventBus.program_opened.emit(String(w.name))
 	if minimized and w == _active:
 		_active = null
 		w.set_active(false)
@@ -180,7 +189,24 @@ func _refresh_task_buttons() -> void:
 	for w in _task_buttons:
 		var b: Button = _task_buttons[w]
 		b.set_pressed_no_signal(w == _active and not w.is_minimized)
-		b.visible = not (compact and w.compact_dock != "none")
+		b.visible = not (compact and w.compact_dock != "none") and not (w.program and w.is_minimized)
+	_fit_task_buttons()
+
+
+## Na mesa os botões têm 160 px, mas encolhem para a bandeja não sair da tela.
+func _fit_task_buttons() -> void:
+	if compact or _taskbar == null:
+		return
+	var shown := 0
+	for w in _task_buttons:
+		if _task_buttons[w].visible:
+			shown += 1
+	if shown == 0:
+		return
+	var free := size.x - _start_button.size.x - _tray.get_combined_minimum_size().x - 16 - shown * 4
+	var width := clampf(floorf(free / shown), 48.0, 160.0)
+	for w in _task_buttons:
+		_task_buttons[w].custom_minimum_size.x = width
 
 
 # Clique em qualquer ponto de uma janela (mesmo num botão dentro dela) a traz para a frente
@@ -241,7 +267,8 @@ func _layout_desktop() -> void:
 	var offset := ((area - DESIGN_AREA) / 2.0).max(Vector2.ZERO).floor()
 	for w in _windows:
 		w.place(Rect2(w.desktop_rect.position + offset, w.desktop_rect.size))
-		w.restore()
+		if not w.program:
+			w.restore()
 	if _active:
 		_active.activate()
 
@@ -275,7 +302,7 @@ func _layout_compact() -> void:
 		if w != dock:
 			w.place(main)
 	# Uma janela principal por vez
-	var shown := _active if (_active and _active != dock) else _first_window()
+	var shown := _active if (_active and _active != dock and not _active.is_minimized) else _first_window()
 	for w in _windows:
 		if w != dock and w != shown:
 			w.minimize()

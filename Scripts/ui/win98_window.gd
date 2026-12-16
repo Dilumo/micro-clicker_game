@@ -23,6 +23,9 @@ signal minimized_changed(window: Win98Window, is_minimized: bool)
 @export var min_window_size := Vector2(180, 110)
 ## No modo compacto, fica presa numa faixa ("top" ou "left") em vez de disputar a tela
 @export_enum("none", "side") var compact_dock := "none"
+## Programa: começa fechado, abre pelo menu Iniciar, tem botão de fechar e só aparece na
+## barra de tarefas enquanto aberto
+@export var program := false
 
 const FRAME := 3
 const TITLE_H := 24
@@ -125,6 +128,8 @@ func _build_title_bar() -> void:
 	row.add_child(_buttons)
 	_buttons.add_child(_make_caption_button("min", minimize))
 	_buttons.add_child(_make_caption_button("max", toggle_maximized))
+	if program:
+		_buttons.add_child(_make_caption_button("close", minimize))
 
 
 func _make_caption_button(glyph: String, action: Callable) -> Button:
@@ -149,6 +154,9 @@ func _draw_glyph(b: Button, glyph: String) -> void:
 		"max":
 			b.draw_rect(Rect2(c.x - 5, c.y - 5, 10, 9), Color.BLACK, false, 1.0)
 			b.draw_rect(Rect2(c.x - 5, c.y - 5, 10, 2), Color.BLACK)
+		"close":
+			b.draw_line(c + Vector2(-4, -4), c + Vector2(4, 4), Color.BLACK, 2.0)
+			b.draw_line(c + Vector2(4, -4), c + Vector2(-4, 4), Color.BLACK, 2.0)
 
 
 func _draw_title_bar() -> void:

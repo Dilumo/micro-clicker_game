@@ -55,3 +55,9 @@ signal main_bar_lock_requested(seconds: float)
 signal process_state_changed(key: String, effect: String, halted: bool)
 ## Estabilidade baixa: aviso antes de parar
 signal process_unstable(key: String)
+
+# --- Programas -----------------------------------------------------------
+## Um programa da área de trabalho foi aberto (id = nome da janela, ex.: WinRecycleBin)
+signal program_opened(program_id: String)
+## Um arquivo da Lixeira foi aberto
+signal lore_file_opened(file_name: String)

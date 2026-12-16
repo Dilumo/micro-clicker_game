@@ -1,0 +1,282 @@
+{
+  "descricao": "Programas da área de trabalho: liga o jogo (save de teste), confere que os programas começam fechados e aparecem no menu Iniciar, abre Stats (conta cliques), Recycle Bin (libera arquivos pelo progresso e abre dois), Control Panel (desliga a corrupção pelo checkbox), fecha tudo e abre a Lixeira no celular em pé. Atualize quando um programa mudar.",
+  "steps": [
+    {
+      "delete": "user://teste_save.json"
+    },
+    {
+      "set": [
+        "/root/SaveSystem",
+        "save_file_path",
+        "user://teste_save.json"
+      ]
+    },
+    {
+      "wait_node": "Center/PowerButton",
+      "timeout": 5
+    },
+    {
+      "shot": "00_boot_desligado"
+    },
+    {
+      "click": "Center/PowerButton"
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "wait_node": "Panel/PopupBar/Panel/btnClick",
+      "timeout": 30
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "02_intro"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnClick",
+      "times": 30,
+      "interval": 0.05
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "03_intro_cheia"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnDone"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "04_janela_de_erro"
+    },
+    {
+      "click": "Panel/bg_windowError/btnClickToNext"
+    },
+    {
+      "wait_node": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "timeout": 10
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "05_gameplay"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "10_menu_com_programas"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.2
+    },
+    {
+      "probe": "Desktop/Windows/WinStats",
+      "props": [
+        "is_minimized"
+      ]
+    },
+    {
+      "click": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "times": 12,
+      "interval": 0.05
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinStats"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "probe": "Desktop/Windows/WinStats/Statistics",
+      "props": [
+        "data"
+      ]
+    },
+    {
+      "shot": "11_estatisticas"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinStats",
+        "minimize"
+      ]
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "clicks",
+        3000
+      ]
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinRecycleBin"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinRecycleBin/RecycleBin",
+        "open_file",
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinRecycleBin/RecycleBin",
+        "open_file",
+        [
+          9
+        ]
+      ]
+    },
+    {
+      "wait": 0.4
+    },
+    {
+      "shot": "12_lixeira"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinRecycleBin",
+        "minimize"
+      ]
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinControlPanel"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "click": "Desktop/Windows/WinControlPanel/ControlPanel/Scroll/Column/check_corruption"
+    },
+    {
+      "wait": 0.2
+    },
+    {
+      "probe": "CorruptionFx",
+      "props": [
+        "enabled"
+      ]
+    },
+    {
+      "probe": "Desktop/Windows/WinControlPanel/ControlPanel",
+      "props": [
+        "settings"
+      ]
+    },
+    {
+      "shot": "13_painel_de_controle"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinControlPanel/ControlPanel",
+        "set_setting",
+        [
+          "corruption",
+          true
+        ]
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinControlPanel",
+        "minimize"
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "14_programas_fechados"
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "phone_portrait"
+        ]
+      ]
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinRecycleBin"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "15_lixeira_celular"
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "desktop"
+        ]
+      ]
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "call": [
+        "/root/SaveSystem",
+        "save_game",
+        [
+          true
+        ]
+      ]
+    },
+    {
+      "quit": true
+    }
+  ]
+}

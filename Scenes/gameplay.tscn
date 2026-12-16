@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://b3ge04g80mqff"]
+[gd_scene load_steps=25 format=3 uid="uid://b3ge04g80mqff"]
 
 [ext_resource type="Script" path="res://Scripts/gameplay.gd" id="1_6xbc0"]
 [ext_resource type="PackedScene" uid="uid://utbtoomda1pk" path="res://Scenes/popup_bar.tscn" id="1_afaap"]
@@ -20,6 +20,10 @@
 [ext_resource type="Texture2D" uid="uid://ctspcxbhbcjjt" path="res://Assets/Sprites/erro_icon.png" id="16_ierr"]
 [ext_resource type="Script" path="res://Scripts/fx/corruption_fx.gd" id="17_corr"]
 [ext_resource type="Script" path="res://Scripts/fx/process_effects.gd" id="18_proc"]
+[ext_resource type="Script" path="res://Scripts/programs/statistics.gd" id="19_stats"]
+[ext_resource type="Script" path="res://Scripts/programs/recycle_bin.gd" id="20_bin"]
+[ext_resource type="Script" path="res://Scripts/programs/control_panel.gd" id="21_panel"]
+[ext_resource type="Resource" path="res://Data/programs/recycle_bin.tres" id="22_lore"]
 
 [node name="Gameplay" type="Control" node_paths=PackedStringArray("audio_music")]
 layout_mode = 3
@@ -140,6 +144,46 @@ desktop_rect = Rect2(360, 10, 450, 336)
 
 [node name="PopupBar" parent="Desktop/Windows/WinSystem" instance=ExtResource("1_afaap")]
 layout_mode = 2
+
+[node name="WinStats" type="Container" parent="Desktop/Windows"]
+layout_mode = 0
+script = ExtResource("2_win")
+title = "STATS.EXE - Your Contribution"
+icon = ExtResource("15_iinfo")
+short_title = "Stats"
+desktop_rect = Rect2(380, 60, 400, 360)
+program = true
+
+[node name="Statistics" type="VBoxContainer" parent="Desktop/Windows/WinStats"]
+layout_mode = 2
+script = ExtResource("19_stats")
+
+[node name="WinRecycleBin" type="Container" parent="Desktop/Windows"]
+layout_mode = 0
+script = ExtResource("2_win")
+title = "Recycle Bin"
+icon = ExtResource("12_iwin")
+short_title = "Bin"
+desktop_rect = Rect2(300, 40, 520, 470)
+program = true
+
+[node name="RecycleBin" type="VBoxContainer" parent="Desktop/Windows/WinRecycleBin"]
+layout_mode = 2
+script = ExtResource("20_bin")
+files = ExtResource("22_lore")
+
+[node name="WinControlPanel" type="Container" parent="Desktop/Windows"]
+layout_mode = 0
+script = ExtResource("2_win")
+title = "Control Panel"
+icon = ExtResource("12_iwin")
+short_title = "Settings"
+desktop_rect = Rect2(400, 90, 380, 330)
+program = true
+
+[node name="ControlPanel" type="VBoxContainer" parent="Desktop/Windows/WinControlPanel"]
+layout_mode = 2
+script = ExtResource("21_panel")
 
 [node name="CorruptionFx" type="Node" parent="."]
 script = ExtResource("17_corr")
