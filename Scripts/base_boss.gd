@@ -55,6 +55,9 @@ var _blink_timer: Timer
 const LID_LIGHT := Color("5fa889")
 const LID_DARK := Color("1e4535")
 const LID_SHINE := Color(1, 1, 1, 0.45)
+## Estilo terminal: a pálpebra é feita de linhas de varredura (como um CRT de fósforo)
+const PHOSPHOR := Color("73d0a6")
+const SCAN_BG := Color("0f2119")
 var _lid: Control
 var lid_top := 0.0:
 	set(v):
@@ -78,6 +81,7 @@ func _ready() -> void:
 	_lid.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_lid.draw.connect(_draw_lids)
 	eye_base.add_child(_lid)
+	_add_scanlines.call_deferred()
 	EventBus.boss_mood_changed.connect(func(new_mood: String, _old: String) -> void: set_mood(new_mood))
 	var holder := get_parent() as Control
 	if holder:
@@ -127,7 +131,38 @@ func set_mood(new_mood: String) -> void:
 	_schedule_blink()
 
 
+## Linhas de varredura por cima da tela do Boss (desenho estático: só refaz ao redimensionar)
+func _add_scanlines() -> void:
+	var screen := get_parent() as Control
+	if screen == null or screen.has_node("Scanlines"):
+		return
+	var lines := Control.new()
+	lines.name = "Scanlines"
+	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lines.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lines.draw.connect(func() -> void:
+		var y := 0.0
+		while y < lines.size.y:
+			lines.draw_rect(Rect2(0, y, lines.size.x, 1), Color(0, 0, 0, 0.28))
+			y += 3.0)
+	lines.resized.connect(lines.queue_redraw)
+	screen.add_child(lines)
+
+
 func _draw_lids() -> void:
+	draw_lids_on(_lid)
+
+
+## Desenha as pálpebras atuais em outro Control do tamanho do olho (público: os fantasmas
+## do BossDreamFx usam para copiar o olho).
+func draw_lids_on(canvas: Control) -> void:
+	var prev := _lid
+	_lid = canvas
+	_draw_lids_impl()
+	_lid = prev
+
+
+func _draw_lids_impl() -> void:
 	var sz := _lid.size
 	var c := sz / 2.0
 	var r := minf(sz.x, sz.y) * 0.47
@@ -137,55 +172,25 @@ func _draw_lids() -> void:
 		_draw_lid(c, r, lid_bottom, false)
 
 
-## Uma pálpebra: o pedaço do círculo do olho entre a borda dele e uma linha curva.
+## Uma pálpebra em linhas de varredura: cada linha é um retângulo cortado no círculo do
+## olho, em degraus (como pixels de um CRT). A linha da borda acende em fósforo verde.
 func _draw_lid(c: Vector2, r: float, amount: float, top: bool) -> void:
-	var dir := 1.0 if top else -1.0
 	var k := clampf(amount, 0.0, 1.0)
-	var edge_y := c.y - dir * r + dir * 2.0 * r * k
-	var sag := r * 0.22 * sin(PI * k) * dir  # a borda da pálpebra é curva
-	var circle := PackedVector2Array()
-	for i in 48:
-		var a := TAU * i / 48.0
-		circle.append(c + Vector2(cos(a), sin(a)) * r)
-	var edge := PackedVector2Array()
-	for i in 17:
-		var t := i / 16.0
-		edge.append(Vector2(c.x - r - 2.0 + (2.0 * r + 4.0) * t, edge_y + sag * sin(PI * t)))
-	var region := PackedVector2Array([Vector2(c.x - r - 2.0, c.y - dir * (r + 4.0)), Vector2(c.x + r + 2.0, c.y - dir * (r + 4.0))])
-	for i in range(edge.size() - 1, -1, -1):
-		region.append(edge[i])
-	# Pálpebra: gradiente do lado de fora (claro) para a borda (escuro), como uma superfície
-	# curva iluminada de cima
-	var far_y := c.y - dir * r
-	for poly in Geometry2D.intersect_polygons(circle, region):
-		var cols := PackedColorArray()
-		for p in poly:
-			var t := clampf(absf(p.y - far_y) / maxf(absf(edge_y - far_y), 1.0), 0.0, 1.0)
-			cols.append(LID_LIGHT.lerp(LID_DARK, t) if top else LID_DARK.lerp(LID_LIGHT, 0.35 * (1.0 - t)))
-		_lid.draw_polygon(poly, cols)
-	# Sombra suave que a pálpebra projeta no olho
-	var band := r * 0.22
-	var shade := PackedVector2Array()
-	for p in edge:
-		shade.append(p)
-	for i in range(edge.size() - 1, -1, -1):
-		shade.append(edge[i] + Vector2(0, dir * band))
-	for poly in Geometry2D.intersect_polygons(circle, shade):
-		var cols := PackedColorArray()
-		for p in poly:
-			var x_t := clampf((p.x - (c.x - r - 2.0)) / (2.0 * r + 4.0), 0.0, 1.0)
-			var e_y := edge_y + sag * sin(PI * x_t)
-			var d := clampf((p.y - e_y) * dir / band, 0.0, 1.0)
-			cols.append(Color(0.02, 0.12, 0.08, 0.38 * (1.0 - d)))
-		_lid.draw_polygon(poly, cols)
-	# Filete de brilho logo acima da borda (o reflexo de vidro do sprite)
-	var shine := PackedVector2Array()
-	for p in edge:
-		var q := p - Vector2(0, dir * maxf(2.0, r * 0.05))
-		if q.distance_to(c) <= r * 0.94:
-			shine.append(q)
-	if shine.size() >= 2 and top:
-		_lid.draw_polyline(shine, LID_SHINE, maxf(1.5, r * 0.035), true)
+	var row := maxf(2.0, roundf(r * 0.07))
+	var rows := int(ceil(2.0 * r * k / row))
+	for i in rows:
+		var y := (c.y - r + i * row) if top else (c.y + r - (i + 1) * row)
+		var mid := y + row / 2.0 - c.y
+		if absf(mid) >= r:
+			continue
+		var half := floorf(sqrt(r * r - mid * mid) / row) * row  # largura em degraus
+		var edge := i == rows - 1
+		var col := PHOSPHOR if edge else SCAN_BG.lerp(PHOSPHOR, 0.18 if i % 2 == 0 else 0.08)
+		_lid.draw_rect(Rect2(c.x - half, y, half * 2.0, row), col)
+		if edge:
+			# Brilho do fósforo vazando para a linha de baixo/cima
+			var glow_y := y + (row if top else -row)
+			_lid.draw_rect(Rect2(c.x - half, glow_y, half * 2.0, row), Color(PHOSPHOR, 0.22))
 
 
 func _schedule_blink() -> void:

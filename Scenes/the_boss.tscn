@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://brh6y7wx3e5o6"]
+[gd_scene load_steps=12 format=3 uid="uid://brh6y7wx3e5o6"]
 
 [ext_resource type="Texture2D" uid="uid://yjywn6wt1sjg" path="res://Assets/Sprites/the_boss/base.png" id="4_k0gsf"]
 [ext_resource type="Texture2D" uid="uid://ctqla7ldxkv1f" path="res://Assets/Sprites/the_boss/eye_ball.png" id="5_5kgme"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://Scripts/boss/boss_demands.gd" id="9_dem"]
 [ext_resource type="Resource" path="res://Data/boss/demands.tres" id="10_dlist"]
 [ext_resource type="Texture2D" uid="uid://ctspcxbhbcjjt" path="res://Assets/Sprites/erro_icon.png" id="11_err"]
+[ext_resource type="Script" path="res://Scripts/boss/boss_dream_fx.gd" id="12_dream"]
 [ext_resource type="AudioStream" uid="uid://5h0rwmvlhvvn" path="res://Assets/Sounds/the_boss/tectecturin.wav" id="7_ahu8p"]
 
 [node name="TheBoss" type="Control"]
@@ -65,3 +66,8 @@ script = ExtResource("9_dem")
 demands = ExtResource("10_dlist")
 error_icon = ExtResource("11_err")
 boss_icon = ExtResource("5_5kgme")
+
+[node name="DreamFx" type="Node" parent="." node_paths=PackedStringArray("eye", "screen")]
+script = ExtResource("12_dream")
+eye = NodePath("../screen/base_boss")
+screen = NodePath("../screen")
