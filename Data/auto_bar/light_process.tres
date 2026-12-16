@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AutoBarData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/resourses/autobar_data.gd" id="1_aiwb8"]
+
+[resource]
+script = ExtResource("1_aiwb8")
+key = "light_process"
+bar_name = "Light"
+bar_descripiton = "Photons don't push themselves. Someone has to keep the lamps of the cosmos on."
+sub_descriptions = Array[String](["Every star you see is a bill someone paid.", "Let there be light. Terms and conditions apply.", "Turning it off and on again is not a cosmological strategy."])
+base_speed = 4.0
+points_per_cycle = 3
+upgrade_cost = 60
+speed_increase = 0.9
+points_increase = 4
+max_progress = 100
+decay_time = 90.0
+repair_amount = 25.0
+halt_effect = "light"
+halt_message = "LIGHT.SYS stopped responding. The universe is now in power-saving mode."

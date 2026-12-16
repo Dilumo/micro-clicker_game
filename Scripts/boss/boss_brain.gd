@@ -56,6 +56,9 @@ func _ready() -> void:
 	EventBus.boss_demand_finished.connect(_on_demand_finished)
 	EventBus.auto_bar_requested.connect(func(_d: Resource) -> void: _event("event_first_process"))
 	EventBus.upgrade_bought.connect(func(_n: String, _l: int) -> void: _event("event_first_upgrade"))
+	EventBus.process_unstable.connect(func(_k: String) -> void: say("event_process_unstable"))
+	EventBus.process_state_changed.connect(func(_k: String, _e: String, halted: bool) -> void:
+		say("event_process_halted" if halted else "event_process_restored", true))
 	var timer := Timer.new()
 	timer.wait_time = TICK
 	timer.autostart = true

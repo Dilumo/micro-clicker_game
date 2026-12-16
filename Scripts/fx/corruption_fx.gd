@@ -19,9 +19,11 @@ const TINTS := [Color(1.0, 0.55, 0.9), Color(0.55, 1.0, 0.85), Color(0.75, 0.75,
 
 var level := 0.0
 var _timer: Timer
+var _bonus: Dictionary = {}  # origem -> nível extra (ex.: processo de entropia parado)
 
 
 func _ready() -> void:
+	add_to_group("corruption_fx")
 	_timer = Timer.new()
 	_timer.one_shot = true
 	_timer.timeout.connect(_on_tick)
@@ -33,7 +35,21 @@ func _ready() -> void:
 
 
 func _update_level() -> void:
-	level = clampf(GameState.clicks / clicks_for_max + GameState.reset_points * reboot_weight, 0.0, 1.0)
+	var extra := 0.0
+	for v in _bonus.values():
+		extra += float(v)
+	level = clampf(GameState.clicks / clicks_for_max + GameState.reset_points * reboot_weight + extra, 0.0, 1.0)
+
+
+## Soma um nível extra vindo de outra mecânica (0 tira). Público, para módulos opcionais.
+func set_bonus(source: String, amount: float) -> void:
+	if amount <= 0.0:
+		_bonus.erase(source)
+	else:
+		_bonus[source] = amount
+	_update_level()
+	if amount > 0.0:
+		_timer.start(clampf(_timer.time_left, 0.1, 1.5))
 
 
 func _schedule() -> void:

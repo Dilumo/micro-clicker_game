@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://b3ge04g80mqff"]
+[gd_scene load_steps=21 format=3 uid="uid://b3ge04g80mqff"]
 
 [ext_resource type="Script" path="res://Scripts/gameplay.gd" id="1_6xbc0"]
 [ext_resource type="PackedScene" uid="uid://utbtoomda1pk" path="res://Scenes/popup_bar.tscn" id="1_afaap"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://wpboriidx28l" path="res://Assets/Sprites/info_icon.png" id="15_iinfo"]
 [ext_resource type="Texture2D" uid="uid://ctspcxbhbcjjt" path="res://Assets/Sprites/erro_icon.png" id="16_ierr"]
 [ext_resource type="Script" path="res://Scripts/fx/corruption_fx.gd" id="17_corr"]
+[ext_resource type="Script" path="res://Scripts/fx/process_effects.gd" id="18_proc"]
 
 [node name="Gameplay" type="Control" node_paths=PackedStringArray("audio_music")]
 layout_mode = 3
@@ -142,6 +143,9 @@ layout_mode = 2
 
 [node name="CorruptionFx" type="Node" parent="."]
 script = ExtResource("17_corr")
+
+[node name="ProcessEffects" type="Node" parent="."]
+script = ExtResource("18_proc")
 
 [node name="shader_layer" parent="." instance=ExtResource("10_a7los")]
 layout_mode = 1

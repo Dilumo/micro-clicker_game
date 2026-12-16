@@ -1,0 +1,229 @@
+{
+  "descricao": "Processos que decaem: liga o jogo (save de teste), cria Luz, Tempo, Gravidade e Entropia, derruba a estabilidade das quatro (param: tela escurece, tempo pela metade, janelas balançam, corrupção sobe), confere os efeitos e conserta tudo pelo botão Repair/Restart. Atualize quando os processos mudarem.",
+  "steps": [
+    {
+      "delete": "user://teste_save.json"
+    },
+    {
+      "set": [
+        "/root/SaveSystem",
+        "save_file_path",
+        "user://teste_save.json"
+      ]
+    },
+    {
+      "wait_node": "Center/PowerButton",
+      "timeout": 5
+    },
+    {
+      "shot": "00_boot_desligado"
+    },
+    {
+      "click": "Center/PowerButton"
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "wait_node": "Panel/PopupBar/Panel/btnClick",
+      "timeout": 30
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "02_intro"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnClick",
+      "times": 30,
+      "interval": 0.05
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "03_intro_cheia"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnDone"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "04_janela_de_erro"
+    },
+    {
+      "click": "Panel/bg_windowError/btnClickToNext"
+    },
+    {
+      "wait_node": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "timeout": 10
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "05_gameplay"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses",
+        "activate"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer",
+        "spawn_by_key",
+        [
+          "light_process"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer",
+        "spawn_by_key",
+        [
+          "time_process"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer",
+        "spawn_by_key",
+        [
+          "gravity_process"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer",
+        "spawn_by_key",
+        [
+          "entropy_process"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "10_processos"
+    },
+    {
+      "set": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#1",
+        "stability",
+        1.0
+      ]
+    },
+    {
+      "set": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#2",
+        "stability",
+        1.0
+      ]
+    },
+    {
+      "set": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#3",
+        "stability",
+        1.0
+      ]
+    },
+    {
+      "set": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#4",
+        "stability",
+        1.0
+      ]
+    },
+    {
+      "wait": 3.0
+    },
+    {
+      "probe": "ProcessEffects",
+      "props": [
+        "active"
+      ]
+    },
+    {
+      "probe": "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#1",
+      "props": [
+        "halted",
+        "stability"
+      ]
+    },
+    {
+      "shot": "11_processos_parados"
+    },
+    {
+      "wait": 3.0
+    },
+    {
+      "shot": "12_gravidade_e_entropia"
+    },
+    {
+      "click": "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#1/Rows/Stability/btnRepair"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#2",
+        "repair"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#3",
+        "repair"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#4",
+        "repair"
+      ]
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "probe": "ProcessEffects",
+      "props": [
+        "active"
+      ]
+    },
+    {
+      "shot": "13_processos_consertados"
+    },
+    {
+      "call": [
+        "/root/SaveSystem",
+        "save_game",
+        [
+          true
+        ]
+      ]
+    },
+    {
+      "quit": true
+    }
+  ]
+}

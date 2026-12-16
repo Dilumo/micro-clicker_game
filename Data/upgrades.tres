@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="UpgradesList" load_steps=33 format=3 uid="uid://dbxlkobdwd62c"]
+[gd_resource type="Resource" script_class="UpgradesList" load_steps=41 format=3 uid="uid://dbxlkobdwd62c"]
 
 [ext_resource type="Script" path="res://Scripts/UpgradesList.gd" id="1_lblo7"]
 [ext_resource type="Script" path="res://Scripts/UpgradeData.gd" id="2_dpolm"]
@@ -6,6 +6,10 @@
 [ext_resource type="Resource" uid="uid://c8nu0jjg7esgs" path="res://Data/auto_bar/privilegiometer_bar.tres" id="4_yly1e"]
 [ext_resource type="Resource" uid="uid://dbdca7fikarcf" path="res://Data/auto_bar/degradation_bar.tres" id="5_vsmpa"]
 
+[ext_resource type="Resource" path="res://Data/auto_bar/light_process.tres" id="p0_light_process"]
+[ext_resource type="Resource" path="res://Data/auto_bar/time_process.tres" id="p1_time_process"]
+[ext_resource type="Resource" path="res://Data/auto_bar/gravity_process.tres" id="p2_gravity_process"]
+[ext_resource type="Resource" path="res://Data/auto_bar/entropy_process.tres" id="p3_entropy_process"]
 [sub_resource type="Resource" id="Resource_rm158"]
 script = ExtResource("2_dpolm")
 name = "Faster Clicking"
@@ -360,6 +364,62 @@ base_effect = 0.5
 effect_growth = 0.0
 unlock_condition = "points >= 10000000"
 
+[sub_resource type="Resource" id="Resource_proc0"]
+script = ExtResource("2_dpolm")
+name = "Light Process"
+cost = 400
+base_cost = 400
+cost_growth = 1.5
+description = "Install LIGHT.SYS: a process that produces /bars, as long as someone keeps it lit."
+effect_type = "new_bar"
+effect_value = 1.0
+base_effect = 1.0
+effect_growth = 0.5
+unlock_condition = "clicks >= 200"
+new_bar_data = ExtResource("p0_light_process")
+
+[sub_resource type="Resource" id="Resource_proc1"]
+script = ExtResource("2_dpolm")
+name = "Time Process"
+cost = 3500
+base_cost = 3500
+cost_growth = 1.5
+description = "Install TIME.SYS. Neglect it and the whole universe slows down."
+effect_type = "new_bar"
+effect_value = 1.0
+base_effect = 1.0
+effect_growth = 0.5
+unlock_condition = "points >= 3000"
+new_bar_data = ExtResource("p1_time_process")
+
+[sub_resource type="Resource" id="Resource_proc2"]
+script = ExtResource("2_dpolm")
+name = "Gravity Process"
+cost = 12000
+base_cost = 12000
+cost_growth = 1.5
+description = "Install GRAVITY.SYS. Keeps everything in its place. Including you."
+effect_type = "new_bar"
+effect_value = 1.0
+base_effect = 1.0
+effect_growth = 0.5
+unlock_condition = "clicks >= 4000"
+new_bar_data = ExtResource("p2_gravity_process")
+
+[sub_resource type="Resource" id="Resource_proc3"]
+script = ExtResource("2_dpolm")
+name = "Entropy Control"
+cost = 40000
+base_cost = 40000
+cost_growth = 1.5
+description = "Install ENTROPY.SYS. Postpones the inevitable, for a fee."
+effect_type = "new_bar"
+effect_value = 1.0
+base_effect = 1.0
+effect_growth = 0.5
+unlock_condition = "points >= 40000"
+new_bar_data = ExtResource("p3_entropy_process")
+
 [resource]
 script = ExtResource("1_lblo7")
-upgrades = Array[ExtResource("2_dpolm")]([SubResource("Resource_rm158"), SubResource("Resource_bxsb6"), SubResource("Resource_4xt8b"), SubResource("Resource_7pjpn"), SubResource("Resource_iixtc"), SubResource("Resource_x1vsn"), SubResource("Resource_yq6tc"), SubResource("Resource_lq4ix"), SubResource("Resource_48t2k"), SubResource("Resource_x51d8"), SubResource("Resource_c3q7q"), SubResource("Resource_efar6"), SubResource("Resource_vl5w5"), SubResource("Resource_ipbdp"), SubResource("Resource_jmul6"), SubResource("Resource_o108n"), SubResource("Resource_ybonu"), SubResource("Resource_dihan"), SubResource("Resource_x3f6v"), SubResource("Resource_0se73"), SubResource("Resource_8fajp"), SubResource("Resource_rt46e"), SubResource("Resource_lxrsk"), SubResource("Resource_kpw2b"), SubResource("Resource_tlk3i"), SubResource("Resource_i3phf"), SubResource("Resource_xdi53")])
+upgrades = Array[ExtResource("2_dpolm")]([SubResource("Resource_rm158"), SubResource("Resource_bxsb6"), SubResource("Resource_4xt8b"), SubResource("Resource_7pjpn"), SubResource("Resource_iixtc"), SubResource("Resource_x1vsn"), SubResource("Resource_yq6tc"), SubResource("Resource_lq4ix"), SubResource("Resource_48t2k"), SubResource("Resource_x51d8"), SubResource("Resource_c3q7q"), SubResource("Resource_efar6"), SubResource("Resource_vl5w5"), SubResource("Resource_ipbdp"), SubResource("Resource_jmul6"), SubResource("Resource_o108n"), SubResource("Resource_ybonu"), SubResource("Resource_dihan"), SubResource("Resource_x3f6v"), SubResource("Resource_0se73"), SubResource("Resource_8fajp"), SubResource("Resource_rt46e"), SubResource("Resource_lxrsk"), SubResource("Resource_kpw2b"), SubResource("Resource_tlk3i"), SubResource("Resource_i3phf"), SubResource("Resource_xdi53"), SubResource("Resource_proc0"), SubResource("Resource_proc1"), SubResource("Resource_proc2"), SubResource("Resource_proc3")])

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AutoBarData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/resourses/autobar_data.gd" id="1_aiwb8"]
+
+[resource]
+script = ExtResource("1_aiwb8")
+key = "time_process"
+bar_name = "Time"
+bar_descripiton = "Seconds are handmade here. Each one, lovingly clicked into existence."
+sub_descriptions = Array[String](["Time is money. You have neither.", "Tomorrow is postponed until further notice.", "The clock is ticking because you are."])
+base_speed = 6.0
+points_per_cycle = 20
+upgrade_cost = 400
+speed_increase = 0.9
+points_increase = 15
+max_progress = 100
+decay_time = 120.0
+repair_amount = 20.0
+halt_effect = "time"
+halt_message = "TIME.SYS halted. Everything is slower now. Except your obligations."
