@@ -26,10 +26,16 @@ GameManagement="*res://Scripts/GameManagement.gd"
 EffectSystem="*res://Scripts/global/EffectSystem.gd"
 GlobalUpgrades="*res://Scripts/global/GlobalUpgrades.gd"
 NotificationSystem="*res://Scripts/global/NotificationSystem.gd"
+TestReport="*res://Scripts/debug/test_report.gd"
+InputReplay="*res://Scripts/debug/input_replay.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/test_runner/plugin.cfg")
 
 [rendering]
 
