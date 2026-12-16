@@ -1,5 +1,5 @@
 {
-  "descricao": "Passa por todas as telas (começa clicando no botão de ligar da tela de boot) e mecânicas, com um save de teste isolado (user://teste_save.json), sem tocar no save do jogador. Logo -> intro (sem save: barra de 'carregamento' que enche com 20 cliques, Done, janela de erro) -> gameplay: clica na barra principal até 50 pontos (linhas [Probe]), compra Faster Clicking, tenta Extra Points sem pontos (aviso), ganha pontos e cliques via set para destravar e comprar Equality Bar (barra automática aparece e enche sozinha), compra upgrade da barra automática -> força uma falha de corrupção (nível 0.9) -> menu Iniciar > Shut Down -> tela de reset: tenta You are boss (80000, falha, tooltip aparece), compra Waking Up (custo 5) com 5 pontos infinitos e volta -> força um tranco do olho do Boss (fala sorteada de Data/boss/lines.tres no terminal). No fim simula celular em pé (troca de janelas pela barra de tarefas, menu Iniciar), deitado e volta para a mesa. Atualize quando uma mecânica mudar.",
+  "descricao": "Passa por todas as telas (começa clicando no botão de ligar da tela de boot) e mecânicas, com um save de teste isolado (user://teste_save.json), sem tocar no save do jogador. Boot -> intro (sem save: barra de 'carregamento' que enche com 20 cliques, Done, janela de erro) -> gameplay: clica na barra principal até 50 pontos (linhas [Probe]), compra Faster Clicking, tenta Extra Points sem pontos (aviso), ganha pontos e cliques via set para destravar e comprar Equality Bar (barra automática aparece e enche sozinha), compra upgrade da barra automática -> força uma falha de corrupção (nível 0.9) -> menu Iniciar > Shut Down -> tela de reset: tenta You are boss (80000, falha, tooltip aparece), compra Waking Up (custo 5) com 5 pontos infinitos e volta -> força um tranco do olho do Boss (fala sorteada de Data/boss/lines.tres no terminal). No fim simula celular em pé (troca de janelas pela barra de tarefas, menu Iniciar), deitado e volta para a mesa. Atualize quando uma mecânica mudar.",
   "steps": [
     {
       "delete": "user://teste_save.json"
@@ -23,9 +23,6 @@
     },
     {
       "wait": 1.5
-    },
-    {
-      "shot": "01_logo"
     },
     {
       "wait_node": "Panel/PopupBar/Panel/btnClick",
