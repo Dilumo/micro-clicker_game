@@ -8,7 +8,7 @@
 script = ExtResource("2_2j51k")
 name = "Passive Income Mode"
 description = "Your money works for you."
-cost = 15000
+cost = 100
 icon = ExtResource("1_o15tg")
 prerequisites = Array[ExtResource("2_2j51k")]([ExtResource("3_3l0qd")])
 effects = Array[Dictionary]([{

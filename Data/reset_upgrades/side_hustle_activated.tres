@@ -8,7 +8,7 @@
 script = ExtResource("2_sw4ib")
 name = "Side Hustle Activated"
 description = "You got a little something on the side."
-cost = 1500
+cost = 15
 icon = ExtResource("1_xwajd")
 prerequisites = Array[ExtResource("2_sw4ib")]([ExtResource("3_e2gh6")])
 effects = Array[Dictionary]([{

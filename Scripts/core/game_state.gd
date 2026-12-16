@@ -36,6 +36,8 @@ var reset_upgrades: Dictionary = {}
 ## Segunda camada de prestígio: /kernel/patches. Ganha ao formatar o universo, que apaga
 ## até os /infinit/bars e a árvore de reset. Os upgrades do kernel mudam regras do jogo.
 const FORMAT_MIN_INFINIT := 20
+## 2: velocidade permanente passou a ser em % (antes cada ponto somava 100%)
+const BALANCE_VERSION := 2
 var infinit_earned := 0        # /infinit/bars ganhos desde o último format
 var kernel_patches := 0
 var kernel_upgrades: Dictionary = {}  # id -> nível
@@ -248,6 +250,7 @@ func get_save_data() -> Dictionary:
 		"kernel_patches": kernel_patches,
 		"kernel_upgrades": kernel_upgrades,
 		"formats": formats,
+		"balance": BALANCE_VERSION,
 	}
 
 
@@ -262,6 +265,10 @@ func load_save_data(data: Dictionary) -> void:
 	reset_progress_multiplier = float(data.get("reset_progress_multiplier", 1.02))
 	resetable_stats = _merge_defaults(data.get("resetable_stats", {}), DEFAULT_RESETABLE)
 	permanent_upgrades = _merge_defaults(data.get("permanent_upgrades", {}), DEFAULT_PERMANENT)
+	if int(data.get("balance", 1)) < 2:
+		# Save antigo: 1 + soma dos valores vira 1 + soma/100 (mesmos upgrades, conta nova)
+		var base := float(permanent_upgrades["main_bar_speed_base"])
+		permanent_upgrades["main_bar_speed_base"] = 1.0 + (base - 1.0) / 100.0
 	reset_upgrades = data.get("reset_upgrades", data.get("upgrades_state", {}))
 	# Saves de antes do kernel: conta os /infinit/bars atuais como ganhos
 	infinit_earned = int(data.get("infinit_earned", reset_points))

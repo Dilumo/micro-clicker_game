@@ -9,7 +9,7 @@
 script = ExtResource("3_6v0h7")
 name = "You are boss"
 description = "You've hacked the system."
-cost = 80000
+cost = 250
 icon = ExtResource("1_6i1p5")
 prerequisites = Array[ExtResource("3_6v0h7")]([ExtResource("3_845yh"), ExtResource("4_ud6a3")])
 effects = Array[Dictionary]([{
