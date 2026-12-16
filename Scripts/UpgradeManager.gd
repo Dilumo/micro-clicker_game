@@ -13,11 +13,19 @@ extends Node
 var _conditions: Dictionary = {}  # nome -> Expression (null = sem condição)
 var _shown: Dictionary = {}       # nome -> card na lista
 var _check_queued := false
+var _placeholder: Label
 
 
 func _ready() -> void:
 	if list_container == null:
 		list_container = get_node_or_null("ScrollContainer/VBoxContainer")
+	_placeholder = Label.new()
+	_placeholder.name = "Empty"
+	_placeholder.text = "No patches available yet.\nKeep the universe running."
+	_placeholder.theme_type_variation = "SmallLabel"
+	_placeholder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_placeholder.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	list_container.add_child(_placeholder)
 	if upgrades_resource == null:
 		push_error("[UpgradeManager] upgrades_resource não configurado")
 		return
@@ -74,6 +82,7 @@ func _add_card(u: UpgradeData) -> void:
 	card.upgrade_clicked.connect(purchase_upgrade)
 	list_container.add_child(card)
 	_shown[u.name] = card
+	_placeholder.visible = false
 	EventBus.notify.emit("System", "New upgrade available: %s" % u.name, "unlock")
 
 
@@ -92,6 +101,7 @@ func purchase_upgrade(upgrade_name: String) -> void:
 	GameState.set_upgrade_level(upgrade_name, level + 1)
 	_shown.erase(upgrade_name)
 	card.queue_free()
+	_placeholder.visible = _shown.is_empty()
 	EventBus.upgrade_bought.emit(upgrade_name, level + 1)
 	EventBus.save_requested.emit()
 
