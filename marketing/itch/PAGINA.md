@@ -1,4 +1,4 @@
-# Página do itch.io: micro-clicker
+# Página do itch.io: Click for the Boss
 
 Material pronto nesta pasta e o passo a passo para montar a página na estética do jogo.
 A pasta `marketing/` tem `.gdignore`: o Godot não importa nada daqui e nada disso entra na build.
@@ -18,6 +18,8 @@ Para refazer as capturas: rode o roteiro `tests/roteiros/capturas_itch.json` e c
 `01_` a `08_` de `%APPDATA%\Godot\app_userdata\micro-clicker\replay_shots\` para `screenshots/`.
 
 ## Configuração do projeto (Edit game)
+
+- **Title:** Click for the Boss. **Project URL:** `click-for-the-boss`.
 
 - **Kind of project:** HTML.
 - **Classification:** Games. **Genre:** Simulation (ou Other). **Release status:** In development / Released, como preferir.
@@ -61,7 +63,7 @@ O jogo está em inglês, então a página também. Use **Heading** nos títulos 
 blocos de terminal, para o tema mono pegar.
 
 ```
-C:\UNIVERSE> run micro-clicker.exe
+C:\UNIVERSE> run click_for_the_boss.exe
 ```
 
 **The universe only exists while someone clicks.**
