@@ -13,7 +13,14 @@ const INTRO_SCENE := "res://Scenes/main.tscn"
 var _booting := false
 
 
+## Nome público do jogo (janela e aba do navegador). O nome interno do projeto continua
+## "micro-clicker" porque é ele que define a pasta do save.
+const GAME_TITLE := "Click for the Boss"
+
+
 func _ready() -> void:
+	# Adiado: o motor grava o nome do projeto no título logo depois do primeiro _ready
+	DisplayServer.window_set_title.call_deferred(GAME_TITLE)
 	power_button.pressed.connect(_power_on)
 	power_button.grab_focus()
 	# Texto piscando como num monitor em standby

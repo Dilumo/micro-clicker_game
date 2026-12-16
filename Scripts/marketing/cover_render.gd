@@ -4,7 +4,8 @@
 # para marketing/itch/ (pasta ignorada pelo Godot, fora da build).
 extends Node
 
-@export var game_title := "micro-clicker"
+@export var game_title := "Click for the Boss"
+@export var exe_name := "click_for_the_boss.exe"
 @export var tagline := "C:\\UNIVERSE> the universe only exists while you click_"
 
 const OUT_DIR := "res://marketing/itch/"
@@ -93,7 +94,7 @@ func _terminal_line(text: String, font_size: int) -> Label:
 func _build_cover(root: Control, size: Vector2) -> void:
 	_background(root)
 	var s := size.x / 630.0
-	var w := _window(root, Rect2(Vector2(40, 34) * s, Vector2(550, 380) * s), game_title + ".exe")
+	var w := _window(root, Rect2(Vector2(40, 34) * s, Vector2(550, 380) * s), exe_name)
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 0)
 	w.add_child(body)
@@ -102,17 +103,21 @@ func _build_cover(root: Control, size: Vector2) -> void:
 	body.add_child(boss)
 	var term := PanelContainer.new()
 	term.theme_type_variation = "TerminalPanel"
-	term.add_child(_terminal_line(tagline, int(15 * s)))
+	var lines := VBoxContainer.new()
+	lines.add_theme_constant_override("separation", int(2 * s))
+	term.add_child(lines)
+	lines.add_child(_terminal_line(game_title.to_upper(), int(40 * s)))
+	lines.add_child(_terminal_line(tagline, int(15 * s)))
 	body.add_child(term)
 	_taskbar(root, size, s)
-	_cursor(root, Vector2(470, 300) * s, 4.2 * s, Vector2(-1, -0.75))
-	_aim_eye.call_deferred(boss, Vector2(470, 300) * s)
+	_cursor(root, Vector2(425, 240) * s, 4.2 * s, Vector2(-1, -0.75))
+	_aim_eye.call_deferred(boss, Vector2(425, 240) * s)
 
 
 func _build_banner(root: Control, size: Vector2) -> void:
 	_background(root)
 	var s := size.y / 250.0
-	var w := _window(root, Rect2(Vector2(24, 22) * s, Vector2(size.x - 48 * s, 190 * s)), game_title + ".exe")
+	var w := _window(root, Rect2(Vector2(24, 22) * s, Vector2(size.x - 48 * s, 190 * s)), exe_name)
 	var row := HBoxContainer.new()
 	w.add_child(row)
 	var boss := _boss()
