@@ -40,8 +40,8 @@ expand_mode = 1
 script = ExtResource("5_uvf53")
 eye_base = NodePath(".")
 iris = NodePath("eye_ball")
-stop_interval_min = 30.0
-stop_interval_max = 300.0
+stop_interval_min = 25.0
+stop_interval_max = 90.0
 sound = NodePath("../../talking")
 lines = ExtResource("6_lines")
 

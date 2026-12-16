@@ -157,7 +157,9 @@ func trigger_pause() -> void:
 	# Fala do humor atual, se houver; senão a categoria de sempre
 	var line := ""
 	if lines:
-		line = lines.pick(mood) if lines.has_lines(mood) and mood != "sleeping" else lines.pick(idle_category)
+		# Metade das vezes fala do humor; na outra, uma fala solta
+		var use_mood := lines.has_lines(mood) and mood != "sleeping" and randf() < 0.5
+		line = lines.pick(mood) if use_mood else lines.pick(idle_category)
 	if line.is_empty() and messages.size() > 0:
 		line = messages[randi() % messages.size()]
 	if not line.is_empty():

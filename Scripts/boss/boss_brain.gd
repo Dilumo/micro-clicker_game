@@ -56,6 +56,7 @@ func _ready() -> void:
 	EventBus.boss_demand_finished.connect(_on_demand_finished)
 	EventBus.auto_bar_requested.connect(func(_d: Resource) -> void: _event("event_first_process"))
 	EventBus.upgrade_bought.connect(func(_n: String, _l: int) -> void: _event("event_first_upgrade"))
+	EventBus.points_changed.connect(_on_points)
 	EventBus.universe_formatted.connect(func(_g: int) -> void: say("event_format", true))
 	EventBus.program_opened.connect(func(id: String) -> void: say("event_program_" + id.to_lower()))
 	EventBus.lore_file_opened.connect(func(_f: String) -> void: say("event_lore_file"))
@@ -82,6 +83,20 @@ func _on_click() -> void:
 	_click_times.append(t)
 	if _click_times.size() > 64:
 		_click_times = _click_times.slice(_click_times.size() - 64)
+
+
+## Comenta quando os /bars passam de uma potência de 10 (1000, 10000, ...)
+var _milestone := 0
+
+func _on_points(points: int) -> void:
+	if points < 1000:
+		return
+	var digits := str(points).length()
+	if digits > _milestone:
+		var first := _milestone == 0
+		_milestone = digits
+		if not first:
+			say("event_milestone")
 
 
 func click_rate() -> float:
@@ -135,6 +150,7 @@ func set_mood(new_mood: String) -> void:
 
 
 func _on_demand_finished(_id: String, success: bool) -> void:
+	say("event_demand_ok" if success else "event_demand_failed", true)
 	if success:
 		fail_streak = 0
 		_pleased_until = _now() + pleased_time
