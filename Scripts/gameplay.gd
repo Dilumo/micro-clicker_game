@@ -1,46 +1,32 @@
+# gameplay.gd: tela principal. Só cuida do HUD de pontos e da navegação;
+# barras, loja, Boss e LOG são módulos independentes dentro da cena.
 extends Control
 
-@onready var popup_main_bar = $Main/main_panel/PopupBar
-@onready var label_bar_points = $Main/top_bar/lblProgressBarPoints
-@onready var label_infinit_bar_points = $Main/top_bar/lblInfinitBarPoints
-@onready var auto_bars_container = $Main/main_panel/AutoBarsContainer
+@export var button_reset: Button
+@export var audio_music: AudioStreamPlayer2D
 
-@export var button_reset : Button
-@export var audio_music : AudioStreamPlayer2D
-
-@onready var upgrade_control = $Main/rigth_panel
+@onready var label_bar_points: Label = $Main/top_bar/lblProgressBarPoints
+@onready var label_infinit_bar_points: Label = $Main/top_bar/lblInfinitBarPoints
 
 
-func _ready():
-	# Play music
-	#audio_music.play()
-	popup_main_bar.bar_full.connect(add_point_bar)
-	upgrade_control.new_bar.connect(connect_new_bar)
-	upgrade_control.upgrade_purchased.connect(_update_ui)
-	button_reset.pressed.connect(go_to_reset_scene)
-	# Conecta dinamicamente as barras automáticas já existentes (no caso de estar carregando o jogo)
-	for bar in auto_bars_container.get_children():
-		bar.bar_full.connect(add_point_bar)
-	
-	_update_ui()
-	global.l_save_timer() # Start saver timer
-	
-func add_point_bar(point):
-	global.increment_points(point)
-	_update_ui()
-	
-func sub_point_bar(point):
-	global.decrement_points(point)
-	_update_ui()
-	
-func _update_ui():
-	label_bar_points.text = "/bars: " + str(global.points_bar)
-	label_infinit_bar_points.text = "/infinit/bars: " + str(global.reset_points)
+func _ready() -> void:
+	EventBus.points_changed.connect(_on_points_changed)
+	EventBus.reset_points_changed.connect(_on_reset_points_changed)
+	if button_reset:
+		button_reset.pressed.connect(_go_to_reset_scene)
+	_on_points_changed(GameState.points_bar)
+	_on_reset_points_changed(GameState.reset_points)
+	EventBus.gameplay_started.emit()
 
-# Função chamada ao adicionar novas barras
-func connect_new_bar(bar):
-	bar.bar_full.connect(add_point_bar)
-	bar.buy_upgrade.connect(sub_point_bar)
-	
-func go_to_reset_scene():
+
+func _on_points_changed(points: int) -> void:
+	label_bar_points.text = "/bars: %d" % points
+
+
+func _on_reset_points_changed(value: int) -> void:
+	label_infinit_bar_points.text = "/infinit/bars: %d" % value
+
+
+func _go_to_reset_scene() -> void:
+	EventBus.save_requested.emit()
 	GameManagement.go_to_scene("res://Scenes/reset_upgrad_scene.tscn")

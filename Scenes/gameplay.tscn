@@ -1,8 +1,9 @@
-[gd_scene load_steps=20 format=3 uid="uid://b3ge04g80mqff"]
+[gd_scene load_steps=21 format=3 uid="uid://b3ge04g80mqff"]
 
 [ext_resource type="Script" path="res://Scripts/gameplay.gd" id="1_6xbc0"]
 [ext_resource type="PackedScene" uid="uid://utbtoomda1pk" path="res://Scenes/popup_bar.tscn" id="1_afaap"]
 [ext_resource type="FontFile" uid="uid://ftrtcyvfvchj" path="res://Assets/Fonts/Born2bSportyFS.otf" id="2_wdyb1"]
+[ext_resource type="Script" path="res://Scripts/auto_bars_container.gd" id="11_autob"]
 [ext_resource type="Script" path="res://Scripts/UpgradeManager.gd" id="3_d2tul"]
 [ext_resource type="PackedScene" uid="uid://dso83qgwulxne" path="res://Scenes/log_popup.tscn" id="3_gtyio"]
 [ext_resource type="PackedScene" uid="uid://brh6y7wx3e5o6" path="res://Scenes/the_boss.tscn" id="4_5v3io"]
@@ -218,6 +219,7 @@ offset_bottom = 1.155
 grow_vertical = 0
 
 [node name="AutoBarsContainer" type="VBoxContainer" parent="Main/main_panel"]
+script = ExtResource("11_autob")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.21

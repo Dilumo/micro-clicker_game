@@ -1,24 +1,28 @@
+# reset_upgrad_scene.gd: tela de reset ("Continue boot..."). Mostra a árvore de upgrades
+# permanentes; continuar reinicia o universo e volta ao gameplay.
 extends Control
 
-@export var label_infinit_bar : Label
-@export var node_upgrades : GridContainer
-@export var button_continue : Button
+@export var label_infinit_bar: Label
+@export var node_upgrades: GridContainer
+@export var button_continue: Button
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	label_infinit_bar.text =  "/infinit/bars: " + str(global.reset_points)
-	button_continue.pressed.connect(_continue_button_cliked)
-	EffectSystem.end_game.connect(call_endgame)
-	for upgrade in node_upgrades.get_children():
-		upgrade.upgrade_purchased.connect(upgrade_purchased)
-		
-# Called to update points and UI
-func upgrade_purchased() -> void:
-	label_infinit_bar.text =  "/infinit/bars: " + str(global.reset_points)
+	button_continue.pressed.connect(_on_continue)
+	EventBus.reset_points_changed.connect(_update_label)
+	EventBus.end_game_requested.connect(_on_end_game)
+	_update_label(GameState.reset_points)
 
-func _continue_button_cliked() -> void:
-	global.reboot_resets()
+
+func _update_label(value: int) -> void:
+	label_infinit_bar.text = "/infinit/bars: %d" % value
+
+
+func _on_continue() -> void:
+	GameState.reboot()
+	EventBus.save_requested.emit()
 	GameManagement.go_to_scene("res://Scenes/gameplay.tscn")
-	
-func call_endgame() -> void:
+
+
+func _on_end_game() -> void:
 	GameManagement.go_to_scene("res://Scenes/endgame.tscn")

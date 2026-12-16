@@ -1,82 +1,93 @@
+# upgrade_node.gd: um upgrade permanente na árvore da tela de reset.
+class_name UpgradeNode
 extends Node2D
 
-class_name UpgradeNode
+signal upgrade_purchased
 
-# Dados do upgrade
 @export var upgrade_data: ResetUpgradeData
-@onready var button_buy = $btn_buy as Button
-@onready var lock_icon = $locked_icon as TextureRect
-@onready var glow_effect = $glow_effect as TextureRect
-@onready var upgrade_icon = $"upgrade_icon" as TextureRect
-
-@export var name_upgrade : Label
-@export var cost_upgrade : Label
-
-@export var tooltip : Control
-
-# Referências visuais
+@export var name_upgrade: Label
+@export var cost_upgrade: Label
+@export var tooltip: Control
 @export var unlocked_color: Color = Color.GREEN
 @export var locked_color: Color = Color.GRAY
-@export var unlock_icon : Texture2D
+@export var unlock_icon: Texture2D
 
-# Estado do upgrade
+@onready var button_buy := $btn_buy as Button
+@onready var lock_icon := $locked_icon as TextureRect
+@onready var glow_effect := $glow_effect as TextureRect
+@onready var upgrade_icon := $upgrade_icon as TextureRect
+
 var is_purchased: bool = false
 
-# Sinais
-signal upgrade_purchased(coust: int)
 
 func _ready() -> void:
-	# Inicializa o nó com os dados do UpgradeData
-	if upgrade_data:
-		name_upgrade.text = upgrade_data.name
-		cost_upgrade.text = str(upgrade_data.cost)
-		upgrade_icon.texture = upgrade_data.icon
-
-	is_purchased =  GlobalUpgrades.is_upgrade_purchased(upgrade_data.name)
-
+	if upgrade_data == null:
+		push_warning("[UpgradeNode] %s sem upgrade_data" % name)
+		return
+	name_upgrade.text = upgrade_data.name
+	cost_upgrade.text = str(upgrade_data.cost)
+	upgrade_icon.texture = upgrade_data.icon
+	is_purchased = GameState.is_reset_upgrade_owned(upgrade_data.name)
 	button_buy.pressed.connect(purchase_upgrade)
 	button_buy.mouse_entered.connect(_on_button_hover)
 	button_buy.mouse_exited.connect(_on_button_exit)
+	if is_purchased:
+		update_visual_state()
 
-func can_purchase(reset_points: int) -> bool:
-	# Verifica se os pré-requisitos foram comprados e se há pontos suficientes
-	for prerequisite_data in upgrade_data.prerequisites:
-		var prerequisite_node = find_upgrade_node(prerequisite_data)
-		if prerequisite_node == null or not prerequisite_node.is_purchased:
+
+func can_purchase() -> bool:
+	if is_purchased:
+		return false
+	for prerequisite in upgrade_data.prerequisites:
+		var node := find_upgrade_node(prerequisite)
+		if node == null or not node.is_purchased:
 			return false
-	return reset_points >= upgrade_data.cost
+	return GameState.reset_points >= upgrade_data.cost
+
 
 func purchase_upgrade() -> void:
-	if can_purchase(global.reset_points):  # Apenas para teste
-		global.decrement_reset_point(upgrade_data.cost)
-		is_purchased = true
+	if not can_purchase() or not GameState.spend_reset_points(upgrade_data.cost):
+		_deny()
+		return
+	is_purchased = true
+	GameState.own_reset_upgrade(upgrade_data.name)
+	var effects := get_node_or_null("/root/EffectSystem")
+	if effects:
 		for effect in upgrade_data.effects:
-			EffectSystem.apply_effect(effect["type"], effect["value"].to_float())
-		GlobalUpgrades.purchase_upgrade(upgrade_data.name)
-		emit_signal("upgrade_purchased")
-		update_visual_state()
-	else:
-		print("Não é possível comprar este upgrade.")
+			effects.apply_effect(str(effect["type"]), str(effect["value"]).to_float())
+	update_visual_state()
+	upgrade_purchased.emit()
+	EventBus.reset_upgrade_bought.emit(upgrade_data.name)
+	EventBus.notify.emit("System", "Permanent patch installed: %s" % upgrade_data.name, "unlock")
+	EventBus.save_requested.emit()
+
+
+func _deny() -> void:
+	# Balança o nó: sem pontos ou sem pré-requisito
+	var tween := create_tween()
+	for angle in [4.0, -4.0, 2.0, 0.0]:
+		tween.tween_property(self, "rotation_degrees", angle, 0.04)
+
 
 func update_visual_state() -> void:
-	# Atualiza indicadores visuais com base no estado
 	lock_icon.visible = not is_purchased
 	glow_effect.visible = is_purchased
-	#button_buy.disabled = is_purchased
-	button_buy.icon = unlock_icon
+	if unlock_icon:
+		button_buy.icon = unlock_icon
+
 
 func find_upgrade_node(data: ResetUpgradeData) -> UpgradeNode:
-	# Busca um UpgradeNode baseado no UpgradeData
-	for child in get_tree().get_nodes_in_group("UpgradeNodes"):
-		if child is UpgradeNode and child.upgrade_data == data:
-			return child
+	for node in get_tree().get_nodes_in_group("UpgradeNodes"):
+		if node is UpgradeNode and node.upgrade_data == data:
+			return node
 	return null
 
-func _on_button_hover()->void:
-	# Exibe tooltip com informações do upgrade
+
+func _on_button_hover() -> void:
 	tooltip.visible = true
 	tooltip.set_text(upgrade_data.create_effect_description())
 	tooltip.global_position = get_global_mouse_position() + Vector2(10, 10)
-	
-func _on_button_exit()->void:
+
+
+func _on_button_exit() -> void:
 	tooltip.visible = false

@@ -1,6 +1,5 @@
 extends Control
 
-@export var save_file_path : String = "user://save_data.json"  # Caminho do arquivo de save
 @export var gameplay_scene_path : String = "res://Scenes/gameplay.tscn"  # Cena do gameplay
 @export var loading_commands : Array = [  # Comandos fictícios para exibição
 	"Loading Universal Operating System...",
@@ -57,7 +56,7 @@ func _on_animation_finished() -> void:
 # Carrega o jogo de forma assíncrona
 func load_game_async() -> void:
 	await get_tree().create_timer(minimum_loading_time).timeout  # Espera o tempo mínimo
-	var loaded = await global.load_game()  # Chama a função de carregamento no Global
+	var loaded := SaveSystem.load_game()
 	if loaded:
 		_loading_finished = true
 		_check_loading_complete()
