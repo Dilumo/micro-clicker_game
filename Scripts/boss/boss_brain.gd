@@ -56,6 +56,7 @@ func _ready() -> void:
 	EventBus.boss_demand_finished.connect(_on_demand_finished)
 	EventBus.auto_bar_requested.connect(func(_d: Resource) -> void: _event("event_first_process"))
 	EventBus.upgrade_bought.connect(func(_n: String, _l: int) -> void: _event("event_first_upgrade"))
+	EventBus.universe_formatted.connect(func(_g: int) -> void: say("event_format", true))
 	EventBus.program_opened.connect(func(id: String) -> void: say("event_program_" + id.to_lower()))
 	EventBus.lore_file_opened.connect(func(_f: String) -> void: say("event_lore_file"))
 	EventBus.process_unstable.connect(func(_k: String) -> void: say("event_process_unstable"))

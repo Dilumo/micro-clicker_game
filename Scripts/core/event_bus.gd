@@ -61,3 +61,9 @@ signal process_unstable(key: String)
 signal program_opened(program_id: String)
 ## Um arquivo da Lixeira foi aberto
 signal lore_file_opened(file_name: String)
+
+# --- Kernel (prestígio profundo) ------------------------------------------
+## O universo foi formatado; gain = /kernel/patches ganhos
+signal universe_formatted(gain: int)
+## Mudou o saldo ou um upgrade do kernel
+signal kernel_changed

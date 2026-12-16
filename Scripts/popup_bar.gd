@@ -22,6 +22,7 @@ var current_progress: float = 0.0
 var _original_color: Color
 var _fx_tween: Tween
 var _lock_timer: Timer
+var _ghost_timer: Timer  # "Ghost Hand" do kernel: enche a barra sozinho
 
 
 func _ready() -> void:
@@ -33,7 +34,28 @@ func _ready() -> void:
 	_lock_timer.one_shot = true
 	_lock_timer.timeout.connect(_unlock)
 	add_child(_lock_timer)
+	_ghost_timer = Timer.new()
+	_ghost_timer.timeout.connect(_ghost_click)
+	add_child(_ghost_timer)
+	EventBus.kernel_changed.connect(_update_ghost)
+	_update_ghost()
 	reset_bar()
+
+
+func _update_ghost() -> void:
+	var level: int = GameState.get_kernel_level("autoclick") if GameState.has_method("get_kernel_level") else 0
+	if level <= 0:
+		_ghost_timer.stop()
+	elif _ghost_timer.is_stopped() or not is_equal_approx(_ghost_timer.wait_time, 3.0 / level):
+		_ghost_timer.start(3.0 / level)
+
+
+## A mão fantasma enche a barra como um clique, mas não conta como clique seu
+## (não quebra a exigência de silêncio do Boss nem as estatísticas).
+func _ghost_click() -> void:
+	if is_locked():
+		return
+	_advance()
 
 
 ## Trava o clique por um tempo (a barra fica avermelhada).
@@ -62,9 +84,13 @@ func reset_bar() -> void:
 
 func _on_progress_button_pressed() -> void:
 	GameState.add_click()
-	current_progress = minf(current_progress + GameState.get_main_bar_speed(), max_progress)
 	_play_feedback()
 	Sfx.play(audio_click)
+	_advance()
+
+
+func _advance() -> void:
+	current_progress = minf(current_progress + GameState.get_main_bar_speed(), max_progress)
 	_update_bar()
 	if current_progress >= max_progress:
 		_complete()

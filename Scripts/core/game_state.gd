@@ -33,6 +33,13 @@ var resetable_stats: Dictionary = DEFAULT_RESETABLE.duplicate(true)
 var permanent_upgrades: Dictionary = DEFAULT_PERMANENT.duplicate(true)
 ## Upgrades de reset comprados (nome -> true). Sobrevivem ao reset.
 var reset_upgrades: Dictionary = {}
+## Segunda camada de prestígio: /kernel/patches. Ganha ao formatar o universo, que apaga
+## até os /infinit/bars e a árvore de reset. Os upgrades do kernel mudam regras do jogo.
+const FORMAT_MIN_INFINIT := 20
+var infinit_earned := 0        # /infinit/bars ganhos desde o último format
+var kernel_patches := 0
+var kernel_upgrades: Dictionary = {}  # id -> nível
+var formats := 0
 ## Multiplicador temporário dos pontos ganhos (recompensa do Boss); não vai para o save
 var boost_multiplier := 1.0
 var _boost_timer: Timer
@@ -96,8 +103,9 @@ func _check_reset_points() -> void:
 	var gained := false
 	while since_started_points_bar >= points_for_next_reset:
 		reset_points += 1
+		infinit_earned += 1
 		since_started_points_bar -= int(points_for_next_reset)
-		points_for_next_reset *= reset_progress_multiplier
+		points_for_next_reset *= _reset_growth()
 		gained = true
 	if gained:
 		EventBus.reset_points_changed.emit(reset_points)
@@ -158,9 +166,62 @@ func own_reset_upgrade(upgrade_name: String) -> void:
 	reset_upgrades[upgrade_name] = true
 
 
+# --- Kernel (prestígio profundo) ------------------------------------------
+
+func get_kernel_level(id: String) -> int:
+	return int(kernel_upgrades.get(id, 0))
+
+
+func buy_kernel_upgrade(id: String, cost: int) -> bool:
+	if kernel_patches < cost:
+		return false
+	kernel_patches -= cost
+	kernel_upgrades[id] = get_kernel_level(id) + 1
+	EventBus.kernel_changed.emit()
+	EventBus.stats_changed.emit()
+	return true
+
+
+## Quantos /kernel/patches um format daria agora (0 se ainda não pode).
+func format_gain() -> int:
+	if infinit_earned < FORMAT_MIN_INFINIT:
+		return 0
+	return int(floor(sqrt(infinit_earned / 5.0)))
+
+
+func _reset_growth() -> float:
+	# "Lazy Exponent" no kernel: o próximo /infinit/bar fica menos caro
+	return maxf(reset_progress_multiplier - 0.003 * get_kernel_level("lazy_exponent"), 1.005)
+
+
+func _head_start() -> int:
+	return 250 * get_kernel_level("head_start")
+
+
+## Formata o universo: apaga tudo menos o kernel e dá /kernel/patches. Devolve o ganho.
+func format_universe() -> int:
+	var gain := format_gain()
+	if gain <= 0:
+		return 0
+	kernel_patches += gain
+	formats += 1
+	infinit_earned = 0
+	reset_points = 0
+	since_started_points_bar = 0
+	since_reset_clicks = 0
+	points_for_next_reset = 100.0
+	permanent_upgrades = DEFAULT_PERMANENT.duplicate(true)
+	reset_upgrades = {}
+	EventBus.reset_points_changed.emit(reset_points)
+	EventBus.universe_formatted.emit(gain)
+	EventBus.kernel_changed.emit()
+	reboot()
+	return gain
+
+
 ## Reinicia o universo: zera pontos, cliques e stats resetáveis. Mantém os permanentes.
 func reboot() -> void:
-	points_bar = 0
+	points_bar = _head_start()
 	clicks = 0
 	resetable_stats = DEFAULT_RESETABLE.duplicate(true)
 	EventBus.points_changed.emit(points_bar)
@@ -183,6 +244,10 @@ func get_save_data() -> Dictionary:
 		"resetable_stats": resetable_stats,
 		"permanent_upgrades": permanent_upgrades,
 		"reset_upgrades": reset_upgrades,
+		"infinit_earned": infinit_earned,
+		"kernel_patches": kernel_patches,
+		"kernel_upgrades": kernel_upgrades,
+		"formats": formats,
 	}
 
 
@@ -198,6 +263,14 @@ func load_save_data(data: Dictionary) -> void:
 	resetable_stats = _merge_defaults(data.get("resetable_stats", {}), DEFAULT_RESETABLE)
 	permanent_upgrades = _merge_defaults(data.get("permanent_upgrades", {}), DEFAULT_PERMANENT)
 	reset_upgrades = data.get("reset_upgrades", data.get("upgrades_state", {}))
+	# Saves de antes do kernel: conta os /infinit/bars atuais como ganhos
+	infinit_earned = int(data.get("infinit_earned", reset_points))
+	kernel_patches = int(data.get("kernel_patches", 0))
+	formats = int(data.get("formats", 0))
+	kernel_upgrades = {}
+	var ku: Dictionary = data.get("kernel_upgrades", {})
+	for k in ku:
+		kernel_upgrades[str(k)] = int(ku[k])
 	# Nomes antigos tinham espaço sobrando ("Critical Hits "): normaliza as chaves
 	# JSON devolve todo número como float: volta os inteiros para int
 	for key in ["main_bar_points_bonus", "section_points_bar"]:
