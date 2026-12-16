@@ -50,6 +50,15 @@ func _spawn(data: AutoBarData, state: Dictionary, announce: bool) -> void:
 		EventBus.notify.emit("System", "New process online: %s" % data.bar_name, "unlock")
 
 
+## Cria uma barra pelos dados em Data/auto_bar/<key>.tres (público para testes e ferramentas).
+func spawn_by_key(key: String) -> bool:
+	var data := _load_data(key)
+	if data == null:
+		return false
+	_spawn(data, {}, true)
+	return true
+
+
 func _load_data(key: String) -> AutoBarData:
 	var path := "%s/%s.tres" % [DATA_DIR, key]
 	if key.is_empty() or not ResourceLoader.exists(path):

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AutoBarData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/resourses/autobar_data.gd" id="1_aiwb8"]
+
+[resource]
+script = ExtResource("1_aiwb8")
+key = "gravity_process"
+bar_name = "Gravity"
+bar_descripiton = "The thing that keeps everyone in their place. Literally."
+sub_descriptions = Array[String](["What goes up must come down. Especially wages.", "Planets orbit. People commute. Same thing.", "Without gravity, nothing would stay where it was put. Imagine the chaos."])
+base_speed = 8.0
+points_per_cycle = 90
+upgrade_cost = 2500
+speed_increase = 0.9
+points_increase = 60
+max_progress = 100
+decay_time = 150.0
+repair_amount = 20.0
+halt_effect = "gravity"
+halt_message = "GRAVITY.SYS failed. Things are losing their place. Some were never in it."

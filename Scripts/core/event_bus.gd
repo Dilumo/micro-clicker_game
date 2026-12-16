@@ -49,3 +49,9 @@ signal points_boost_requested(multiplier: float, seconds: float)
 signal points_boost_changed(multiplier: float, seconds: float)
 ## Pede para travar a barra principal por um tempo (a barra decide como)
 signal main_bar_lock_requested(seconds: float)
+
+# --- Processos -----------------------------------------------------------
+## Um processo (barra automática) parou por falta de cuidado (halted) ou voltou
+signal process_state_changed(key: String, effect: String, halted: bool)
+## Estabilidade baixa: aviso antes de parar
+signal process_unstable(key: String)

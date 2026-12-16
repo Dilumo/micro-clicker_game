@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AutoBarData" load_steps=2 format=3 uid="uid://bl66s7pkp73hk"]
+
+[ext_resource type="Script" path="res://Scripts/resourses/autobar_data.gd" id="1_aiwb8"]
+
+[resource]
+script = ExtResource("1_aiwb8")
+key = "entropy_process"
+bar_name = "Entropy Control"
+bar_descripiton = "The cosmic dance between order and chaos. You are the order. Good luck."
+sub_descriptions = Array[String](["Everything falls apart. Your job is to make it fall apart slower.", "Less entropy, more time to procrastinate!", "Order is just chaos that hasn't heard the news yet."])
+base_speed = 10.0
+points_per_cycle = 400
+upgrade_cost = 9000
+speed_increase = 0.9
+points_increase = 250
+max_progress = 100
+decay_time = 75.0
+repair_amount = 15.0
+halt_effect = "entropy"
+halt_message = "ENTROPY.SYS lost. Reality is now running in compatibility mode."

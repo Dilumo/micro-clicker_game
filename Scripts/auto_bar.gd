@@ -2,6 +2,8 @@
 # O estado (velocidade, pontos, custo) fica no GameState para sobreviver ao save.
 # A barra anima por um Tween por ciclo, sem _process. Fica como uma linha da janela de processos;
 # a prévia do próximo nível aparece no próprio texto (sem tooltip de hover, que não existe no toque).
+# Processos com decay_time > 0 perdem estabilidade com o tempo (Timer de 1 s, nada por quadro).
+# Em zero o processo para (não gera pontos) e avisa pelo EventBus; "Repair" devolve estabilidade.
 extends Container
 
 @export var autobar_data: AutoBarData
@@ -26,8 +28,18 @@ var current_points: int
 var current_cost: int
 var _fill_tween: Tween
 
+const DECAY_TICK := 1.0
+const UNSTABLE_AT := 25.0
+var stability := 100.0
+var halted := false
+var _decay_timer: Timer
+var _stability_bar: ProgressBar
+var _repair_button: Button
+var _warned := false
+
 
 func _ready() -> void:
+	add_to_group("process")
 	timer.timeout.connect(_on_cycle_done)
 	upgrade_button.pressed.connect(_on_upgrade_pressed)
 	EventBus.points_changed.connect(_refresh_button.unbind(1))
@@ -43,10 +55,111 @@ func setup(data: AutoBarData, state: Dictionary = {}) -> void:
 	progress_bar.max_value = data.max_progress
 	title_label.text = data.bar_name
 	descripton_label.text = data.bar_descripiton
+	stability = float(state.get("stability", 100.0))
 	_update_infos()
+	if data.decay_time > 0.0:
+		_build_decay_ui()
 	_save_state()
 	_start_cycle()
 	_rotate_subdescription()
+	if stability <= 0.0:
+		_set_halted(true, false)
+
+
+# ---------------------------------------------------------------- decaimento
+
+func _build_decay_ui() -> void:
+	var row := HBoxContainer.new()
+	row.name = "Stability"
+	var label := Label.new()
+	label.text = "stability"
+	label.theme_type_variation = "SmallLabel"
+	row.add_child(label)
+	_stability_bar = ProgressBar.new()
+	_stability_bar.name = "StabilityBar"
+	_stability_bar.show_percentage = false
+	_stability_bar.custom_minimum_size = Vector2(0, 12)
+	_stability_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_stability_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_stability_bar)
+	_repair_button = Button.new()
+	_repair_button.name = "btnRepair"
+	_repair_button.text = "Repair"
+	_repair_button.focus_mode = Control.FOCUS_NONE
+	_repair_button.custom_minimum_size = Vector2(84, 0)
+	_repair_button.pressed.connect(repair)
+	row.add_child(_repair_button)
+	var rows := progress_bar.get_parent()
+	rows.add_child(row)
+	rows.move_child(row, progress_bar.get_index() + 1)
+	_decay_timer = Timer.new()
+	_decay_timer.wait_time = DECAY_TICK
+	_decay_timer.autostart = true
+	_decay_timer.timeout.connect(_on_decay_tick)
+	add_child(_decay_timer)
+	_refresh_stability()
+
+
+func _decay_per_tick() -> float:
+	var slow := 1.0
+	if GameState.has_method("get_kernel_level"):
+		slow += 0.5 * GameState.get_kernel_level("stable_processes")
+	return 100.0 * DECAY_TICK / (autobar_data.decay_time * slow)
+
+
+func _on_decay_tick() -> void:
+	if halted:
+		return
+	stability = maxf(stability - _decay_per_tick(), 0.0)
+	if stability <= UNSTABLE_AT and not _warned:
+		_warned = true
+		EventBus.process_unstable.emit(autobar_data.key)
+		EventBus.notify.emit("System", "%s is unstable. Repair it before it stops." % autobar_data.bar_name, "warning")
+	if stability <= 0.0:
+		_set_halted(true, true)
+	_refresh_stability()
+
+
+## Devolve estabilidade (botão Repair). Público para testes.
+func repair() -> void:
+	if autobar_data.decay_time <= 0.0:
+		return
+	stability = minf(stability + autobar_data.repair_amount, 100.0)
+	if stability > UNSTABLE_AT:
+		_warned = false
+	if halted and stability > 0.0:
+		_set_halted(false, true)
+	_refresh_stability()
+	_save_state()
+
+
+func _set_halted(value: bool, announce: bool) -> void:
+	halted = value
+	if halted:
+		stability = 0.0
+		timer.paused = true
+		if _fill_tween:
+			_fill_tween.pause()
+		modulate = Color(1.0, 0.6, 0.6)
+		if announce and not autobar_data.halt_message.is_empty():
+			EventBus.notify.emit("System", autobar_data.halt_message, "error")
+	else:
+		timer.paused = false
+		if _fill_tween:
+			_fill_tween.play()
+		modulate = Color.WHITE
+		if announce:
+			EventBus.notify.emit("System", "%s restored." % autobar_data.bar_name, "info")
+	EventBus.process_state_changed.emit(autobar_data.key, autobar_data.halt_effect, halted)
+	_save_state()
+
+
+func _refresh_stability() -> void:
+	if _stability_bar == null:
+		return
+	_stability_bar.value = stability
+	_stability_bar.modulate = Color(1, 0.45, 0.45) if stability <= UNSTABLE_AT else Color.WHITE
+	_repair_button.text = "Restart" if halted else "Repair"
 
 
 func play_spawn_sound() -> void:
@@ -63,6 +176,9 @@ func _start_cycle() -> void:
 
 
 func _on_cycle_done() -> void:
+	if halted:
+		return
+	_save_state()  # Leva a estabilidade junto no próximo save
 	EventBus.points_earned.emit(current_points, "auto_bar:" + autobar_data.key)
 	_start_cycle()
 
@@ -85,6 +201,7 @@ func _save_state() -> void:
 		"points_per_cycle": current_points,
 		"upgrade_cost": current_cost,
 		"max_progress": autobar_data.max_progress,
+		"stability": stability,
 	})
 
 
