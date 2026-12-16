@@ -1,5 +1,5 @@
 {
-  "descricao": "Teste de modularidade: entra no gameplay, remove o Boss, o terminal, o módulo de barras automáticas e a corrupção (as janelas vazias somem da área de trabalho e da barra de tarefas) (queue_free) e segue jogando: clica até comprar Faster Clicking, compra Equality Bar (o pedido de barra fica sem ouvinte), vai à tela de reset e volta. Esperado: 0 erros. Para testar sem autoloads, rode o teste_geral com a linha do autoload comentada no project.godot.",
+  "descricao": "Teste de modularidade: entra no gameplay, remove o Boss, o terminal, o módulo de barras automáticas a corrupção, os efeitos dos processos e os três programas (as janelas vazias somem da área de trabalho e da barra de tarefas) (queue_free) e segue jogando: clica até comprar Faster Clicking, compra Equality Bar (o pedido de barra fica sem ouvinte), vai à tela de reset e volta. Esperado: 0 erros. Para testar sem autoloads, rode o teste_geral com a linha do autoload comentada no project.godot.",
   "steps": [
     {
       "delete": "user://teste_save.json"
@@ -39,6 +39,30 @@
     {
       "call": [
         "CorruptionFx",
+        "queue_free"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinStats/Statistics",
+        "queue_free"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinRecycleBin/RecycleBin",
+        "queue_free"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinControlPanel/ControlPanel",
+        "queue_free"
+      ]
+    },
+    {
+      "call": [
+        "ProcessEffects",
         "queue_free"
       ]
     },

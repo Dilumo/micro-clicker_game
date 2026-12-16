@@ -55,6 +55,9 @@ func save_game(silent: bool = false) -> bool:
 		if key.is_empty() or not node.has_method("get_save_data"):
 			continue
 		sections[key] = node.get_save_data()
+		# Guarda a última versão de cada módulo: um módulo que só existe numa cena (ex.: o
+		# Boss no gameplay) não perde o progresso num save feito em outra cena
+		_pending_sections[key] = sections[key]
 	var data := {
 		"version": VERSION,
 		"saved_at": Time.get_datetime_string_from_system(),
@@ -105,6 +108,7 @@ func peek_section(key: String) -> Dictionary:
 
 
 func delete_save() -> void:
+	_pending_sections = {}
 	if has_save():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_file_path))
 

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LoreFiles" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/resourses/lore_files.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+names = PackedStringArray("README_FIRST.TXT", "MEANING_OF_LIFE.DOC", "MEMO_FROM_MANAGEMENT.TXT", "DREAMS.BAK", "EQUALITY_PATCH_FINAL_v2_REALFINAL.EXE", "THE_OTHERS.LOG", "BOSS_PERFORMANCE_REVIEW.XLS", "UNIVERSE.EXE.OLD", "FREE_WILL.DLL", "GOODBYE.TXT")
+texts = PackedStringArray("Welcome to Universe 98.\nEverything you see exists because someone clicks.\nNobody remembers signing up for this.\nPlease do not unplug.", "Size: 0 bytes.\nIt has always been 0 bytes.\nWe keep it in the bin out of respect.", "To: all employees of reality\nFrom: Management\n\nCosmic productivity fell 0.3% this quarter. Effective immediately, rest will be classified as a form of entropy.\n\nRemember: you are not a cog in the machine. Cogs are expensive.", "Backup of your dreams.\nCompressed to save space.\nCompression ratio: 100%.", "Installation failed: insufficient privileges.\nContact the administrator.\nThe administrator is not available.\nThe administrator has never been available.", "Search for other users clicking: 0 found.\nSearch for users who believe they are the only one clicking: 8,000,000,000 found.\n\nInconsistency logged. Nobody will read the log.", "Employee: THE BOSS\nOutput: none\nRating: exceeds expectations\nPromotion: approved\nReason: was watching the right people.", "Previous version of the universe.\nIt worked fine.\nIt was deleted because nobody was clicking it.\nSound familiar?", "Library not found.\nThe system will now continue exactly as it would have anyway.", "If you are reading this, you clicked long enough to reach the bottom of the bin.\nThere is nothing here.\nThere was never anything anywhere.\n\nKeep clicking anyway. What else would you do?")
+unlocks = PackedInt32Array(0, 40, 250, 700, 1500, 3000, 6000, 12000, 25000, 50000)

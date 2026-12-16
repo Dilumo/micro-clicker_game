@@ -18,6 +18,8 @@ const GLYPHS := "#$%&?!01▓▒░¥§"
 const TINTS := [Color(1.0, 0.55, 0.9), Color(0.55, 1.0, 0.85), Color(0.75, 0.75, 1.0)]
 
 var level := 0.0
+## Desligável pelo Painel de Controle
+var enabled := true
 var _timer: Timer
 var _bonus: Dictionary = {}  # origem -> nível extra (ex.: processo de entropia parado)
 
@@ -59,7 +61,7 @@ func _schedule() -> void:
 
 
 func _on_tick() -> void:
-	if level >= min_level:
+	if enabled and level >= min_level:
 		glitch_now()
 	_schedule()
 

@@ -6,6 +6,8 @@ extends Control
 
 
 func _ready() -> void:
+	if audio_music:
+		audio_music.add_to_group("music")
 	EventBus.shutdown_requested.connect(_go_to_reset_scene)
 	EventBus.gameplay_started.emit()
 
