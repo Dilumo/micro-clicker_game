@@ -1,0 +1,31 @@
+{
+  "descricao": "Teste de modularidade: entra no gameplay, remove o Boss, o LOG e o módulo de barras automáticas (queue_free) e segue jogando: clica até comprar Faster Clicking, compra Equality Bar (o pedido de barra fica sem ouvinte), vai à tela de reset e volta. Esperado: 0 erros. Para testar sem autoloads, rode o teste_geral com a linha do autoload comentada no project.godot.",
+  "steps": [
+    { "delete": "user://teste_save.json" },
+    { "set": ["/root/SaveSystem", "save_file_path", "user://teste_save.json"] },
+    { "scene": "res://Scenes/gameplay.tscn" },
+    { "wait_node": "Main/main_panel/PopupBar/Panel/btnClick", "timeout": 10 },
+    { "call": ["Main/ai_panel/TheBoss", "queue_free"] },
+    { "call": ["Main/left_bar/Panel/Log_popup", "queue_free"] },
+    { "call": ["Main/main_panel/AutoBarsContainer", "queue_free"] },
+    { "wait": 0.3 },
+    { "shot": "01_sem_modulos" },
+    { "click": "Main/main_panel/PopupBar/Panel/btnClick", "times": 65, "interval": 0.02 },
+    { "click": "Main/rigth_panel/ScrollContainer/VBoxContainer/[upgrade_name=Faster Clicking]/Panel/texture_bg_upgrade/button_upgrade" },
+    { "set": ["/root/GameState", "points_bar", 1000] },
+    { "set": ["/root/GameState", "clicks", 150] },
+    { "click": "Main/main_panel/PopupBar/Panel/btnClick" },
+    { "wait": 0.2 },
+    { "click": "Main/rigth_panel/ScrollContainer/VBoxContainer/[upgrade_name=Equality Bar]/Panel/texture_bg_upgrade/button_upgrade" },
+    { "wait": 0.5 },
+    { "probe": "/root/GameState", "props": ["points_bar", "clicks", "resetable_stats"] },
+    { "shot": "02_comprou_sem_modulos" },
+    { "click": "Main/top_bar/btn_reset" },
+    { "wait_node": "UpgradeTree/nine_back_to_button/btn_interact", "timeout": 10 },
+    { "click": "UpgradeTree/nine_back_to_button/btn_interact" },
+    { "wait_node": "Main/main_panel/PopupBar/Panel/btnClick", "timeout": 10 },
+    { "wait": 0.5 },
+    { "shot": "03_voltou" },
+    { "quit": true }
+  ]
+}

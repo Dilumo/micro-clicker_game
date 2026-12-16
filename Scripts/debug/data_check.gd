@@ -7,7 +7,7 @@
 # Só roda em build de debug. Custo: carrega ~35 recursos uma vez (poucos ms).
 #
 # O que confere:
-#   - Upgrades da loja (Data/upgrades.tres): tipo de efeito conhecido, condição de
+#   - Upgrades da loja (Data/upgrades.tres): tipo de efeito conhecido (tabela do EffectSystem), condição de
 #     desbloqueio válida, barra nova com dados, nome sem espaço sobrando, nome repetido.
 #   - Upgrades de reset (Data/reset_upgrades/): tipo de efeito, valor numérico, pré-requisitos.
 #   - Barras automáticas usadas pelos upgrades: chave, velocidade e progresso máximo.
@@ -16,10 +16,7 @@ extends Node
 const UPGRADES_PATH := "res://Data/upgrades.tres"
 const RESET_UPGRADES_DIR := "res://Data/reset_upgrades"
 
-# Mantenha igual aos casos do match em EffectSystem.apply_effect
-const EFFECT_TYPES := ["main_bar_speed", "main_bar_points", "permanent_main_bar_speed",
-	"permanent_main_bar_points", "permanent_critical_hit", "critical_hit", "new_bar", "the_boss"]
-# Variáveis que UpgradeManager.evaluate_condition passa para a expressão
+# Variáveis que o UpgradeManager passa para a expressão de desbloqueio
 const CONDITION_VARS := ["points", "clicks"]
 
 var _errors := 0
@@ -49,7 +46,7 @@ func _check_shop_upgrades() -> void:
 			continue
 		var where := "upgrade '%s'" % u.name
 		_check_name(u.name, where, names)
-		if u.effect_type not in EFFECT_TYPES:
+		if not _effect_exists(u.effect_type):
 			_error("%s: efeito desconhecido '%s' (a compra não faz nada)" % [where, u.effect_type])
 		_check_condition(u.unlock_condition, where)
 		if u.effect_type == "new_bar":
@@ -76,13 +73,19 @@ func _check_reset_upgrades() -> void:
 		for effect in u.effects:
 			var type := str(effect.get("type", ""))
 			var value := str(effect.get("value", ""))
-			if type not in EFFECT_TYPES:
+			if not _effect_exists(type):
 				_error("%s: efeito desconhecido '%s'" % [where, type])
 			if not value.is_valid_float():
 				_error("%s: valor '%s' do efeito '%s' não é número" % [where, value, type])
 		for pre in u.prerequisites:
 			if pre == null:
 				_error("%s: pré-requisito vazio" % where)
+
+
+## A tabela de efeitos é a do EffectSystem; sem ele, não há efeito para conferir.
+func _effect_exists(effect_type: String) -> bool:
+	var effects := get_node_or_null("/root/EffectSystem")
+	return effects == null or effects.has_effect(effect_type)
 
 
 func _check_name(upgrade_name: String, where: String, seen: Dictionary) -> void:
