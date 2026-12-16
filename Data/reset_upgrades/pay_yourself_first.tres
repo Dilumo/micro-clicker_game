@@ -8,7 +8,7 @@
 script = ExtResource("2_3alqb")
 name = "Pay Yourself First"
 description = "No more waiting for payday."
-cost = 2500
+cost = 30
 icon = ExtResource("1_60hfu")
 prerequisites = Array[ExtResource("2_3alqb")]([ExtResource("3_vk8gh")])
 effects = Array[Dictionary]([{

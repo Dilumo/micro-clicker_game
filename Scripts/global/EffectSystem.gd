@@ -5,10 +5,10 @@
 extends Node
 
 const EFFECTS := {
-	"main_bar_speed": {"name": "Bar Speed", "desc": "Temporarily increases the speed of the main bar."},
-	"main_bar_points": {"name": "Bar Points", "desc": "Temporarily increases the points per completed main bar."},
+	"main_bar_speed": {"name": "Bar Speed", "desc": "Sets how much of the main bar each click fills (%), until the next reboot."},
+	"main_bar_points": {"name": "Bar Points", "desc": "Adds /bars per completed main bar, until the next reboot."},
 	"critical_hit": {"name": "Critical", "desc": "Chance to double the points of a completed bar."},
-	"permanent_main_bar_speed": {"name": "Base System Speed", "desc": "Permanently increases the base speed of the main bar."},
+	"permanent_main_bar_speed": {"name": "Base System Speed %", "desc": "Permanently makes the main bar faster (%)."},
 	"permanent_main_bar_points": {"name": "Base System Points", "desc": "Permanently increases the points per completed main bar."},
 	"permanent_critical_hit": {"name": "Base System Critical", "desc": "Permanently increases the critical chance."},
 	"new_bar": {"name": "New Bar", "desc": "Adds a new automatic bar."},
@@ -30,13 +30,16 @@ func apply_effect(effect_type: String, effect_value: float, bar: Resource = null
 func _apply(effect_type: String, value: float, bar: Resource) -> void:
 	match effect_type:
 		"main_bar_speed":
-			GameState.set_stat("main_bar_speed_multiplier", value)
+			# Cada patch de velocidade define quanto um clique enche (%); comprar um mais fraco
+			# depois de um mais forte não pode piorar a barra
+			GameState.set_stat("main_bar_speed_multiplier", maxf(value, float(GameState.resetable_stats["main_bar_speed_multiplier"])))
 		"main_bar_points":
 			GameState.add_stat("main_bar_points_bonus", int(value))
 		"critical_hit":
-			GameState.set_stat("critical_hit", value)
+			GameState.set_stat("critical_hit", maxf(value, float(GameState.resetable_stats["critical_hit"])))
 		"permanent_main_bar_speed":
-			GameState.add_permanent("main_bar_speed_base", value)
+			# Valor em %: "+5" deixa a barra 5% mais rápida (antes multiplicava por 6)
+			GameState.add_permanent("main_bar_speed_base", value / 100.0)
 		"permanent_main_bar_points":
 			GameState.add_permanent("main_bar_points_base", int(value))
 		"permanent_critical_hit":
