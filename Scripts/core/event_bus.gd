@@ -22,6 +22,8 @@ signal auto_bar_requested(data: Resource)
 signal gameplay_started
 signal universe_rebooted
 signal end_game_requested
+## Menu Iniciar > Shut Down: o gameplay leva para a tela de reset
+signal shutdown_requested
 signal scene_changed(scene_path: String)
 
 # --- Save ---

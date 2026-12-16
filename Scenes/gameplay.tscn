@@ -1,34 +1,26 @@
-[gd_scene load_steps=21 format=3 uid="uid://b3ge04g80mqff"]
+[gd_scene load_steps=20 format=3 uid="uid://b3ge04g80mqff"]
 
 [ext_resource type="Script" path="res://Scripts/gameplay.gd" id="1_6xbc0"]
 [ext_resource type="PackedScene" uid="uid://utbtoomda1pk" path="res://Scenes/popup_bar.tscn" id="1_afaap"]
-[ext_resource type="FontFile" uid="uid://ftrtcyvfvchj" path="res://Assets/Fonts/Born2bSportyFS.otf" id="2_wdyb1"]
+[ext_resource type="Script" path="res://Scripts/ui/desktop.gd" id="2_desk"]
+[ext_resource type="Script" path="res://Scripts/ui/win98_window.gd" id="2_win"]
 [ext_resource type="Script" path="res://Scripts/auto_bars_container.gd" id="11_autob"]
 [ext_resource type="Script" path="res://Scripts/UpgradeManager.gd" id="3_d2tul"]
 [ext_resource type="PackedScene" uid="uid://dso83qgwulxne" path="res://Scenes/log_popup.tscn" id="3_gtyio"]
 [ext_resource type="PackedScene" uid="uid://brh6y7wx3e5o6" path="res://Scenes/the_boss.tscn" id="4_5v3io"]
-[ext_resource type="Texture2D" uid="uid://cq8pj1jsrcq4a" path="res://Assets/Sprites/btnGeneric.png" id="4_30uu6"]
 [ext_resource type="PackedScene" uid="uid://dys6l7nqryxa6" path="res://Scenes/upgrade.tscn" id="4_vahnc"]
 [ext_resource type="Resource" uid="uid://dbxlkobdwd62c" path="res://Data/upgrades.tres" id="5_c8kff"]
 [ext_resource type="Texture2D" uid="uid://dpbcaapnbxpu7" path="res://Assets/Sprites/background_02.png" id="7_1jny6"]
 [ext_resource type="AudioStream" path="res://Assets/Sounds/Music/lonely-10117.ogg" id="9_qmo22"]
 [ext_resource type="PackedScene" uid="uid://c5h01x1pkgbx8" path="res://Scenes/shader_layer.tscn" id="10_a7los"]
+[ext_resource type="Texture2D" uid="uid://b5ivjtucehil1" path="res://Assets/Sprites/popup/icon_widows.png" id="12_iwin"]
+[ext_resource type="Texture2D" uid="uid://ctqla7ldxkv1f" path="res://Assets/Sprites/the_boss/eye_ball.png" id="13_ieye"]
+[ext_resource type="Texture2D" uid="uid://uyuwagilcavy" path="res://Assets/Sprites/warning_icon.png" id="14_iwarn"]
+[ext_resource type="Texture2D" uid="uid://wpboriidx28l" path="res://Assets/Sprites/info_icon.png" id="15_iinfo"]
+[ext_resource type="Texture2D" uid="uid://ctspcxbhbcjjt" path="res://Assets/Sprites/erro_icon.png" id="16_ierr"]
+[ext_resource type="Script" path="res://Scripts/fx/corruption_fx.gd" id="17_corr"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lt3bi"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bkcwk"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ofkyn"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5vces"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tbh3p"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rg5je"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bm34u"]
-
-[node name="Gameplay" type="Control" node_paths=PackedStringArray("button_reset", "audio_music")]
+[node name="Gameplay" type="Control" node_paths=PackedStringArray("audio_music")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,7 +28,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6xbc0")
-button_reset = NodePath("Main/top_bar/btn_reset")
 audio_music = NodePath("music_bg")
 
 [node name="background" type="TextureRect" parent="."]
@@ -46,196 +37,115 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("7_1jny6")
 expand_mode = 1
+stretch_mode = 6
 
-[node name="Main" type="Panel" parent="."]
+[node name="Desktop" type="Control" parent="." node_paths=PackedStringArray("windows_root")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_lt3bi")
+mouse_filter = 2
+script = ExtResource("2_desk")
+windows_root = NodePath("Windows")
+start_icon = ExtResource("12_iwin")
 
-[node name="left_bar" type="Panel" parent="Main"]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.142
-anchor_right = 0.084
-anchor_bottom = 0.997
-offset_top = 83.984
-offset_right = 300.232
-offset_bottom = -0.0559692
-theme_override_styles/panel = SubResource("StyleBoxEmpty_bkcwk")
-
-[node name="Panel" type="Panel" parent="Main/left_bar"]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.64
-anchor_right = 1.043
-anchor_bottom = 0.979
-offset_left = 15.0
-offset_top = 0.199951
-offset_right = -18.071
-offset_bottom = -0.130035
-theme_override_styles/panel = SubResource("StyleBoxEmpty_ofkyn")
-
-[node name="Log_popup" parent="Main/left_bar/Panel" instance=ExtResource("3_gtyio")]
-layout_mode = 1
-offset_right = -0.999969
-offset_bottom = 0.0
-
-[node name="ai_panel" type="Panel" parent="Main"]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.084
-anchor_bottom = 0.144
-offset_right = 168.232
-offset_bottom = 116.688
-theme_override_styles/panel = SubResource("StyleBoxEmpty_5vces")
-
-[node name="TheBoss" parent="Main/ai_panel" instance=ExtResource("4_5v3io")]
-layout_mode = 1
-offset_left = 16.0
-offset_top = 13.0
-offset_right = -19.0
-offset_bottom = -11.0
-
-[node name="top_bar" type="Panel" parent="Main"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.083
-anchor_right = 1.0
-anchor_bottom = 0.144
-offset_left = 132.384
-offset_right = 1.0
-offset_bottom = -1.312
-theme_override_styles/panel = SubResource("StyleBoxEmpty_tbh3p")
-
-[node name="lblProgressBarPoints" type="Label" parent="Main/top_bar"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.293
-anchor_right = 0.415
-anchor_bottom = 1.0
-offset_left = -0.0250549
-offset_top = 37.0
-offset_right = 0.124939
-offset_bottom = -2.0
-theme_override_colors/font_color = Color(0.45098, 0.815686, 0.65098, 1)
-theme_override_fonts/font = ExtResource("2_wdyb1")
-theme_override_font_sizes/font_size = 39
-text = "/bars: 0"
-
-[node name="lblInfinitBarPoints" type="Label" parent="Main/top_bar"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 5.03
-anchor_top = -0.113
-anchor_right = 5.03
-anchor_bottom = 1.0
-offset_left = -3962.75
-offset_top = 21.396
-offset_right = -3740.75
-offset_bottom = -47.0
-theme_override_colors/font_color = Color(0.45098, 0.815686, 0.65098, 1)
-theme_override_fonts/font = ExtResource("2_wdyb1")
-theme_override_font_sizes/font_size = 27
-text = "/infinit/bars: 0"
-
-[node name="btn_reset" type="Button" parent="Main/top_bar"]
+[node name="Windows" type="Control" parent="Desktop"]
 layout_mode = 0
-offset_left = 578.0
-offset_top = 8.0
-offset_right = 679.0
-offset_bottom = 45.0
-icon = ExtResource("4_30uu6")
-expand_icon = true
+offset_right = 1152.0
+offset_bottom = 610.0
+mouse_filter = 2
 
-[node name="Label" type="Label" parent="Main/top_bar/btn_reset"]
+[node name="WinBoss" type="Container" parent="Desktop/Windows"]
 layout_mode = 0
-offset_left = 9.0
-offset_top = 5.0
-offset_right = 91.0
-offset_bottom = 31.0
-theme_override_colors/font_color = Color(0.137255, 0.145098, 0.145098, 1)
-theme_override_fonts/font = ExtResource("2_wdyb1")
-text = "RESTART"
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_lock_ = true
+script = ExtResource("2_win")
+title = "THE BOSS"
+icon = ExtResource("13_ieye")
+short_title = "Boss"
+desktop_rect = Rect2(10, 10, 340, 220)
+compact_dock = "side"
 
-[node name="rigth_panel" type="Panel" parent="Main"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.747
-anchor_top = 0.142
-anchor_right = 1.0
-anchor_bottom = 0.995
-offset_left = -63.5441
-offset_top = -0.0160065
-offset_right = 1.0
-offset_bottom = 0.23999
-theme_override_styles/panel = SubResource("StyleBoxEmpty_rg5je")
+[node name="TheBoss" parent="Desktop/Windows/WinBoss" instance=ExtResource("4_5v3io")]
+layout_mode = 2
+
+[node name="WinLog" type="Container" parent="Desktop/Windows"]
+layout_mode = 0
+script = ExtResource("2_win")
+title = "C:\\UNIVERSE\\COMMAND.COM"
+icon = ExtResource("16_ierr")
+short_title = "Terminal"
+desktop_rect = Rect2(10, 240, 340, 362)
+
+[node name="Log_popup" parent="Desktop/Windows/WinLog" instance=ExtResource("3_gtyio")]
+layout_mode = 2
+
+[node name="WinProcesses" type="Container" parent="Desktop/Windows"]
+layout_mode = 0
+script = ExtResource("2_win")
+title = "Process Manager"
+icon = ExtResource("15_iinfo")
+short_title = "Processes"
+desktop_rect = Rect2(360, 356, 450, 246)
+
+[node name="ProcessList" type="ScrollContainer" parent="Desktop/Windows/WinProcesses"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="AutoBarsContainer" type="VBoxContainer" parent="Desktop/Windows/WinProcesses/ProcessList"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("11_autob")
+
+[node name="WinStore" type="Container" parent="Desktop/Windows"]
+layout_mode = 0
+script = ExtResource("2_win")
+title = "Patch Store"
+icon = ExtResource("14_iwarn")
+short_title = "Store"
+desktop_rect = Rect2(820, 10, 322, 592)
+
+[node name="Store" type="Control" parent="Desktop/Windows/WinStore" node_paths=PackedStringArray("list_container")]
+layout_mode = 2
 script = ExtResource("3_d2tul")
 upgrade_scene = ExtResource("4_vahnc")
 upgrades_resource = ExtResource("5_c8kff")
+list_container = NodePath("ScrollContainer/VBoxContainer")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Main/rigth_panel"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Desktop/Windows/WinStore/Store"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-vertical_scroll_mode = 2
+horizontal_scroll_mode = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Main/rigth_panel/ScrollContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Desktop/Windows/WinStore/Store/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
 
-[node name="main_panel" type="Panel" parent="Main"]
+[node name="WinSystem" type="Container" parent="Desktop/Windows"]
+layout_mode = 0
+script = ExtResource("2_win")
+title = "Universal System"
+icon = ExtResource("12_iwin")
+short_title = "System"
+desktop_rect = Rect2(360, 10, 450, 336)
+
+[node name="PopupBar" parent="Desktop/Windows/WinSystem" instance=ExtResource("1_afaap")]
+layout_mode = 2
+
+[node name="CorruptionFx" type="Node" parent="."]
+script = ExtResource("17_corr")
+
+[node name="shader_layer" parent="." instance=ExtResource("10_a7los")]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.621
-anchor_top = 0.142
-anchor_right = 1.0
-anchor_bottom = 0.995
-offset_left = -301.392
-offset_top = -0.0160065
-offset_right = -380.0
-offset_bottom = 0.23999
-theme_override_styles/panel = SubResource("StyleBoxEmpty_bm34u")
+mouse_filter = 2
 
-[node name="PopupBar" parent="Main/main_panel" instance=ExtResource("1_afaap")]
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 0.365
-offset_top = 5.0
-offset_right = 0.0
-offset_bottom = 1.155
-grow_vertical = 0
-
-[node name="AutoBarsContainer" type="VBoxContainer" parent="Main/main_panel"]
-script = ExtResource("11_autob")
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.21
-anchor_top = 0.335
-anchor_right = 0.7
-anchor_bottom = 1.0
-offset_left = -60.18
-offset_top = 48.745
-offset_right = 83.4
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="shader_layer" parent="Main" instance=ExtResource("10_a7los")]
-layout_mode = 1
-metadata/_edit_lock_ = true
-
-[node name="music_bg" type="AudioStreamPlayer2D" parent="."]
+[node name="music_bg" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("9_qmo22")
 volume_db = -12.67
