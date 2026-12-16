@@ -33,12 +33,30 @@ var resetable_stats: Dictionary = DEFAULT_RESETABLE.duplicate(true)
 var permanent_upgrades: Dictionary = DEFAULT_PERMANENT.duplicate(true)
 ## Upgrades de reset comprados (nome -> true). Sobrevivem ao reset.
 var reset_upgrades: Dictionary = {}
+## Multiplicador temporário dos pontos ganhos (recompensa do Boss); não vai para o save
+var boost_multiplier := 1.0
+var _boost_timer: Timer
 
 
 func _ready() -> void:
 	add_to_group("saveable")
 	# Toda fonte de pontos passa por aqui
-	EventBus.points_earned.connect(func(amount: int, _source: String) -> void: add_points(amount))
+	EventBus.points_earned.connect(func(amount: int, _source: String) -> void:
+		add_points(roundi(amount * boost_multiplier)))
+	EventBus.points_boost_requested.connect(apply_boost)
+	_boost_timer = Timer.new()
+	_boost_timer.one_shot = true
+	_boost_timer.timeout.connect(func() -> void:
+		boost_multiplier = 1.0
+		EventBus.points_boost_changed.emit(1.0, 0.0))
+	add_child(_boost_timer)
+
+
+## Multiplica os pontos ganhos por um tempo. Um bônus novo substitui o anterior.
+func apply_boost(multiplier: float, seconds: float) -> void:
+	boost_multiplier = maxf(multiplier, 0.0)
+	_boost_timer.start(maxf(seconds, 0.01))
+	EventBus.points_boost_changed.emit(boost_multiplier, seconds)
 
 
 # --- Pontos e cliques ----------------------------------------------------
