@@ -1,0 +1,37 @@
+# boot_power.gd: primeira tela. O universo está desligado até alguém clicar no botão.
+# Na web o navegador só libera áudio depois de um gesto do usuário: este clique é ele.
+# Clique, toque ou qualquer tecla ligam.
+extends Control
+
+const NEXT_SCENE := "res://Scenes/logo_screen.tscn"
+
+@onready var power_button: Button = %PowerButton
+@onready var hint: Label = %Hint
+
+var _booting := false
+
+
+func _ready() -> void:
+	power_button.pressed.connect(_power_on)
+	power_button.grab_focus()
+	# Texto piscando como num monitor em standby
+	var blink := create_tween().set_loops()
+	blink.tween_property(hint, "modulate:a", 0.25, 0.8)
+	blink.tween_property(hint, "modulate:a", 1.0, 0.8)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		_power_on()
+
+
+func _power_on() -> void:
+	if _booting:
+		return
+	_booting = true
+	power_button.disabled = true
+	hint.text = "..."
+	var tween := create_tween()
+	tween.tween_property(self, "modulate", Color(1.6, 1.6, 1.6), 0.08)
+	tween.tween_property(self, "modulate", Color.BLACK, 0.35)
+	tween.tween_callback(GameManagement.go_to_scene.bind(NEXT_SCENE))

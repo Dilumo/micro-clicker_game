@@ -1,6 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://c5h01x1pkgbx8"]
+[gd_scene load_steps=4 format=3 uid="uid://c5h01x1pkgbx8"]
 
 [ext_resource type="Shader" path="res://Assets/Shaders/old_noise.gdshader" id="1_6c1op"]
+
+[ext_resource type="Script" path="res://Scripts/shader_layer.gd" id="2_layer"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fln07"]
 shader = ExtResource("1_6c1op")
@@ -16,3 +18,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("2_layer")

@@ -1,7 +1,7 @@
 shader_type canvas_item;
 
-// Screen Texture
-uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+// Ruído de TV por cima da tela. Sai com alfa = 1/Transparency e a mistura com o fundo é a
+// do próprio blend: mesmo resultado de ler SCREEN_TEXTURE, sem copiar a tela a cada quadro.
 
 // Settings
 uniform float Transparency : hint_range(1.0, 20.0) = 4.0; // Transparência do efeito
@@ -22,9 +22,6 @@ float alternating_noise(vec2 uv, float time) {
 }
 
 void fragment() {
-    // Sample a cor da tela
-    vec4 screen_color = texture(SCREEN_TEXTURE, SCREEN_UV);
-
     // Garantir que a transparência não seja zero
     float effective_transparency = max(Transparency, 1.0);
 
@@ -34,9 +31,6 @@ void fragment() {
     // Gerar valor de ruído com alternância dinâmica
     float noise_value = alternating_noise(noise_coords, TIME * TransitionSpeed);
 
-    // Cor do ruído (escala de cinza)
-    vec4 noise_color = vec4(vec3(noise_value), 1.0);
-
-    // Combinar a cor da tela com o ruído ajustado pela transparência
-    COLOR = mix(screen_color, noise_color, 1.0 / effective_transparency);
+    // Ruído em escala de cinza, misturado ao que está embaixo pelo alfa
+    COLOR = vec4(vec3(noise_value), 1.0 / effective_transparency);
 }

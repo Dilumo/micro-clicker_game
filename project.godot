@@ -15,8 +15,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="micro-clicker"
-run/main_scene="res://Scenes/logo_screen.tscn"
-config/features=PackedStringArray("4.8", "Forward Plus")
+run/main_scene="res://Scenes/boot_power.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.png"
 
 [autoload]
@@ -34,7 +34,10 @@ DataCheck="*res://Scripts/debug/data_check.gd"
 
 [display]
 
+window/size/viewport_width=1152
+window/size/viewport_height=648
 window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
 
 [editor_plugins]
 
@@ -42,5 +45,8 @@ enabled=PackedStringArray("res://addons/test_runner/plugin.cfg")
 
 [rendering]
 
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_etc2_astc=true
 anti_aliasing/screen_space_roughness_limiter/enabled=false
