@@ -193,6 +193,8 @@ func _click(target: Variant) -> bool:
 	motion.position = pos
 	motion.global_position = pos
 	Input.parse_input_event(motion)
+	# Aperta e solta no mesmo quadro: assim o cursor real do sistema (se estiver sobre a
+	# janela) não se mete entre os dois e tira o "hover" do botão
 	for pressed in [true, false]:
 		var ev := InputEventMouseButton.new()
 		ev.button_index = MOUSE_BUTTON_LEFT
@@ -200,7 +202,8 @@ func _click(target: Variant) -> bool:
 		ev.global_position = pos
 		ev.pressed = pressed
 		Input.parse_input_event(ev)
-		await get_tree().process_frame
+		Input.parse_input_event(motion.duplicate())
+	await get_tree().process_frame
 	return true
 
 

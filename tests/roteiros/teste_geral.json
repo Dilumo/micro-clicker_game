@@ -1,74 +1,390 @@
 {
-  "descricao": "Passa por todas as telas (começa clicando no botão de ligar da tela de boot) e mecânicas, com um save de teste isolado (user://teste_save.json), sem tocar no save do jogador. Logo -> intro (sem save: barra de 'carregamento' que enche com 20 cliques, Done, janela de erro) -> gameplay: clica na barra principal até 50 pontos (linhas [Probe]), compra Faster Clicking, tenta Extra Points sem pontos (aviso), ganha pontos e cliques via set para destravar e comprar Equality Bar (barra automática aparece e enche sozinha), compra upgrade da barra automática -> tela de reset: tenta You are boss (80000, falha, tooltip aparece), compra Waking Up (custo 5) com 5 pontos infinitos e volta -> espera o olho do Boss dar um tranco (notificação). Atualize quando uma mecânica mudar.",
+  "descricao": "Passa por todas as telas (começa clicando no botão de ligar da tela de boot) e mecânicas, com um save de teste isolado (user://teste_save.json), sem tocar no save do jogador. Logo -> intro (sem save: barra de 'carregamento' que enche com 20 cliques, Done, janela de erro) -> gameplay: clica na barra principal até 50 pontos (linhas [Probe]), compra Faster Clicking, tenta Extra Points sem pontos (aviso), ganha pontos e cliques via set para destravar e comprar Equality Bar (barra automática aparece e enche sozinha), compra upgrade da barra automática -> força uma falha de corrupção (nível 0.9) -> menu Iniciar > Shut Down -> tela de reset: tenta You are boss (80000, falha, tooltip aparece), compra Waking Up (custo 5) com 5 pontos infinitos e volta -> espera o olho do Boss dar um tranco (notificação). No fim simula celular em pé (troca de janelas pela barra de tarefas, menu Iniciar), deitado e volta para a mesa. Atualize quando uma mecânica mudar.",
   "steps": [
-    { "delete": "user://teste_save.json" },
-    { "set": ["/root/SaveSystem", "save_file_path", "user://teste_save.json"] },
-    { "wait_node": "Center/PowerButton", "timeout": 5 },
-    { "shot": "00_boot_desligado" },
-    { "click": "Center/PowerButton" },
-    { "wait": 1.5 },
-    { "shot": "01_logo" },
-    { "wait_node": "Panel/PopupBar/Panel/btnClick", "timeout": 30 },
-    { "wait": 0.5 },
-    { "shot": "02_intro" },
-    { "click": "Panel/PopupBar/Panel/btnClick", "times": 20, "interval": 0.05 },
-    { "wait": 0.3 },
-    { "shot": "03_intro_cheia" },
-    { "click": "Panel/PopupBar/Panel/btnDone" },
-    { "wait": 0.3 },
-    { "shot": "04_janela_de_erro" },
-    { "click": "Panel/bg_windowError/btnClickToNext" },
-
-    { "wait_node": "Main/main_panel/PopupBar/Panel/btnClick", "timeout": 10 },
-    { "wait": 0.5 },
-    { "shot": "05_gameplay" },
-    { "probe": "/root/GameState", "props": ["points_bar", "clicks", "reset_points"] },
-    { "click": "Main/main_panel/PopupBar/Panel/btnClick", "times": 65, "interval": 0.04 },
-    { "wait": 0.3 },
-    { "probe": "/root/GameState", "props": ["points_bar", "clicks", "reset_points"] },
-    { "shot": "06_cinquenta_pontos" },
-    { "click": "Main/rigth_panel/ScrollContainer/VBoxContainer/[upgrade_name=Faster Clicking]/Panel/texture_bg_upgrade/button_upgrade" },
-    { "wait": 0.3 },
-    { "probe": "/root/GameState", "props": ["points_bar", "resetable_stats"] },
-    { "shot": "07_comprou_faster_clicking" },
-    { "click": "Main/rigth_panel/ScrollContainer/VBoxContainer/[upgrade_name=Extra Points]/Panel/texture_bg_upgrade/button_upgrade" },
-    { "wait": 0.3 },
-    { "shot": "08_sem_pontos" },
-
-    { "set": ["/root/GameState", "points_bar", 1000] },
-    { "set": ["/root/GameState", "clicks", 150] },
-    { "click": "Main/main_panel/PopupBar/Panel/btnClick" },
-    { "wait": 0.3 },
-    { "shot": "09_upgrades_destravados" },
-    { "click": "Main/rigth_panel/ScrollContainer/VBoxContainer/[upgrade_name=Equality Bar]/Panel/texture_bg_upgrade/button_upgrade" },
-    { "wait": 2.5 },
-    { "probe": "/root/GameState", "props": ["points_bar", "clicks"] },
-    { "shot": "10_barra_automatica" },
-    { "click": "Main/main_panel/AutoBarsContainer/#0/Panel/nine_background/popup_area/btnUpgrade" },
-    { "wait": 0.5 },
-    { "probe": "/root/GameState", "props": ["points_bar"] },
-    { "shot": "11_upgrade_barra_automatica" },
-
-    { "set": ["/root/GameState", "reset_points", 5] },
-    { "click": "Main/top_bar/btn_reset" },
-    { "wait_node": "UpgradeTree/Upgrades/UpgradeNode/btn_buy", "timeout": 10 },
-    { "wait": 0.3 },
-    { "shot": "12_tela_de_reset" },
-    { "click": "UpgradeTree/Upgrades/UpgradeNode/btn_buy" },
-    { "wait": 0.3 },
-    { "shot": "12b_tooltip_you_are_boss_sem_pontos" },
-    { "click": "UpgradeTree/Upgrades/UpgradeNode6/btn_buy" },
-    { "wait": 0.3 },
-    { "probe": "/root/GameState", "props": ["reset_points", "permanent_upgrades"] },
-    { "shot": "13_comprou_reset_upgrade" },
-    { "click": "UpgradeTree/nine_back_to_button/btn_interact" },
-    { "wait_node": "Main/main_panel/PopupBar/Panel/btnClick", "timeout": 10 },
-    { "wait": 0.5 },
-    { "probe": "/root/GameState", "props": ["points_bar", "clicks", "reset_points"] },
-    { "shot": "14_voltou_ao_gameplay" },
-
-    { "wait": 10.0 },
-    { "shot": "15_boss" },
-    { "quit": true }
+    {
+      "delete": "user://teste_save.json"
+    },
+    {
+      "set": [
+        "/root/SaveSystem",
+        "save_file_path",
+        "user://teste_save.json"
+      ]
+    },
+    {
+      "wait_node": "Center/PowerButton",
+      "timeout": 5
+    },
+    {
+      "shot": "00_boot_desligado"
+    },
+    {
+      "click": "Center/PowerButton"
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "shot": "01_logo"
+    },
+    {
+      "wait_node": "Panel/PopupBar/Panel/btnClick",
+      "timeout": 30
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "02_intro"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnClick",
+      "times": 30,
+      "interval": 0.05
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "03_intro_cheia"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnDone"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "04_janela_de_erro"
+    },
+    {
+      "click": "Panel/bg_windowError/btnClickToNext"
+    },
+    {
+      "wait_node": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "timeout": 10
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "05_gameplay"
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "points_bar",
+        "clicks",
+        "reset_points"
+      ]
+    },
+    {
+      "click": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "times": 65,
+      "interval": 0.04
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "points_bar",
+        "clicks",
+        "reset_points"
+      ]
+    },
+    {
+      "shot": "06_cinquenta_pontos"
+    },
+    {
+      "click": "Desktop/Windows/WinStore/Store/ScrollContainer/VBoxContainer/[upgrade_name=Faster Clicking]/Row/button_upgrade"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "points_bar",
+        "resetable_stats"
+      ]
+    },
+    {
+      "shot": "07_comprou_faster_clicking"
+    },
+    {
+      "click": "Desktop/Windows/WinStore/Store/ScrollContainer/VBoxContainer/[upgrade_name=Extra Points]/Row/button_upgrade"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "08_sem_pontos"
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "points_bar",
+        1000
+      ]
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "clicks",
+        150
+      ]
+    },
+    {
+      "click": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "09_upgrades_destravados"
+    },
+    {
+      "click": "Desktop/Windows/WinStore/Store/ScrollContainer/VBoxContainer/[upgrade_name=Equality Bar]/Row/button_upgrade"
+    },
+    {
+      "wait": 2.5
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "points_bar",
+        "clicks"
+      ]
+    },
+    {
+      "shot": "10_barra_automatica"
+    },
+    {
+      "click": "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#1/Rows/Head/btnUpgrade"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "points_bar"
+      ]
+    },
+    {
+      "shot": "11_upgrade_barra_automatica"
+    },
+    {
+      "set": [
+        "CorruptionFx",
+        "level",
+        0.9
+      ]
+    },
+    {
+      "call": [
+        "CorruptionFx",
+        "glitch_now"
+      ]
+    },
+    {
+      "wait": 0.1
+    },
+    {
+      "shot": "11a_corrupcao"
+    },
+    {
+      "call": [
+        "CorruptionFx",
+        "glitch_now"
+      ]
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "reset_points",
+        5
+      ]
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "11b_menu_iniciar"
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_shutdown"
+    },
+    {
+      "wait_node": "UpgradeTree/Upgrades/UpgradeNode/btn_buy",
+      "timeout": 10
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "12_tela_de_reset"
+    },
+    {
+      "click": "UpgradeTree/Upgrades/UpgradeNode/btn_buy"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "12b_tooltip_you_are_boss_sem_pontos"
+    },
+    {
+      "click": "UpgradeTree/Upgrades/UpgradeNode6/btn_buy"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "reset_points",
+        "permanent_upgrades"
+      ]
+    },
+    {
+      "shot": "13_comprou_reset_upgrade"
+    },
+    {
+      "click": "UpgradeTree/nine_back_to_button/btn_interact"
+    },
+    {
+      "wait_node": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "timeout": 10
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "points_bar",
+        "clicks",
+        "reset_points"
+      ]
+    },
+    {
+      "shot": "14_voltou_ao_gameplay"
+    },
+    {
+      "wait": 10.0
+    },
+    {
+      "shot": "15_boss"
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "phone_portrait"
+        ]
+      ]
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "shot": "16_celular_em_pe"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/Tasks/task_WinStore"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "17_celular_loja"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/Tasks/task_WinProcesses"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "18_celular_processos"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/Tasks/task_WinLog"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "19_celular_terminal"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/Tasks/task_WinSystem"
+    },
+    {
+      "click": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "times": 10,
+      "interval": 0.05
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "20_celular_sistema"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "21_celular_menu"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "phone_landscape"
+        ]
+      ]
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "shot": "22_celular_deitado"
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "desktop"
+        ]
+      ]
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "shot": "23_volta_mesa"
+    },
+    {
+      "quit": true
+    }
   ]
 }

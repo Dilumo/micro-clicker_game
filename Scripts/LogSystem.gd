@@ -1,18 +1,25 @@
-# LogSystem.gd: janela LOG do gameplay (terminal do universo).
-# Mostra o histórico do NotificationSystem (sobrevive à troca de cena) e as mensagens novas.
-# Linha: "[12:04:33] System> mensagem", com cor por tipo. Rola sozinho até a última linha,
-# guarda no máximo max_messages linhas na tela e agrupa o som de rajadas.
-# O botão do canto minimiza/restaura a área de texto.
+# LogSystem.gd: terminal do universo ("C:\UNIVERSE>"), estilo MS-DOS.
+# Mostra o histórico do NotificationSystem (sobrevive à troca de cena) e as mensagens novas,
+# digitadas letra a letra, com o prompt e o cursor piscando no fim.
+# Linha: "[12:04:33] SYSTEM> mensagem", com cor por tipo. Rola sozinho até a última linha,
+# guarda no máximo max_messages linhas e agrupa o som de rajadas.
 # Sem o NotificationSystem, escuta o EventBus direto (sem histórico).
-extends Control
+extends Container
 
 @export var max_messages: int = 40
 @export var log_container: VBoxContainer
-@export var system_song: AudioStreamPlayer2D
+@export var system_song: Node
+@export var prompt_cursor: Control
+## Mantido por compatibilidade; as linhas agora são criadas em código
 @export var message_scene: PackedScene
+## Tamanho da letra; 0 = acompanha o tema (2 pontos abaixo do padrão)
+@export var font_size := 0
+## Segundos por letra ao "digitar" uma linha nova (com teto por linha)
+@export var type_speed := 0.012
 
+const MAX_TYPE_TIME := 0.7
 const COLORS := {
-	"system": Color(0.8, 0.8, 0.8),
+	"system": Color(0.75, 0.75, 0.75),
 	"info": Color(0.35, 0.7, 1.0),
 	"unlock": Color(0.3, 1.0, 0.3),
 	"alert": Color(1.0, 1.0, 0.2),
@@ -23,15 +30,18 @@ const COLORS := {
 var _pending: Array[Dictionary] = []
 var _flush_queued := false
 var _scroll: ScrollContainer
-var _content: Control
+var _prompt: Control
+var _blink: Tween
 
 
 func _ready() -> void:
 	_scroll = log_container.get_parent() as ScrollContainer
-	_content = _scroll.get_parent() as Control
-	var close := get_node_or_null("Panel/nine_background/btnClose") as Button
-	if close:
-		close.pressed.connect(toggle_minimized)
+	_prompt = prompt_cursor.get_parent() as Control if prompt_cursor else null
+	if _prompt:
+		for label in _prompt.get_children():
+			if label is Label:
+				label.add_theme_font_override("font", Win98.mono_font())
+	_start_blink()
 	var history := get_node_or_null("/root/NotificationSystem")
 	if history:
 		for entry in history.history:
@@ -43,8 +53,29 @@ func _ready() -> void:
 				"message": message, "type": type}, true))
 
 
+## Minimiza a janela onde o terminal está (ou só esconde o texto, se estiver solto).
 func toggle_minimized() -> void:
-	_content.visible = not _content.visible
+	var w := get_parent()
+	if w and w.has_method("minimize"):
+		if w.is_minimized:
+			w.activate()
+		else:
+			w.minimize()
+	else:
+		_scroll.visible = not _scroll.visible
+
+
+func get_line_count() -> int:
+	return log_container.get_child_count() - (1 if _prompt else 0)
+
+
+# Cursor piscando: um Tween em laço de dois passos (nada por quadro)
+func _start_blink() -> void:
+	if prompt_cursor == null:
+		return
+	_blink = create_tween().set_loops()
+	_blink.tween_callback(func() -> void: prompt_cursor.modulate.a = 0.0).set_delay(0.5)
+	_blink.tween_callback(func() -> void: prompt_cursor.modulate.a = 1.0).set_delay(0.5)
 
 
 func _queue(entry: Dictionary, animate: bool) -> void:
@@ -60,12 +91,16 @@ func _flush() -> void:
 	_flush_queued = false
 	var play_sound := false
 	for entry in _pending:
-		log_container.add_child(_make_line(entry))
+		var line := _make_line(entry)
+		log_container.add_child(line)
+		if entry.animate and is_inside_tree():
+			_type_line(line, str(entry.message))
+		if _prompt:
+			log_container.move_child(_prompt, -1)  # O prompt fica sempre por último
 		if entry.animate and entry.type != "boss":
 			play_sound = true
 	_pending.clear()
-	# Remove o excesso na hora (antes, a contagem rodava antes do add_child adiado)
-	while log_container.get_child_count() > max_messages:
+	while get_line_count() > max_messages:
 		var old := log_container.get_child(0)
 		log_container.remove_child(old)
 		old.queue_free()
@@ -78,16 +113,30 @@ func _flush() -> void:
 		_scroll.scroll_vertical = int(_scroll.get_v_scroll_bar().max_value)
 
 
-func _make_line(entry: Dictionary) -> Control:
-	var line := message_scene.instantiate() as RichTextLabel
-	var color: String = COLORS.get(entry.type, Color.WHITE).to_html(false)
+func _make_line(entry: Dictionary) -> RichTextLabel:
+	var line := RichTextLabel.new()
 	line.bbcode_enabled = true
-	line.text = "[color=#777777][%s][/color] [b][color=#%s]%s>[/color][/b] [color=#%s]%s[/color]" % [
-		entry.time, color, entry.sender, color, _escape(entry.message)]
-	if entry.animate:
-		line.modulate.a = 0.0
-		line.create_tween().tween_property(line, "modulate:a", 1.0, 0.3)
+	line.fit_content = true
+	line.scroll_active = false
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_theme_font_override("normal_font", Win98.mono_font())
+	line.add_theme_font_override("bold_font", Win98.mono_font())
+	var fs := font_size if font_size > 0 else get_theme_default_font_size() - 2
+	line.add_theme_font_size_override("normal_font_size", fs)
+	line.add_theme_font_size_override("bold_font_size", fs)
+	var color: String = COLORS.get(entry.type, Color.WHITE).to_html(false)
+	line.text = "[color=#5a5a5a][%s][/color] [color=#%s]%s>[/color] [color=#%s]%s[/color]" % [
+		entry.time, color, str(entry.sender).to_upper().replace(" ", "_"), color, _escape(entry.message)]
 	return line
+
+
+# "Digita" a linha: o Tween nasce do terminal (já na árvore); linha removida no meio só para o Tween
+func _type_line(line: RichTextLabel, message: String) -> void:
+	line.visible_ratio = 0.0
+	var tween := create_tween()
+	tween.tween_property(line, "visible_ratio", 1.0, minf((message.length() + 20) * type_speed, MAX_TYPE_TIME))
 
 
 func _escape(text: String) -> String:

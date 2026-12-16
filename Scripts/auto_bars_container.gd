@@ -8,7 +8,17 @@ const AUTO_BAR_SCENE := preload("res://Scenes/auto_bar.tscn")
 const DATA_DIR := "res://Data/auto_bar"
 
 
+var _placeholder: Label
+
+
 func _ready() -> void:
+	_placeholder = Label.new()
+	_placeholder.name = "Empty"
+	_placeholder.text = "No processes running.\nInstall one from the Patch Store."
+	_placeholder.theme_type_variation = "SmallLabel"
+	_placeholder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_placeholder.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	add_child(_placeholder)
 	_restore()
 	EventBus.auto_bar_requested.connect(_on_auto_bar_requested)
 
@@ -32,6 +42,7 @@ func _on_auto_bar_requested(data: Resource) -> void:
 
 func _spawn(data: AutoBarData, state: Dictionary, announce: bool) -> void:
 	var bar := AUTO_BAR_SCENE.instantiate()
+	_placeholder.visible = false
 	add_child(bar)
 	bar.setup(data, state)
 	if announce:
