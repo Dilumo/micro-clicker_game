@@ -1,0 +1,404 @@
+{
+  "descricao": "Capturas para a página do itch.io (não é teste): save isolado com progresso no meio do jogo, três processos, Boss falando, exigência, erro falso, processos parados, Lixeira, KERNEL.SYS e o celular em pé. As capturas vão para replay_shots; copie para marketing/itch/screenshots.",
+  "steps": [
+    {
+      "delete": "user://teste_save.json"
+    },
+    {
+      "set": [
+        "/root/SaveSystem",
+        "save_file_path",
+        "user://teste_save.json"
+      ]
+    },
+    {
+      "wait_node": "Center/PowerButton",
+      "timeout": 5
+    },
+    {
+      "click": "Center/PowerButton"
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "wait_node": "Panel/PopupBar/Panel/btnClick",
+      "timeout": 30
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnClick",
+      "times": 30,
+      "interval": 0.05
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnDone"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Panel/bg_windowError/btnClickToNext"
+    },
+    {
+      "wait_node": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "timeout": 10
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "clicks",
+        4200
+      ]
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "points_bar",
+        18750
+      ]
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "reset_points",
+        7
+      ]
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "infinit_earned",
+        30
+      ]
+    },
+    {
+      "call": [
+        "/root/EventBus",
+        "emit_signal",
+        [
+          "reset_points_changed",
+          7
+        ]
+      ]
+    },
+    {
+      "click": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "times": 20,
+      "interval": 0.05
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer",
+        "spawn_by_key",
+        [
+          "equality_bar"
+        ]
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer",
+        "spawn_by_key",
+        [
+          "light_process"
+        ]
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer",
+        "spawn_by_key",
+        [
+          "time_process"
+        ]
+      ]
+    },
+    {
+      "set": [
+        "CorruptionFx",
+        "enabled",
+        false
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "curious"
+        ]
+      ]
+    },
+    {
+      "wait": 2.0
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/screen/base_boss",
+        "trigger_pause"
+      ]
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "shot": "01_area_de_trabalho"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "start_demand",
+        [
+          "click_rush"
+        ]
+      ]
+    },
+    {
+      "wait": 0.8
+    },
+    {
+      "click": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "times": 14,
+      "interval": 0.05
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "02_exigencia_do_boss"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "finish",
+        [
+          true
+        ]
+      ]
+    },
+    {
+      "wait": 2.2
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "start_demand",
+        [
+          "illegal_operation"
+        ]
+      ]
+    },
+    {
+      "wait": 0.8
+    },
+    {
+      "shot": "03_operacao_ilegal"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "finish",
+        [
+          true
+        ]
+      ]
+    },
+    {
+      "wait": 2.2
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses",
+        "activate"
+      ]
+    },
+    {
+      "set": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#2",
+        "stability",
+        1.0
+      ]
+    },
+    {
+      "set": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#3",
+        "stability",
+        1.0
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "furious"
+        ]
+      ]
+    },
+    {
+      "wait": 3.5
+    },
+    {
+      "shot": "04_processos_parados"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#2",
+        "repair"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#2",
+        "repair"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#3",
+        "repair"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer/#3",
+        "repair"
+      ]
+    },
+    {
+      "wait": 2.0
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "satisfied"
+        ]
+      ]
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinRecycleBin"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinRecycleBin/RecycleBin",
+        "open_file",
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "wait": 0.4
+    },
+    {
+      "shot": "05_lixeira"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinRecycleBin",
+        "minimize"
+      ]
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinKernel"
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "shot": "06_kernel"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinKernel",
+        "minimize"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "revelation"
+        ]
+      ]
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "phone_portrait"
+        ]
+      ]
+    },
+    {
+      "wait": 0.8
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinSystem",
+        "activate"
+      ]
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "07_celular_sistema"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses",
+        "activate"
+      ]
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "08_celular_processos"
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "desktop"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "quit": true
+    }
+  ]
+}
