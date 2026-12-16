@@ -1,11 +1,14 @@
-# dock.gd: dock "Universe 98" do editor. Duas abas:
+# dock.gd: dock "Universe 98" do editor. Três abas:
 # - Nova janela: cria uma Win98Window na área de trabalho da cena aberta, já com o módulo
 #   (cena) dentro, ícone, nome curto e encaixe no celular. Desfaz com Ctrl+Z.
 # - Falas do Boss: edita Data/boss/lines.tres por categoria, uma fala por linha.
+# - Traduções: atualiza o .pot e os .po de Data/i18n/ com os textos do jogo, lista o que falta
+#   traduzir em cada idioma e edita uma tradução por vez (confere os marcadores %s, %d, {n}).
 @tool
 extends VBoxContainer
 
 const Builder := preload("res://addons/universe98_tools/window_builder.gd")
+const Extractor := preload("res://Scripts/i18n/text_extractor.gd")
 const LINES_PATH := "res://Data/boss/lines.tres"
 const MAX_LINE := 140  # Acima disto a fala vira parede de texto no terminal do celular
 
@@ -29,6 +32,18 @@ var _text: TextEdit
 var _lines_status: Label
 var _current_category := ""
 
+# Traduções
+var _extractor: RefCounted
+var _translations: Dictionary = {}  # msgid -> tradução do idioma escolhido
+var _lang: OptionButton
+var _only_missing: CheckBox
+var _filter: LineEdit
+var _list: ItemList
+var _source: TextEdit
+var _translation: TextEdit
+var _tr_status: Label
+var _selected := ""
+
 
 func _ready() -> void:
 	var tabs := TabContainer.new()
@@ -36,6 +51,7 @@ func _ready() -> void:
 	add_child(tabs)
 	tabs.add_child(_build_window_tab())
 	tabs.add_child(_build_lines_tab())
+	tabs.add_child(_build_translation_tab())
 	_load_lines()
 
 
@@ -255,6 +271,160 @@ func _on_save_lines() -> void:
 		return
 	EditorInterface.get_resource_filesystem().update_file(LINES_PATH)
 	_status(_lines_status, "Salvo em %s." % LINES_PATH, false)
+
+
+# ================================================================ traduções
+
+func _build_translation_tab() -> Control:
+	var box := VBoxContainer.new()
+	box.name = "Traduções"
+	var update := Button.new()
+	update.text = "Atualizar textos do jogo (.pot e .po)"
+	update.tooltip_text = "Varre cenas, Data/ e scripts (tr() e I18n.key()). Mantém as traduções que já existem."
+	update.pressed.connect(_on_update_translations)
+	box.add_child(update)
+
+	var row := HBoxContainer.new()
+	row.add_child(_label("Idioma"))
+	_lang = OptionButton.new()
+	_lang.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lang.item_selected.connect(func(_i: int) -> void: _load_translations())
+	row.add_child(_lang)
+	box.add_child(row)
+
+	var filters := HBoxContainer.new()
+	_only_missing = CheckBox.new()
+	_only_missing.text = "Só sem tradução"
+	_only_missing.toggled.connect(func(_on: bool) -> void: _fill_list())
+	filters.add_child(_only_missing)
+	_filter = LineEdit.new()
+	_filter.placeholder_text = "buscar..."
+	_filter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_filter.text_changed.connect(func(_t: String) -> void: _fill_list())
+	filters.add_child(_filter)
+	box.add_child(filters)
+
+	_list = ItemList.new()
+	_list.custom_minimum_size = Vector2(0, 200)
+	_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_list.item_selected.connect(_on_text_selected)
+	box.add_child(_list)
+
+	box.add_child(_label("Original (inglês)"))
+	_source = TextEdit.new()
+	_source.editable = false
+	_source.custom_minimum_size = Vector2(0, 70)
+	_source.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	box.add_child(_source)
+	box.add_child(_label("Tradução"))
+	_translation = TextEdit.new()
+	_translation.custom_minimum_size = Vector2(0, 70)
+	_translation.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	box.add_child(_translation)
+	var save := Button.new()
+	save.text = "Salvar tradução"
+	save.pressed.connect(_on_save_translation)
+	box.add_child(save)
+	_tr_status = _label("")
+	_tr_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(_tr_status)
+	_fill_languages()
+	return box
+
+
+func _fill_languages() -> void:
+	_lang.clear()
+	for path in Extractor.po_files():
+		_lang.add_item(path.get_file().get_basename())
+	_load_translations()
+
+
+func _current_po() -> String:
+	if _lang.item_count == 0:
+		return ""
+	return "res://Data/i18n/%s.po" % _lang.get_item_text(_lang.selected)
+
+
+func _load_translations() -> void:
+	var po := _current_po()
+	_translations = Extractor.read_po(po) if not po.is_empty() else {}
+	_translations.erase("")
+	_fill_list()
+
+
+func _fill_list() -> void:
+	_list.clear()
+	var needle := _filter.text.to_lower()
+	var missing := 0
+	for id in _translations:
+		var done: bool = not str(_translations[id]).is_empty()
+		if not done:
+			missing += 1
+		if _only_missing.button_pressed and done:
+			continue
+		if not needle.is_empty() and not (needle in str(id).to_lower() or needle in str(_translations[id]).to_lower()):
+			continue
+		var i := _list.add_item(("" if done else "● ") + str(id).replace("\n", " ⏎ ").left(90))
+		_list.set_item_metadata(i, id)
+		if not done:
+			_list.set_item_custom_fg_color(i, Color(1, 0.7, 0.4))
+	_status(_tr_status, "%d textos, %d sem tradução." % [_translations.size(), missing], missing > 0)
+
+
+func _on_text_selected(index: int) -> void:
+	_selected = _list.get_item_metadata(index)
+	_source.text = _selected
+	_translation.text = _translations.get(_selected, "")
+
+
+func _on_update_translations() -> void:
+	_extractor = Extractor.new()
+	var result: Dictionary = _extractor.run()
+	_after_write(result)
+	var parts := PackedStringArray()
+	for lang in result.missing:
+		parts.append("%s: %d sem tradução" % [lang, result.missing[lang]])
+	_status(_tr_status, "%d textos no jogo. %s." % [result.total, ", ".join(parts)], false)
+
+
+func _on_save_translation() -> void:
+	if _selected.is_empty():
+		_status(_tr_status, "Escolha um texto na lista.", true)
+		return
+	var text := _translation.text
+	if not text.is_empty() and _markers(text) != _markers(_selected):
+		_status(_tr_status, "Os marcadores não batem com o original: %s." % ", ".join(_markers(_selected)), true)
+		return
+	var lang := _lang.get_item_text(_lang.selected)
+	_extractor = Extractor.new()
+	var result: Dictionary = _extractor.run({lang: {_selected: text}})
+	_after_write(result)
+	_status(_tr_status, "Salvo. %s: %d sem tradução." % [lang, result.missing.get(lang, 0)], false)
+
+
+## Recarrega a lista e avisa o editor que os arquivos mudaram
+func _after_write(_result: Dictionary) -> void:
+	var fs := EditorInterface.get_resource_filesystem()
+	fs.update_file("res://Data/i18n/textos.pot")
+	for path in Extractor.po_files():
+		fs.update_file(path)
+	var keep := _selected
+	var keep_lang := _lang.selected
+	_fill_languages()
+	if keep_lang >= 0 and keep_lang < _lang.item_count:
+		_lang.select(keep_lang)
+		_load_translations()
+	_selected = keep
+
+
+## %s, %d, %.2f, %% e {n}/{t}, na ordem em que aparecem
+static func _markers(text: String) -> PackedStringArray:
+	var re := RegEx.new()
+	re.compile("%[-+0-9.]*[sdfxX%]|\\{[a-z]+\\}")
+	var out := PackedStringArray()
+	for m in re.search_all(text):
+		out.append(m.get_string())
+	return out
 
 
 # ================================================================ utilidades de UI
