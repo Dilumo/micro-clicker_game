@@ -21,6 +21,8 @@ const DESIGN_AREA := Vector2(1152, 610)
 
 @export var windows_root: Control
 @export var start_icon: Texture2D
+## Janela que abre primeiro (no celular é a única à vista); vazio = a primeira da lista
+@export var start_window: Win98Window
 
 var compact := false
 var portrait := false
@@ -130,6 +132,8 @@ func _unregister(w: Win98Window) -> void:
 
 
 func _first_window() -> Win98Window:
+	if is_instance_valid(start_window) and start_window in _windows:
+		return start_window
 	for w in _windows:
 		if w.compact_dock == "none":
 			return w

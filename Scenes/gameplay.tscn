@@ -42,7 +42,7 @@ texture = ExtResource("7_1jny6")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Desktop" type="Control" parent="." node_paths=PackedStringArray("windows_root")]
+[node name="Desktop" type="Control" parent="." node_paths=PackedStringArray("windows_root", "start_window")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,6 +52,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_desk")
 windows_root = NodePath("Windows")
+start_window = NodePath("Windows/WinSystem")
 start_icon = ExtResource("12_iwin")
 
 [node name="Windows" type="Control" parent="Desktop"]
