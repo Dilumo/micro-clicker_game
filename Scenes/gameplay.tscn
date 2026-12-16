@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dys6l7nqryxa6" path="res://Scenes/upgrade.tscn" id="4_vahnc"]
 [ext_resource type="Resource" uid="uid://dbxlkobdwd62c" path="res://Data/upgrades.tres" id="5_c8kff"]
 [ext_resource type="Texture2D" uid="uid://dpbcaapnbxpu7" path="res://Assets/Sprites/background_02.png" id="7_1jny6"]
-[ext_resource type="AudioStream" uid="uid://utqr4vann00c" path="res://Assets/Sounds/Music/lonely-10117.wav" id="9_qmo22"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/Music/lonely-10117.ogg" id="9_qmo22"]
 [ext_resource type="PackedScene" uid="uid://c5h01x1pkgbx8" path="res://Scenes/shader_layer.tscn" id="10_a7los"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lt3bi"]
