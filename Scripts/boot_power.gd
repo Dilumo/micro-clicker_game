@@ -3,7 +3,9 @@
 # Clique, toque ou qualquer tecla ligam.
 extends Control
 
-const NEXT_SCENE := "res://Scenes/logo_screen.tscn"
+## Com save vai direto para o carregamento; sem save, para a intro
+const LOADING_SCENE := "res://Scenes/loading.tscn"
+const INTRO_SCENE := "res://Scenes/main.tscn"
 
 @onready var power_button: Button = %PowerButton
 @onready var hint: Label = %Hint
@@ -34,4 +36,5 @@ func _power_on() -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "modulate", Color(1.6, 1.6, 1.6), 0.08)
 	tween.tween_property(self, "modulate", Color.BLACK, 0.35)
-	tween.tween_callback(GameManagement.go_to_scene.bind(NEXT_SCENE))
+	var next := LOADING_SCENE if SaveSystem.has_save() else INTRO_SCENE
+	tween.tween_callback(GameManagement.go_to_scene.bind(next))

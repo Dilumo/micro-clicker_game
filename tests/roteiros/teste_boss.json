@@ -25,9 +25,6 @@
       "wait": 1.5
     },
     {
-      "shot": "01_logo"
-    },
-    {
       "wait_node": "Panel/PopupBar/Panel/btnClick",
       "timeout": 30
     },
