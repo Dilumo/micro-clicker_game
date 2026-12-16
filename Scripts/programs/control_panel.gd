@@ -19,7 +19,7 @@ func _ready() -> void:
 	if save and save.has_method("peek_section"):
 		load_save_data(save.peek_section(SAVE_KEY))
 	var col := ProgramUI.scroll_column(self)
-	col.add_child(ProgramUI.label("Master volume"))
+	col.add_child(ProgramUI.label(I18n.key("Master volume")))
 	_volume = HSlider.new()
 	_volume.name = "Volume"
 	_volume.min_value = 0.0
@@ -31,17 +31,43 @@ func _ready() -> void:
 		settings.volume = v
 		_apply())
 	col.add_child(_volume)
-	_check(col, "music", "Music of the spheres")
-	_check(col, "corruption", "Reality glitches (window corruption)")
-	_check(col, "noise", "Screen noise (desktop only)")
+	_check(col, "music", I18n.key("Music of the spheres"))
+	_check(col, "corruption", I18n.key("Reality glitches (window corruption)"))
+	_check(col, "noise", I18n.key("Screen noise (desktop only)"))
 	var boss := CheckBox.new()
 	boss.name = "check_mute_boss"
-	boss.text = "Mute THE BOSS (requires administrator)"
+	boss.text = I18n.key("Mute THE BOSS (requires administrator)")
 	boss.disabled = true
 	boss.focus_mode = Control.FOCUS_NONE
 	col.add_child(boss)
-	col.add_child(ProgramUI.label("Some settings cannot be changed. They were never settings.", "SmallLabel"))
+	_add_language(col)
+	col.add_child(ProgramUI.label(I18n.key("Some settings cannot be changed. They were never settings."), "SmallLabel"))
 	_apply.call_deferred()  # Depois que os outros módulos da cena estiverem prontos
+
+
+## Idioma: só aparece com o autoload Language (fica fora do save, em user://settings.cfg)
+func _add_language(col: Control) -> void:
+	var lang := get_node_or_null("/root/Language")
+	if lang == null:
+		return
+	col.add_child(ProgramUI.label(I18n.key("Language")))
+	var row := HBoxContainer.new()
+	row.name = "LanguageRow"
+	var group := ButtonGroup.new()
+	for code in lang.LANGUAGES:
+		var b := Button.new()
+		b.name = "lang_" + code
+		b.text = lang.LANGUAGES[code]
+		b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # O nome do idioma fica no próprio idioma
+		b.toggle_mode = true
+		b.button_group = group
+		b.button_pressed = code == lang.current
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(0, 32)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(lang.set_language.bind(code))
+		row.add_child(b)
+	col.add_child(row)
 
 
 func _check(col: Control, key: String, text: String) -> void:

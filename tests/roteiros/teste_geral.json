@@ -387,6 +387,40 @@
       "shot": "23_volta_mesa"
     },
     {
+      "set": [
+        "/root/Language",
+        "persist",
+        false
+      ]
+    },
+    {
+      "call": [
+        "/root/Language",
+        "set_language",
+        [
+          "pt_BR"
+        ]
+      ]
+    },
+    {
+      "wait": 0.4
+    },
+    {
+      "shot": "98_idioma_pt_br"
+    },
+    {
+      "call": [
+        "/root/Language",
+        "set_language",
+        [
+          "en"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
       "quit": true
     }
   ]

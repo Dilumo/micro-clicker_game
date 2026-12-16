@@ -128,7 +128,7 @@ func _show_floating_number(value: int, critical: bool) -> void:
 
 
 func update_description_values() -> void:
-	description_values.text = "bar/give: %d  .  bar/progress/click: %s%%" % [
+	description_values.text = tr("bar/give: %d  .  bar/progress/click: %s%%") % [
 		GameState.get_main_bar_points(), str(GameState.get_main_bar_speed())]
 
 
@@ -143,3 +143,7 @@ func _play_feedback() -> void:
 	_fx_tween = create_tween().set_parallel()
 	_fx_tween.tween_property(bar, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_fx_tween.tween_property(bar, "modulate", _original_color, 0.1)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		update_description_values()

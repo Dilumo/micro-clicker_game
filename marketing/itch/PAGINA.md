@@ -29,6 +29,7 @@ Para refazer as capturas: rode o roteiro `tests/roteiros/capturas_itch.json` e c
   - Marque **Fullscreen button**.
   - **SharedArrayBuffer support: desmarcado.** A build é sem threads e não precisa dele; marcar só atrapalha.
   - *Click to launch in fullscreen* desmarcado: a tela de "Power" do jogo já serve de clique para liberar o áudio.
+- **Languages:** English e Portuguese (Brazil). O jogo abre no idioma do navegador e tem o seletor na tela de "Power" e no Painel de controle.
 - **Tags** (até 10): `clicker`, `incremental`, `idle`, `retro`, `windows-98`, `satire`, `surreal`, `dark-humor`, `pixel-art`, `short`.
 - **Visibility:** comece em *Draft* ou *Restricted* para conferir a página antes de abrir.
 
@@ -87,6 +88,7 @@ and he shares all of them in the terminal.
 - Programs on the desktop: Statistics, Recycle Bin (with files that should have been deleted), Control Panel.
 - Prestige layers: reboot the universe for /infinit/bars, format it for /kernel/patches.
 - Plays in the browser, on desktop and on mobile. Progress is saved in the browser.
+- English and Brazilian Portuguese (Português do Brasil).
 
 ### Controls
 Mouse or touch. Click. Then click again. That is the job.
@@ -95,7 +97,7 @@ Mouse or touch. Click. Then click again. That is the job.
 C:\UNIVERSE> _
 ```
 
-*(Se quiser, uma linha final em português: "Também em português? Ainda não. O Boss não paga hora extra para tradução.")*
+*(Linha final em português, opcional: "Também em português do Brasil. O Boss reclamou do custo da tradução.")*
 
 ## Dicas finais
 

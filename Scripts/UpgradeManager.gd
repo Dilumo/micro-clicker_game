@@ -21,7 +21,7 @@ func _ready() -> void:
 		list_container = get_node_or_null("ScrollContainer/VBoxContainer")
 	_placeholder = Label.new()
 	_placeholder.name = "Empty"
-	_placeholder.text = "No patches available yet.\nKeep the universe running."
+	_placeholder.text = I18n.key("No patches available yet.\nKeep the universe running.")
 	_placeholder.theme_type_variation = "SmallLabel"
 	_placeholder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_placeholder.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -83,7 +83,7 @@ func _add_card(u: UpgradeData) -> void:
 	list_container.add_child(card)
 	_shown[u.name] = card
 	_placeholder.visible = false
-	EventBus.notify.emit("System", "New upgrade available: %s" % u.name, "unlock")
+	EventBus.notify.emit("System", tr("New upgrade available: %s") % tr(u.name), "unlock")
 
 
 func purchase_upgrade(upgrade_name: String) -> void:

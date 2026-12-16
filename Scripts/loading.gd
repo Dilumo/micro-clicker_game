@@ -2,10 +2,10 @@ extends Control
 
 @export var gameplay_scene_path : String = "res://Scenes/gameplay.tscn"  # Cena do gameplay
 @export var loading_commands : Array = [  # Comandos fictícios para exibição
-	"Loading Universal Operating System...",
-	"Initializing Quantum Processes...",
-	"Connecting to Infinite Realities...",
-	"Done."
+	I18n.key("Loading Universal Operating System..."),
+	I18n.key("Initializing Quantum Processes..."),
+	I18n.key("Connecting to Infinite Realities..."),
+	I18n.key("Done.")
 ]
 @export var command_delay : float = 1.0  # Intervalo entre os comandos
 @export var minimum_loading_time : float = 5.0  # Tempo mínimo de *loading*
@@ -45,7 +45,7 @@ func start_loading_animation() -> void:
 
 # Mostra cada comando na tela
 func _display_command(command : String) -> void:
-	command_label.text += command + "\n"
+	command_label.text += tr(command) + "\n"
 	change_command_sound.play()
 
 # Marca o fim da animação de *loading*

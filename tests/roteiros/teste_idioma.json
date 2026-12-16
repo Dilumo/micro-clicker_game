@@ -1,0 +1,350 @@
+{
+  "descricao": "Idioma: seletor da tela de boot, jogo inteiro em pt-BR (intro, área de trabalho, exigência do Boss, menu Iniciar, Lixeira, Estatísticas, KERNEL.SYS, Painel de controle), volta para inglês pelo Painel e celular em pé. Não grava a escolha do jogador (Language.persist = false).",
+  "steps": [
+    {
+      "set": [
+        "/root/Language",
+        "persist",
+        false
+      ]
+    },
+    {
+      "call": [
+        "/root/Language",
+        "set_language",
+        [
+          "en"
+        ]
+      ]
+    },
+    {
+      "delete": "user://teste_save.json"
+    },
+    {
+      "set": [
+        "/root/SaveSystem",
+        "save_file_path",
+        "user://teste_save.json"
+      ]
+    },
+    {
+      "wait_node": "Center/PowerButton",
+      "timeout": 5
+    },
+    {
+      "shot": "i00_boot_en"
+    },
+    {
+      "click": "LanguageSwitch/lang_pt_BR"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "probe": "/root/Language",
+      "props": [
+        "current"
+      ]
+    },
+    {
+      "shot": "i01_boot_pt"
+    },
+    {
+      "click": "Center/PowerButton"
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "wait_node": "Panel/PopupBar/Panel/btnClick",
+      "timeout": 30
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "i02_intro_pt"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnClick",
+      "times": 30,
+      "interval": 0.05
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnDone"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "i03_erro_pt"
+    },
+    {
+      "click": "Panel/bg_windowError/btnClickToNext"
+    },
+    {
+      "wait_node": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "timeout": 10
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "clicks",
+        4200
+      ]
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "points_bar",
+        18750
+      ]
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "reset_points",
+        7
+      ]
+    },
+    {
+      "click": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "times": 20,
+      "interval": 0.05
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer",
+        "spawn_by_key",
+        [
+          "equality_bar"
+        ]
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer",
+        "spawn_by_key",
+        [
+          "light_process"
+        ]
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses/ProcessList/AutoBarsContainer",
+        "spawn_by_key",
+        [
+          "time_process"
+        ]
+      ]
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "shot": "i04_area_de_trabalho_pt"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "start_demand",
+        [
+          "click_rush"
+        ]
+      ]
+    },
+    {
+      "wait": 0.8
+    },
+    {
+      "shot": "i05_exigencia_pt"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "finish",
+        [
+          false
+        ]
+      ]
+    },
+    {
+      "wait": 2.2
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "i06_menu_iniciar_pt"
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinRecycleBin"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinRecycleBin/RecycleBin",
+        "open_file",
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "wait": 0.4
+    },
+    {
+      "shot": "i07_lixeira_pt"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinRecycleBin",
+        "minimize"
+      ]
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinStats"
+    },
+    {
+      "wait": 1.3
+    },
+    {
+      "shot": "i08_estatisticas_pt"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinStats",
+        "minimize"
+      ]
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinKernel"
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "shot": "i09_kernel_pt"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinKernel",
+        "minimize"
+      ]
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinControlPanel"
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "shot": "i10_painel_pt"
+    },
+    {
+      "click": "Desktop/Windows/WinControlPanel/ControlPanel/Scroll/Column/LanguageRow/lang_en"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "probe": "/root/Language",
+      "props": [
+        "current"
+      ]
+    },
+    {
+      "shot": "i11_painel_volta_en"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinControlPanel",
+        "minimize"
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "i12_area_de_trabalho_en"
+    },
+    {
+      "call": [
+        "/root/Language",
+        "set_language",
+        [
+          "pt_BR"
+        ]
+      ]
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "phone_portrait"
+        ]
+      ]
+    },
+    {
+      "wait": 0.8
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinProcesses",
+        "activate"
+      ]
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "i13_celular_pt"
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "desktop"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "quit": true
+    }
+  ]
+}

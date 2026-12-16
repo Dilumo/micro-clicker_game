@@ -253,6 +253,6 @@ func trigger_pause() -> void:
 	if line.is_empty() and messages.size() > 0:
 		line = messages[randi() % messages.size()]
 	if not line.is_empty():
-		EventBus.notify.emit("The Boss", line, "boss")
+		EventBus.notify.emit("The Boss", tr(line), "boss")
 	await get_tree().create_timer(shake_duration + 0.5).timeout
 	_paused = false

@@ -14,7 +14,7 @@ var _placeholder: Label
 func _ready() -> void:
 	_placeholder = Label.new()
 	_placeholder.name = "Empty"
-	_placeholder.text = "No processes running.\nInstall one from the Patch Store."
+	_placeholder.text = I18n.key("No processes running.\nInstall one from the Patch Store.")
 	_placeholder.theme_type_variation = "SmallLabel"
 	_placeholder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_placeholder.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -47,7 +47,7 @@ func _spawn(data: AutoBarData, state: Dictionary, announce: bool) -> void:
 	bar.setup(data, state)
 	if announce:
 		bar.play_spawn_sound()
-		EventBus.notify.emit("System", "New process online: %s" % data.bar_name, "unlock")
+		EventBus.notify.emit("System", tr("New process online: %s") % tr(data.bar_name), "unlock")
 
 
 ## Cria uma barra pelos dados em Data/auto_bar/<key>.tres (público para testes e ferramentas).

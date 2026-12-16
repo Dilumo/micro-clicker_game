@@ -58,7 +58,7 @@ func purchase_upgrade() -> void:
 	update_visual_state()
 	upgrade_purchased.emit()
 	EventBus.reset_upgrade_bought.emit(upgrade_data.name)
-	EventBus.notify.emit("System", "Permanent patch installed: %s" % upgrade_data.name, "unlock")
+	EventBus.notify.emit("System", tr("Permanent patch installed: %s") % tr(upgrade_data.name), "unlock")
 	EventBus.save_requested.emit()
 
 

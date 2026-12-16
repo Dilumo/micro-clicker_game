@@ -67,3 +67,6 @@ signal lore_file_opened(file_name: String)
 signal universe_formatted(gain: int)
 ## Mudou o saldo ou um upgrade do kernel
 signal kernel_changed
+
+# Idioma (Language)
+signal language_changed(locale: String)

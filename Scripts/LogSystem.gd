@@ -128,8 +128,15 @@ func _make_line(entry: Dictionary) -> RichTextLabel:
 	line.add_theme_font_size_override("bold_font_size", fs)
 	var color: String = COLORS.get(entry.type, Color.WHITE).to_html(false)
 	line.text = "[color=#5a5a5a][%s][/color] [color=#%s]%s>[/color] [color=#%s]%s[/color]" % [
-		entry.time, color, str(entry.sender).to_upper().replace(" ", "_"), color, _escape(entry.message)]
+		entry.time, color, tr(str(entry.sender)).to_upper().replace(" ", "_"), color, _escape(entry.message)]
+	# Já vem traduzida e montada: não deixa o RichTextLabel procurar a linha no .po
+	line.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	return line
+
+
+## Remetentes que aparecem no terminal (marcados para tradução)
+static func _senders() -> Array:
+	return [I18n.key("System"), I18n.key("The Boss")]
 
 
 # "Digita" a linha: o Tween nasce do terminal (já na árvore); linha removida no meio só para o Tween

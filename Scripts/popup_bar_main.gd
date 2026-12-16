@@ -53,7 +53,7 @@ func _on_progress_button_pressed():
 # Quando a barra é preenchida
 func on_bar_full():
 	progress_button.disabled = true
-	label.text = "Game loaded!"
+	label.text = I18n.key("Game loaded!")
 	emit_signal("bar_full")
 	update_done_button()
 
