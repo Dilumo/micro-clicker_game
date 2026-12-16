@@ -1,9 +1,13 @@
-[gd_scene load_steps=6 format=3 uid="uid://brh6y7wx3e5o6"]
+[gd_scene load_steps=11 format=3 uid="uid://brh6y7wx3e5o6"]
 
 [ext_resource type="Texture2D" uid="uid://yjywn6wt1sjg" path="res://Assets/Sprites/the_boss/base.png" id="4_k0gsf"]
 [ext_resource type="Texture2D" uid="uid://ctqla7ldxkv1f" path="res://Assets/Sprites/the_boss/eye_ball.png" id="5_5kgme"]
 [ext_resource type="Script" path="res://Scripts/base_boss.gd" id="5_uvf53"]
 [ext_resource type="Resource" path="res://Data/boss/lines.tres" id="6_lines"]
+[ext_resource type="Script" path="res://Scripts/boss/boss_brain.gd" id="8_brain"]
+[ext_resource type="Script" path="res://Scripts/boss/boss_demands.gd" id="9_dem"]
+[ext_resource type="Resource" path="res://Data/boss/demands.tres" id="10_dlist"]
+[ext_resource type="Texture2D" uid="uid://ctspcxbhbcjjt" path="res://Assets/Sprites/erro_icon.png" id="11_err"]
 [ext_resource type="AudioStream" uid="uid://5h0rwmvlhvvn" path="res://Assets/Sounds/the_boss/tectecturin.wav" id="7_ahu8p"]
 
 [node name="TheBoss" type="Control"]
@@ -51,3 +55,13 @@ expand_mode = 1
 
 [node name="talking" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_ahu8p")
+
+[node name="BossBrain" type="Node" parent="."]
+script = ExtResource("8_brain")
+lines = ExtResource("6_lines")
+
+[node name="BossDemands" type="Node" parent="."]
+script = ExtResource("9_dem")
+demands = ExtResource("10_dlist")
+error_icon = ExtResource("11_err")
+boss_icon = ExtResource("5_5kgme")

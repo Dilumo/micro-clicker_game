@@ -1,5 +1,6 @@
 # popup_bar.gd: barra principal ("Universal System"). Cada clique enche a barra;
 # cheia, gera pontos (com chance de crítico) pelo EventBus.
+# Pode ser travada por um tempo (EventBus.main_bar_lock_requested, punição do Boss).
 extends Container
 
 ## Mantido para quem quiser reagir só à barra principal
@@ -20,13 +21,37 @@ const FLOATING_NUMBER := preload("res://Scenes/floating_number.tscn")
 var current_progress: float = 0.0
 var _original_color: Color
 var _fx_tween: Tween
+var _lock_timer: Timer
 
 
 func _ready() -> void:
 	_original_color = bar.modulate
 	progress_button.pressed.connect(_on_progress_button_pressed)
 	EventBus.stats_changed.connect(update_description_values)
+	EventBus.main_bar_lock_requested.connect(lock)
+	_lock_timer = Timer.new()
+	_lock_timer.one_shot = true
+	_lock_timer.timeout.connect(_unlock)
+	add_child(_lock_timer)
 	reset_bar()
+
+
+## Trava o clique por um tempo (a barra fica avermelhada).
+func lock(seconds: float) -> void:
+	progress_button.disabled = true
+	if _fx_tween:
+		_fx_tween.kill()
+	bar.get_parent().modulate = Color(1.0, 0.4, 0.4)
+	_lock_timer.start(maxf(seconds, 0.01))
+
+
+func _unlock() -> void:
+	progress_button.disabled = false
+	bar.get_parent().modulate = Color.WHITE
+
+
+func is_locked() -> bool:
+	return progress_button.disabled
 
 
 func reset_bar() -> void:

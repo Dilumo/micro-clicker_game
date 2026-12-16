@@ -34,3 +34,18 @@ signal game_loaded
 # --- Mensagens (LOG / terminal) ---
 ## type: system, info, unlock, alert, error, boss
 signal notify(sender: String, message: String, type: String)
+
+# --- Boss ----------------------------------------------------------------
+## Humor do Boss mudou (sleeping, curious, satisfied, impatient, furious, revelation)
+signal boss_mood_changed(mood: String, previous: String)
+## Exigência do Boss começou / terminou
+signal boss_demand_started(id: String, text: String, seconds: float)
+signal boss_demand_finished(id: String, success: bool)
+
+# --- Efeitos temporários -------------------------------------------------
+## Pede um multiplicador temporário nos pontos ganhos (o GameState aplica)
+signal points_boost_requested(multiplier: float, seconds: float)
+## Multiplicador atual (1.0 = nenhum) e quanto tempo falta
+signal points_boost_changed(multiplier: float, seconds: float)
+## Pede para travar a barra principal por um tempo (a barra decide como)
+signal main_bar_lock_requested(seconds: float)

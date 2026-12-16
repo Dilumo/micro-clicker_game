@@ -97,6 +97,13 @@ func load_game() -> bool:
 	return true
 
 
+## Seção carregada para um módulo que ainda não existia no load (ex.: módulos da cena de
+## gameplay). O módulo pede no _ready; vazio se não houver.
+func peek_section(key: String) -> Dictionary:
+	var data = _pending_sections.get(key, {})
+	return data if data is Dictionary else {}
+
+
 func delete_save() -> void:
 	if has_save():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_file_path))

@@ -1,0 +1,452 @@
+{
+  "descricao": "Boss vivo: liga o jogo (save de teste isolado), passa pelos 6 humores do olho (set_mood), cumpre a exigência de cliques (bônus no GameState), falha a de silêncio (barra principal travada e destrava), fecha o erro falso a tempo, falha mais duas e confere o humor furioso, e mostra o erro falso no celular em pé. Atualize quando o Boss mudar.",
+  "steps": [
+    {
+      "delete": "user://teste_save.json"
+    },
+    {
+      "set": [
+        "/root/SaveSystem",
+        "save_file_path",
+        "user://teste_save.json"
+      ]
+    },
+    {
+      "wait_node": "Center/PowerButton",
+      "timeout": 5
+    },
+    {
+      "shot": "00_boot_desligado"
+    },
+    {
+      "click": "Center/PowerButton"
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "shot": "01_logo"
+    },
+    {
+      "wait_node": "Panel/PopupBar/Panel/btnClick",
+      "timeout": 30
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "02_intro"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnClick",
+      "times": 30,
+      "interval": 0.05
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "03_intro_cheia"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnDone"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "04_janela_de_erro"
+    },
+    {
+      "click": "Panel/bg_windowError/btnClickToNext"
+    },
+    {
+      "wait_node": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "timeout": 10
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "05_gameplay"
+    },
+    {
+      "probe": "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+      "props": [
+        "mood",
+        "fail_streak"
+      ]
+    },
+    {
+      "shot": "10_humor_inicial"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "sleeping"
+        ]
+      ]
+    },
+    {
+      "wait": 0.7
+    },
+    {
+      "shot": "11_humor_sleeping"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "curious"
+        ]
+      ]
+    },
+    {
+      "wait": 0.7
+    },
+    {
+      "shot": "12_humor_curious"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "satisfied"
+        ]
+      ]
+    },
+    {
+      "wait": 0.7
+    },
+    {
+      "shot": "13_humor_satisfied"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "impatient"
+        ]
+      ]
+    },
+    {
+      "wait": 0.7
+    },
+    {
+      "shot": "14_humor_impatient"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "furious"
+        ]
+      ]
+    },
+    {
+      "wait": 0.7
+    },
+    {
+      "shot": "15_humor_furious"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "revelation"
+        ]
+      ]
+    },
+    {
+      "wait": 0.7
+    },
+    {
+      "shot": "16_humor_revelation"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+        "set_mood",
+        [
+          "curious"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "start_demand",
+        [
+          "click_rush"
+        ]
+      ]
+    },
+    {
+      "wait_node": "Desktop/Windows/WinBoss/TheBoss/BossDemands/DemandLayer/Root/DemandDialog",
+      "timeout": 3
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "20_exigencia_cliques"
+    },
+    {
+      "click": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "times": 42,
+      "interval": 0.04
+    },
+    {
+      "wait": 0.2
+    },
+    {
+      "shot": "21_exigencia_cumprida"
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "points_bar",
+        "clicks",
+        "boost_multiplier"
+      ]
+    },
+    {
+      "probe": "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+      "props": [
+        "mood",
+        "fail_streak"
+      ]
+    },
+    {
+      "probe": "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+      "props": [
+        "progress"
+      ]
+    },
+    {
+      "wait": 2.2
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "start_demand",
+        [
+          "hands_off"
+        ]
+      ]
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "22_exigencia_silencio"
+    },
+    {
+      "click": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick"
+    },
+    {
+      "wait": 0.2
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinSystem/PopupBar",
+        "is_locked"
+      ]
+    },
+    {
+      "shot": "23_barra_travada"
+    },
+    {
+      "probe": "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+      "props": [
+        "mood",
+        "fail_streak"
+      ]
+    },
+    {
+      "wait": 4.5
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinSystem/PopupBar",
+        "is_locked"
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "start_demand",
+        [
+          "illegal_operation"
+        ]
+      ]
+    },
+    {
+      "wait_node": "Desktop/Windows/WinBoss/TheBoss/BossDemands/DemandLayer/Root/DemandDialog/Box/Buttons/btn_close",
+      "timeout": 3
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "24_erro_falso"
+    },
+    {
+      "click": "Desktop/Windows/WinBoss/TheBoss/BossDemands/DemandLayer/Root/DemandDialog/Box/Buttons/btn_close"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "points_bar",
+        "clicks",
+        "boost_multiplier"
+      ]
+    },
+    {
+      "shot": "25_erro_fechado"
+    },
+    {
+      "wait": 2.2
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "start_demand",
+        [
+          "install_patch"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "finish",
+        [
+          false
+        ]
+      ]
+    },
+    {
+      "wait": 0.2
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "start_demand",
+        [
+          "hands_off"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "finish",
+        [
+          false
+        ]
+      ]
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "probe": "Desktop/Windows/WinBoss/TheBoss/BossBrain",
+      "props": [
+        "mood",
+        "fail_streak"
+      ]
+    },
+    {
+      "shot": "26_furioso_por_falhas"
+    },
+    {
+      "wait": 2.2
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "phone_portrait"
+        ]
+      ]
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "start_demand",
+        [
+          "illegal_operation"
+        ]
+      ]
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "27_erro_celular_em_pe"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss/TheBoss/BossDemands",
+        "finish",
+        [
+          true
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "call": [
+        "/root/ScreenScaler",
+        "simulate",
+        [
+          "desktop"
+        ]
+      ]
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "call": [
+        "/root/SaveSystem",
+        "save_game",
+        [
+          true
+        ]
+      ]
+    },
+    {
+      "quit": true
+    }
+  ]
+}
