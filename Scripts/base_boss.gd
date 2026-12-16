@@ -50,8 +50,11 @@ var _blink_timer: Timer
 
 ## Pálpebras desenhadas por cima do olho (0 = aberta, 1 = fechada). O olho continua redondo;
 ## antes ele era achatado (scale.y) e virava um disco.
-const LID_COLOR := Color("1c3327")
-const LID_EDGE := Color("0b140f")
+## Estilo "vidrado" do sprite (Frutiger Aero): gradiente, sombra suave e brilho na borda,
+## sem contorno preto
+const LID_LIGHT := Color("5fa889")
+const LID_DARK := Color("1e4535")
+const LID_SHINE := Color(1, 1, 1, 0.45)
 var _lid: Control
 var lid_top := 0.0:
 	set(v):
@@ -151,15 +154,38 @@ func _draw_lid(c: Vector2, r: float, amount: float, top: bool) -> void:
 	var region := PackedVector2Array([Vector2(c.x - r - 2.0, c.y - dir * (r + 4.0)), Vector2(c.x + r + 2.0, c.y - dir * (r + 4.0))])
 	for i in range(edge.size() - 1, -1, -1):
 		region.append(edge[i])
+	# Pálpebra: gradiente do lado de fora (claro) para a borda (escuro), como uma superfície
+	# curva iluminada de cima
+	var far_y := c.y - dir * r
 	for poly in Geometry2D.intersect_polygons(circle, region):
-		_lid.draw_colored_polygon(poly, LID_COLOR)
-	# Linha dos cílios só dentro do olho
-	var lash := PackedVector2Array()
+		var cols := PackedColorArray()
+		for p in poly:
+			var t := clampf(absf(p.y - far_y) / maxf(absf(edge_y - far_y), 1.0), 0.0, 1.0)
+			cols.append(LID_LIGHT.lerp(LID_DARK, t) if top else LID_DARK.lerp(LID_LIGHT, 0.35 * (1.0 - t)))
+		_lid.draw_polygon(poly, cols)
+	# Sombra suave que a pálpebra projeta no olho
+	var band := r * 0.22
+	var shade := PackedVector2Array()
 	for p in edge:
-		if p.distance_to(c) <= r:
-			lash.append(p)
-	if lash.size() >= 2:
-		_lid.draw_polyline(lash, LID_EDGE, maxf(2.0, r * 0.06), true)
+		shade.append(p)
+	for i in range(edge.size() - 1, -1, -1):
+		shade.append(edge[i] + Vector2(0, dir * band))
+	for poly in Geometry2D.intersect_polygons(circle, shade):
+		var cols := PackedColorArray()
+		for p in poly:
+			var x_t := clampf((p.x - (c.x - r - 2.0)) / (2.0 * r + 4.0), 0.0, 1.0)
+			var e_y := edge_y + sag * sin(PI * x_t)
+			var d := clampf((p.y - e_y) * dir / band, 0.0, 1.0)
+			cols.append(Color(0.02, 0.12, 0.08, 0.38 * (1.0 - d)))
+		_lid.draw_polygon(poly, cols)
+	# Filete de brilho logo acima da borda (o reflexo de vidro do sprite)
+	var shine := PackedVector2Array()
+	for p in edge:
+		var q := p - Vector2(0, dir * maxf(2.0, r * 0.05))
+		if q.distance_to(c) <= r * 0.94:
+			shine.append(q)
+	if shine.size() >= 2 and top:
+		_lid.draw_polyline(shine, LID_SHINE, maxf(1.5, r * 0.035), true)
 
 
 func _schedule_blink() -> void:
