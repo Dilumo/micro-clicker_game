@@ -24,6 +24,7 @@
 #     { "scene": "res://Scenes/gameplay.tscn" },        # troca de cena direto
 #     { "set": ["/root/global", "save_file_path", "user://teste.json"] },  # muda uma propriedade
 #     { "probe": "/root/global", "props": ["points_bar", "clicks"] },     # loga valores (vão para a linha do tempo)
+#     { "call": ["/root/NotificationSystem", "notify", ["A", "oi", "info"]] },  # chama um método e loga o retorno
 #     { "delete": "user://teste.json" },   # apaga um arquivo de user:// (se existir)
 #     { "teleport": [0, 1, -10] },         # move o player (grupo "player"); 2 valores = 2D, 3 = 3D
 #     { "shot": "nome" },                  # salva user://replay_shots/nome.png
@@ -105,6 +106,8 @@ func _run(steps: Array) -> void:
 			await get_tree().process_frame
 		elif step.has("set"):
 			_set_prop(step.set)
+		elif step.has("call"):
+			_call(step.call)
 		elif step.has("probe"):
 			_probe(str(step.probe), step.get("props", []))
 		elif step.has("delete"):
@@ -249,6 +252,17 @@ func _set_prop(args: Array) -> void:
 	if typeof(node.get(str(args[1]))) == TYPE_INT and typeof(value) == TYPE_FLOAT:
 		value = int(value)
 	node.set(str(args[1]), value)
+
+
+func _call(args: Array) -> void:
+	var node := _find(str(args[0]))
+	var method := str(args[1])
+	if node == null or not node.has_method(method):
+		push_error("[InputReplay] call: alvo ou método inexistente: %s" % [args])
+		return
+	var params: Array = args[2] if args.size() > 2 else []
+	print("[Probe] %s.%s(%s) = %s" % [args[0], method, ", ".join(params.map(str)),
+		node.callv(method, params)])
 
 
 func _probe(path: String, props: Array) -> void:
