@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/boot_power.gd" id="1_boot"]
+[ext_resource type="Texture2D" uid="uid://cnphy7rxp0u2" path="res://Assets/Sprites/rest_upgrades/upgrades/turn_on_conscience.png" id="2_power"]
+[ext_resource type="FontFile" uid="uid://ftrtcyvfvchj" path="res://Assets/Fonts/Born2bSportyFS.otf" id="3_font"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font = ExtResource("3_font")
+font_size = 22
+font_color = Color(0.75, 0.75, 0.75, 1)
+
+[node name="BootPower" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_boot")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Center" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -110.0
+offset_right = 200.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PowerButton" type="Button" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "Power"
+focus_mode = 1
+icon = ExtResource("2_power")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Hint" type="Label" parent="Center"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "THE UNIVERSE IS OFF. CLICK TO POWER ON."
+label_settings = SubResource("LabelSettings_hint")
+horizontal_alignment = 1
