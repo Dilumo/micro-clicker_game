@@ -55,6 +55,15 @@ func _timer(callback: Callable) -> Timer:
 	return t
 
 
+func _kernel(id: String) -> int:
+	return GameState.get_kernel_level(id) if GameState.has_method("get_kernel_level") else 0
+
+
+## "Performance Review" do kernel: mais tempo nas exigências
+func _generosity() -> float:
+	return 1.0 + 0.25 * _kernel("generous_boss")
+
+
 func _brain() -> Node:
 	return get_tree().get_first_node_in_group("boss_brain")
 
@@ -98,8 +107,8 @@ func start_demand(demand_id: String) -> bool:
 	active = d
 	progress = 0
 	_show_dialog(d)
-	_deadline.start(d.seconds)
-	EventBus.boss_demand_started.emit(d.id, d.format_text(), d.seconds)
+	_deadline.start(d.seconds * _generosity())
+	EventBus.boss_demand_started.emit(d.id, d.format_text(), d.seconds * _generosity())
 	if d.type != "close_error":
 		EventBus.notify.emit("The Boss", d.format_text(), "boss")
 	return true
@@ -138,8 +147,9 @@ func finish(success: bool) -> void:
 	if _bar_tween:
 		_bar_tween.kill()
 	if success:
-		EventBus.points_boost_requested.emit(d.reward_multiplier, d.reward_seconds)
-		_show_result("ACCEPTED. /bars x%s for %d s." % [str(d.reward_multiplier), roundi(d.reward_seconds)])
+		var mult := d.reward_multiplier + 0.5 * _kernel("generous_boss")
+		EventBus.points_boost_requested.emit(mult, d.reward_seconds)
+		_show_result("ACCEPTED. /bars x%s for %d s." % [str(mult), roundi(d.reward_seconds)])
 	else:
 		if d.penalty_lock_seconds > 0.0:
 			EventBus.main_bar_lock_requested.emit(d.penalty_lock_seconds)
@@ -199,7 +209,7 @@ func _show_dialog(d: BossDemand) -> void:
 	_bar.value = 1.0
 	box.add_child(_bar)
 	_bar_tween = create_tween()
-	_bar_tween.tween_property(_bar, "value", 0.0, d.seconds)
+	_bar_tween.tween_property(_bar, "value", 0.0, d.seconds * _generosity())
 
 	if is_error:
 		var buttons := HBoxContainer.new()

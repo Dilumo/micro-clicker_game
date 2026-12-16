@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://b3ge04g80mqff"]
+[gd_scene load_steps=27 format=3 uid="uid://b3ge04g80mqff"]
 
 [ext_resource type="Script" path="res://Scripts/gameplay.gd" id="1_6xbc0"]
 [ext_resource type="PackedScene" uid="uid://utbtoomda1pk" path="res://Scenes/popup_bar.tscn" id="1_afaap"]
@@ -24,6 +24,8 @@
 [ext_resource type="Script" path="res://Scripts/programs/recycle_bin.gd" id="20_bin"]
 [ext_resource type="Script" path="res://Scripts/programs/control_panel.gd" id="21_panel"]
 [ext_resource type="Resource" path="res://Data/programs/recycle_bin.tres" id="22_lore"]
+[ext_resource type="Script" path="res://Scripts/programs/kernel.gd" id="23_kernel"]
+[ext_resource type="Resource" path="res://Data/kernel/kernel_upgrades.tres" id="24_kup"]
 
 [node name="Gameplay" type="Control" node_paths=PackedStringArray("audio_music")]
 layout_mode = 3
@@ -184,6 +186,20 @@ program = true
 [node name="ControlPanel" type="VBoxContainer" parent="Desktop/Windows/WinControlPanel"]
 layout_mode = 2
 script = ExtResource("21_panel")
+
+[node name="WinKernel" type="Container" parent="Desktop/Windows"]
+layout_mode = 0
+script = ExtResource("2_win")
+title = "KERNEL.SYS"
+icon = ExtResource("16_ierr")
+short_title = "Kernel"
+desktop_rect = Rect2(330, 30, 500, 540)
+program = true
+
+[node name="Kernel" type="VBoxContainer" parent="Desktop/Windows/WinKernel"]
+layout_mode = 2
+script = ExtResource("23_kernel")
+upgrades = ExtResource("24_kup")
 
 [node name="CorruptionFx" type="Node" parent="."]
 script = ExtResource("17_corr")

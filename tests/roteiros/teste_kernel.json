@@ -1,0 +1,237 @@
+{
+  "descricao": "Prestígio profundo: liga o jogo (save de teste), abre KERNEL.SYS bloqueado, dá 80 /infinit/bars ganhos, formata (dois cliques, recarrega o universo), confere 4 /kernel/patches e o universo zerado, compra Ghost Hand, Inheritance e Performance Review e confere que a mão fantasma enche a barra sem contar clique. Atualize quando o kernel mudar.",
+  "steps": [
+    {
+      "delete": "user://teste_save.json"
+    },
+    {
+      "set": [
+        "/root/SaveSystem",
+        "save_file_path",
+        "user://teste_save.json"
+      ]
+    },
+    {
+      "wait_node": "Center/PowerButton",
+      "timeout": 5
+    },
+    {
+      "shot": "00_boot_desligado"
+    },
+    {
+      "click": "Center/PowerButton"
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "wait_node": "Panel/PopupBar/Panel/btnClick",
+      "timeout": 30
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "02_intro"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnClick",
+      "times": 30,
+      "interval": 0.05
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "03_intro_cheia"
+    },
+    {
+      "click": "Panel/PopupBar/Panel/btnDone"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "04_janela_de_erro"
+    },
+    {
+      "click": "Panel/bg_windowError/btnClickToNext"
+    },
+    {
+      "wait_node": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "timeout": 10
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "05_gameplay"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinKernel"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "10_kernel_bloqueado"
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "infinit_earned",
+        80
+      ]
+    },
+    {
+      "set": [
+        "/root/GameState",
+        "reset_points",
+        12
+      ]
+    },
+    {
+      "call": [
+        "/root/EventBus",
+        "emit_signal",
+        [
+          "kernel_changed"
+        ]
+      ]
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "11_kernel_liberado"
+    },
+    {
+      "click": "Desktop/Windows/WinKernel/Kernel/btnFormat"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "12_format_armado"
+    },
+    {
+      "click": "Desktop/Windows/WinKernel/Kernel/btnFormat"
+    },
+    {
+      "wait": 2.0
+    },
+    {
+      "wait_node": "Desktop/Windows/WinSystem/PopupBar/Screen/Stack/btnClick",
+      "timeout": 20
+    },
+    {
+      "wait": 0.8
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "kernel_patches",
+        "formats",
+        "reset_points",
+        "infinit_earned",
+        "points_bar"
+      ]
+    },
+    {
+      "shot": "13_depois_do_format"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/btn_start"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "click": "Desktop/StartMenu/Row/Items/menu_WinKernel"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinKernel/Kernel",
+        "buy",
+        [
+          "autoclick"
+        ]
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinKernel/Kernel",
+        "buy",
+        [
+          "head_start"
+        ]
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinKernel/Kernel",
+        "buy",
+        [
+          "generous_boss"
+        ]
+      ]
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "kernel_patches",
+        "kernel_upgrades",
+        "clicks"
+      ]
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "14_kernel_comprado"
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinKernel",
+        "minimize"
+      ]
+    },
+    {
+      "wait": 6.5
+    },
+    {
+      "probe": "Desktop/Windows/WinSystem/PopupBar",
+      "props": [
+        "current_progress"
+      ]
+    },
+    {
+      "probe": "/root/GameState",
+      "props": [
+        "clicks",
+        "points_bar"
+      ]
+    },
+    {
+      "call": [
+        "/root/SaveSystem",
+        "save_game",
+        [
+          true
+        ]
+      ]
+    },
+    {
+      "quit": true
+    }
+  ]
+}

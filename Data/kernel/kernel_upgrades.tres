@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="KernelUpgradeList" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://Scripts/resourses/kernel_upgrade.gd" id="1_ku"]
+[ext_resource type="Script" path="res://Scripts/resourses/kernel_upgrade_list.gd" id="2_kl"]
+
+[sub_resource type="Resource" id="K_autoclick"]
+script = ExtResource("1_ku")
+id = "autoclick"
+title = "Ghost Hand"
+description = "Something clicks the main bar for you, once every few seconds. Don't ask what. It doesn't ask either."
+cost = 1
+cost_growth = 2.0
+max_level = 5
+
+[sub_resource type="Resource" id="K_stable_processes"]
+script = ExtResource("1_ku")
+id = "stable_processes"
+title = "Duct Tape"
+description = "Processes lose stability 50% slower per level. Nothing is fixed, just postponed."
+cost = 1
+cost_growth = 2.0
+max_level = 4
+
+[sub_resource type="Resource" id="K_generous_boss"]
+script = ExtResource("1_ku")
+id = "generous_boss"
+title = "Performance Review"
+description = "THE BOSS gives 25% more time and bigger bonuses per level. He calls it 'empathy'."
+cost = 2
+cost_growth = 2.0
+max_level = 3
+
+[sub_resource type="Resource" id="K_head_start"]
+script = ExtResource("1_ku")
+id = "head_start"
+title = "Inheritance"
+description = "Every new universe starts with 250 /bars per level. Some are born closer to the finish line."
+cost = 1
+cost_growth = 1.8
+max_level = 5
+
+[sub_resource type="Resource" id="K_lazy_exponent"]
+script = ExtResource("1_ku")
+id = "lazy_exponent"
+title = "Lazy Exponent"
+description = "/infinit/bars get cheaper to earn. Math, but tired."
+cost = 3
+cost_growth = 2.5
+max_level = 3
+
+[resource]
+script = ExtResource("2_kl")
+upgrades = Array[ExtResource("1_ku")]([SubResource("K_autoclick"), SubResource("K_stable_processes"), SubResource("K_generous_boss"), SubResource("K_head_start"), SubResource("K_lazy_exponent")])
