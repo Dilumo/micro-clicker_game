@@ -1,63 +1,56 @@
-# EffectSystem
+# EffectSystem.gd (autoload EffectSystem)
+# Tabela única de efeitos de upgrade. Os dados (upgrades.tres, reset_upgrades/*.tres) só
+# guardam o tipo e o valor; o que cada tipo faz fica aqui. Para criar um efeito novo,
+# acrescente uma entrada em EFFECTS e um caso em _apply.
 extends Node
-signal spawn_new_bar
-signal main_bar_update
-signal end_game
 
-func apply_effect(effect_type: String, effect_value: float, bar : Resource = null):
+const EFFECTS := {
+	"main_bar_speed": {"name": "Bar Speed", "desc": "Temporarily increases the speed of the main bar."},
+	"main_bar_points": {"name": "Bar Points", "desc": "Temporarily increases the points per completed main bar."},
+	"critical_hit": {"name": "Critical", "desc": "Chance to double the points of a completed bar."},
+	"permanent_main_bar_speed": {"name": "Base System Speed", "desc": "Permanently increases the base speed of the main bar."},
+	"permanent_main_bar_points": {"name": "Base System Points", "desc": "Permanently increases the points per completed main bar."},
+	"permanent_critical_hit": {"name": "Base System Critical", "desc": "Permanently increases the critical chance."},
+	"new_bar": {"name": "New Bar", "desc": "Adds a new automatic bar."},
+	"the_boss": {"name": "Be The Boss", "desc": "???"},
+}
+
+
+func has_effect(effect_type: String) -> bool:
+	return EFFECTS.has(effect_type)
+
+
+func apply_effect(effect_type: String, effect_value: float, bar: Resource = null) -> void:
+	if not has_effect(effect_type):
+		EventBus.notify.emit("System", "Unknown effect type: '%s'" % effect_type, "error")
+		return
+	_apply(effect_type, effect_value, bar)
+
+
+func _apply(effect_type: String, value: float, bar: Resource) -> void:
 	match effect_type:
 		"main_bar_speed":
-			global.resetable_stats["main_bar_speed_multiplier"] = effect_value
-			main_bar_update.emit()
+			GameState.set_stat("main_bar_speed_multiplier", value)
 		"main_bar_points":
-			global.resetable_stats["main_bar_points_bonus"] += int(effect_value)
-			main_bar_update.emit()
-		"permanent_main_bar_speed":
-			global.permanent_upgrades["main_bar_speed_base"] += effect_value
-		"permanent_main_bar_points":
-			global.permanent_upgrades["main_bar_points_base"] += int(effect_value)
-		"permanent_critical_hit":
-			global.permanent_upgrades["permanent_critical_hit"] += int(effect_value)
+			GameState.add_stat("main_bar_points_bonus", int(value))
 		"critical_hit":
-			global.resetable_stats["critical_hit"] = float(effect_value)
-		"new_bar":
-			spawn_new_bar.emit(bar)
-		"the_boss":
-			end_game.emit()
-		_:
-			NotificationSystem.notify("System", "Unknown effect type: " + effect_type, "error")
-			
-func get_readable_effect_name(effect_type: String) -> String:
-	match effect_type:
-		"main_bar_speed":
-			return "Bar Speed"
-		"main_bar_points":
-			return "Bar Points"
+			GameState.set_stat("critical_hit", value)
 		"permanent_main_bar_speed":
-			return "Base System Speed"
+			GameState.add_permanent("main_bar_speed_base", value)
 		"permanent_main_bar_points":
-			return "Base System Points"
-		"new_bar":
-			return "New Bar"
+			GameState.add_permanent("main_bar_points_base", int(value))
 		"permanent_critical_hit":
-			return "Base System Critical"
+			# Antes virava int e uma chance de 0.05 caía para 0
+			GameState.add_permanent("permanent_critical_hit", value)
+		"new_bar":
+			EventBus.auto_bar_requested.emit(bar)
 		"the_boss":
-			return "Be The Boss"
-		_:
-			return "Unknown Effect"
+			EventBus.end_game_requested.emit()
+
+
+func get_readable_effect_name(effect_type: String) -> String:
+	return EFFECTS.get(effect_type, {}).get("name", "Unknown Effect")
 
 
 func get_readable_effect(effect_type: String) -> String:
-	match effect_type:
-		"main_bar_speed":
-			return "Temporarily increases the speed of the main bar."
-		"main_bar_points":
-			return "Temporarily increases the points gained per click on the main bar."
-		"permanent_main_bar_speed":
-			return "Permanently increases the base speed of the main bar."
-		"permanent_main_bar_points":
-			return "Permanently increases the points gained per click on the main bar."
-		"new_bar":
-			return "Adds a new bar for interaction."
-		_:
-			return "Unknown effect."
+	return EFFECTS.get(effect_type, {}).get("desc", "Unknown effect.")

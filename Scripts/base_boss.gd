@@ -72,14 +72,13 @@ func trigger_pause():
 	iris.global_position = initial_iris_position
 
 	# Toca o som (se existir)
-	if sound:
-		sound.play()
+	Sfx.play(sound)
 
 	# Envia a notificação com uma mensagem aleatória (se houver mensagens configuradas)
 	if messages.size() > 0:
 		var index = randi_range(0, messages.size() - 1)
 		var message = messages[index]
-		NotificationSystem.notify("The Boss", message, "boss")
+		EventBus.notify.emit("The Boss", message, "boss")
 		
 
 	# Espera um tempo e volta ao normal

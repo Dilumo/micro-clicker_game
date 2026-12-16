@@ -1,0 +1,209 @@
+# game_state.gd (autoload GameState)
+# Estado do jogo: pontos, cliques, stats e o que foi comprado. Só dados e regras de conta;
+# não sabe de cenas nem de UI. Mudanças são avisadas pelo EventBus.
+# O save chama get_save_data()/load_save_data() (grupo "saveable").
+extends Node
+
+const SAVE_KEY := "game_state"
+
+# Valores que voltam ao padrão a cada reset do universo
+const DEFAULT_RESETABLE := {
+	"main_bar_speed_multiplier": 8.0,
+	"main_bar_points_bonus": 10,
+	"critical_hit": 0.0,
+	"section_points_bar": 0,
+	"acquired_upgrades": {},
+	"auto_bars": {},
+}
+const DEFAULT_PERMANENT := {
+	"main_bar_speed_base": 1.0,
+	"main_bar_points_base": 0,
+	"permanent_critical_hit": 0.0,
+}
+
+var points_bar: int = 0
+var clicks: int = 0
+var reset_points: int = 0
+var since_started_points_bar: int = 0
+var since_reset_clicks: int = 0
+var points_for_next_reset: float = 100.0
+var reset_progress_multiplier: float = 1.02
+
+var resetable_stats: Dictionary = DEFAULT_RESETABLE.duplicate(true)
+var permanent_upgrades: Dictionary = DEFAULT_PERMANENT.duplicate(true)
+## Upgrades de reset comprados (nome -> true). Sobrevivem ao reset.
+var reset_upgrades: Dictionary = {}
+
+
+func _ready() -> void:
+	add_to_group("saveable")
+	# Toda fonte de pontos passa por aqui
+	EventBus.points_earned.connect(func(amount: int, _source: String) -> void: add_points(amount))
+
+
+# --- Pontos e cliques ----------------------------------------------------
+
+func add_points(amount: int) -> void:
+	points_bar += amount
+	since_started_points_bar += amount
+	resetable_stats["section_points_bar"] += amount
+	_check_reset_points()
+	EventBus.points_changed.emit(points_bar)
+
+
+## Gasta pontos se houver saldo. Devolve true se gastou.
+func spend_points(cost: int) -> bool:
+	if points_bar < cost:
+		return false
+	points_bar -= cost
+	EventBus.points_changed.emit(points_bar)
+	return true
+
+
+func add_click() -> void:
+	clicks += 1
+	since_reset_clicks += 1
+	EventBus.clicks_changed.emit(clicks)
+
+
+func spend_reset_points(cost: int) -> bool:
+	if reset_points < cost:
+		return false
+	reset_points -= cost
+	EventBus.reset_points_changed.emit(reset_points)
+	return true
+
+
+func _check_reset_points() -> void:
+	var gained := false
+	while since_started_points_bar >= points_for_next_reset:
+		reset_points += 1
+		since_started_points_bar -= int(points_for_next_reset)
+		points_for_next_reset *= reset_progress_multiplier
+		gained = true
+	if gained:
+		EventBus.reset_points_changed.emit(reset_points)
+
+
+# --- Stats ---------------------------------------------------------------
+
+func get_main_bar_speed() -> float:
+	return float(resetable_stats["main_bar_speed_multiplier"]) * float(permanent_upgrades["main_bar_speed_base"])
+
+
+func get_main_bar_points() -> int:
+	return int(resetable_stats["main_bar_points_bonus"]) + int(permanent_upgrades["main_bar_points_base"])
+
+
+func get_critical_chance() -> float:
+	return float(resetable_stats["critical_hit"]) + float(permanent_upgrades["permanent_critical_hit"])
+
+
+func set_stat(key: String, value: Variant) -> void:
+	resetable_stats[key] = value
+	EventBus.stats_changed.emit()
+
+
+func add_stat(key: String, value: Variant) -> void:
+	resetable_stats[key] = resetable_stats.get(key, 0) + value
+	EventBus.stats_changed.emit()
+
+
+func add_permanent(key: String, value: Variant) -> void:
+	permanent_upgrades[key] = permanent_upgrades.get(key, 0) + value
+	EventBus.stats_changed.emit()
+
+
+# --- Upgrades e barras ---------------------------------------------------
+
+func get_upgrade_level(upgrade_name: String) -> int:
+	return int(resetable_stats["acquired_upgrades"].get(upgrade_name, 0))
+
+
+func set_upgrade_level(upgrade_name: String, level: int) -> void:
+	resetable_stats["acquired_upgrades"][upgrade_name] = level
+
+
+func get_auto_bars() -> Dictionary:
+	return resetable_stats["auto_bars"]
+
+
+func set_auto_bar(bar_name: String, data: Dictionary) -> void:
+	resetable_stats["auto_bars"][bar_name] = data
+
+
+func is_reset_upgrade_owned(upgrade_name: String) -> bool:
+	return reset_upgrades.get(upgrade_name, false)
+
+
+func own_reset_upgrade(upgrade_name: String) -> void:
+	reset_upgrades[upgrade_name] = true
+
+
+## Reinicia o universo: zera pontos, cliques e stats resetáveis. Mantém os permanentes.
+func reboot() -> void:
+	points_bar = 0
+	clicks = 0
+	resetable_stats = DEFAULT_RESETABLE.duplicate(true)
+	EventBus.points_changed.emit(points_bar)
+	EventBus.clicks_changed.emit(clicks)
+	EventBus.stats_changed.emit()
+	EventBus.universe_rebooted.emit()
+
+
+# --- Save ----------------------------------------------------------------
+
+func get_save_data() -> Dictionary:
+	return {
+		"points_bar": points_bar,
+		"clicks": clicks,
+		"reset_points": reset_points,
+		"since_started_points_bar": since_started_points_bar,
+		"since_reset_clicks": since_reset_clicks,
+		"points_for_next_reset": points_for_next_reset,
+		"reset_progress_multiplier": reset_progress_multiplier,
+		"resetable_stats": resetable_stats,
+		"permanent_upgrades": permanent_upgrades,
+		"reset_upgrades": reset_upgrades,
+	}
+
+
+## Aceita o formato novo e o antigo (save "flat" do global.gd, com "upgrades_state").
+func load_save_data(data: Dictionary) -> void:
+	points_bar = int(data.get("points_bar", 0))
+	clicks = int(data.get("clicks", 0))
+	reset_points = int(data.get("reset_points", 0))
+	since_started_points_bar = int(data.get("since_started_points_bar", 0))
+	since_reset_clicks = int(data.get("since_reset_clicks", 0))
+	points_for_next_reset = float(data.get("points_for_next_reset", 100.0))
+	reset_progress_multiplier = float(data.get("reset_progress_multiplier", 1.02))
+	resetable_stats = _merge_defaults(data.get("resetable_stats", {}), DEFAULT_RESETABLE)
+	permanent_upgrades = _merge_defaults(data.get("permanent_upgrades", {}), DEFAULT_PERMANENT)
+	reset_upgrades = data.get("reset_upgrades", data.get("upgrades_state", {}))
+	# Nomes antigos tinham espaço sobrando ("Critical Hits "): normaliza as chaves
+	# JSON devolve todo número como float: volta os inteiros para int
+	for key in ["main_bar_points_bonus", "section_points_bar"]:
+		resetable_stats[key] = int(resetable_stats[key])
+	permanent_upgrades["main_bar_points_base"] = int(permanent_upgrades["main_bar_points_base"])
+	resetable_stats["acquired_upgrades"] = _strip_keys(resetable_stats["acquired_upgrades"])
+	for key in resetable_stats["acquired_upgrades"]:
+		resetable_stats["acquired_upgrades"][key] = int(resetable_stats["acquired_upgrades"][key])
+	reset_upgrades = _strip_keys(reset_upgrades)
+	EventBus.points_changed.emit(points_bar)
+	EventBus.clicks_changed.emit(clicks)
+	EventBus.reset_points_changed.emit(reset_points)
+	EventBus.stats_changed.emit()
+
+
+func _merge_defaults(saved: Dictionary, defaults: Dictionary) -> Dictionary:
+	var result := defaults.duplicate(true)
+	for key in saved:
+		result[key] = saved[key]
+	return result
+
+
+func _strip_keys(dict: Dictionary) -> Dictionary:
+	var result := {}
+	for key in dict:
+		result[str(key).strip_edges()] = dict[key]
+	return result

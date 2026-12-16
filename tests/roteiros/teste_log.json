@@ -1,10 +1,11 @@
 {
-  "descricao": "Testa a janela LOG do gameplay: uma mensagem de cada tipo (cores), mensagem longa (quebra de linha), rajada de 14 mensagens (limite de 10 e rolagem até a última), botão fechar e se o histórico sobrevive a uma troca de cena (reset e volta). Save isolado em user://teste_save.json.",
+  "descricao": "Testa a janela LOG do gameplay: uma mensagem de cada tipo (cores), mensagem longa (quebra de linha), rajada de 14 mensagens (limite baixado para 10 no teste; esperado: 10 linhas e rolagem até a última), botão do canto minimiza (área de texto some), e se o histórico sobrevive a uma troca de cena (reset e volta). Save isolado em user://teste_save.json.",
   "steps": [
     { "delete": "user://teste_save.json" },
-    { "set": ["/root/global", "save_file_path", "user://teste_save.json"] },
+    { "set": ["/root/SaveSystem", "save_file_path", "user://teste_save.json"] },
     { "scene": "res://Scenes/gameplay.tscn" },
     { "wait_node": "Main/left_bar/Panel/Log_popup", "timeout": 10 },
+    { "set": ["Main/left_bar/Panel/Log_popup", "max_messages", 10] },
     { "wait": 0.5 },
     { "shot": "01_log_vazio" },
 
@@ -44,8 +45,11 @@
 
     { "click": "Main/left_bar/Panel/Log_popup/Panel/nine_background/btnClose" },
     { "wait": 0.5 },
-    { "probe": "Main/left_bar/Panel/Log_popup", "props": ["visible"] },
-    { "shot": "05_depois_do_fechar" },
+    { "probe": "Main/left_bar/Panel/Log_popup/Panel/nine_background/popup_area", "props": ["visible"] },
+    { "shot": "05_minimizado" },
+    { "click": "Main/left_bar/Panel/Log_popup/Panel/nine_background/btnClose" },
+    { "wait": 0.3 },
+    { "probe": "Main/left_bar/Panel/Log_popup/Panel/nine_background/popup_area", "props": ["visible"] },
 
     { "scene": "res://Scenes/reset_upgrad_scene.tscn" },
     { "call": ["/root/NotificationSystem", "notify", ["System", "Enviada fora do gameplay", "info"]] },

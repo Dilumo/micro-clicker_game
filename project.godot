@@ -21,10 +21,12 @@ config/icon="res://icon.png"
 
 [autoload]
 
-global="*res://Scripts/global.gd"
+EventBus="*res://Scripts/core/event_bus.gd"
+GameState="*res://Scripts/core/game_state.gd"
+SaveSystem="*res://Scripts/core/save_system.gd"
+SfxPlayer="*res://Scripts/core/sfx_player.gd"
 GameManagement="*res://Scripts/GameManagement.gd"
 EffectSystem="*res://Scripts/global/EffectSystem.gd"
-GlobalUpgrades="*res://Scripts/global/GlobalUpgrades.gd"
 NotificationSystem="*res://Scripts/global/NotificationSystem.gd"
 TestReport="*res://Scripts/debug/test_report.gd"
 InputReplay="*res://Scripts/debug/input_replay.gd"

@@ -43,14 +43,10 @@ func _ready() -> void:
 	
 	# Toca o som final
 	end_effect_intro.play()
-	if has_save_file():
+	if SaveSystem.has_save():
 		GameManagement.go_to_scene("res://Scenes/loading.tscn")
 	else:
 		GameManagement.go_to_scene("res://Scenes/main.tscn")
-
-# Verifica se o arquivo de save existe
-func has_save_file() -> bool:
-	return FileAccess.file_exists(global.save_file_path)
 
 # Função para fazer o fade-in
 func l_fade_in() -> void:

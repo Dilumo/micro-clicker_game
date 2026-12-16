@@ -1,115 +1,98 @@
+# popup_bar.gd: barra principal ("Universal System"). Cada clique enche a barra;
+# cheia, gera pontos (com chance de crítico) pelo EventBus.
 extends Control
 
-# Sinal para quando a barra for concluída
-signal bar_full
+## Mantido para quem quiser reagir só à barra principal
+signal bar_full(points: int)
 
-@export var max_progress: float = 100 # Progresso máximo da barra
-var current_progress: float = 0 # Progresso atual
+@export var max_progress: float = 100.0
+@export var bar: TextureRect
+@export var progress_bar: TextureRect
+@export var progress_button: Button
+@export var progres_brightness: TextureRect
+@export var description_values: Label
+@export var audio_click: AudioStreamPlayer2D
+@export var audio_critical: AudioStreamPlayer2D
+@export var shader_bar: ShaderMaterial
 
-@export var bar : TextureRect
-@export var progress_bar : TextureRect
-@export var progress_button : Button
-@export var progres_brightness : TextureRect 
-@export var description_values : Label
+const FLOATING_NUMBER := preload("res://Scenes/floating_number.tscn")
+
+var current_progress: float = 0.0
+var _original_position: Vector2
+var _original_color: Color
+var _fx_tween: Tween
 
 
-@export var audio_click : AudioStreamPlayer2D
-@export var audio_critical : AudioStreamPlayer2D
-@export var shader_bar : ShaderMaterial
-
-@onready var floating_number_scene = preload("res://Scenes/floating_number.tscn")
-
-var original_position: Vector2
-var original_color: Color
-
-# Chamado ao iniciar
-func _ready():
-	original_position = bar.position
-	original_color = bar.modulate
-	reset_bar()
-	EffectSystem.main_bar_update.connect(update_description_values)
+func _ready() -> void:
+	_original_position = bar.position
+	_original_color = bar.modulate
 	progress_button.pressed.connect(_on_progress_button_pressed)
+	EventBus.stats_changed.connect(update_description_values)
+	reset_bar()
 
-# Reseta a barra de progresso
-func reset_bar():
-	current_progress = 0
+
+func reset_bar() -> void:
+	current_progress = 0.0
 	update_description_values()
-	update_bar()
-
-# Atualiza visualmente a barra de progresso
-func update_bar():
-	var percentage = clamp(current_progress / max_progress, 0, 1) # Garante que esteja entre 0 e 1
-	progress_bar.scale.x = percentage # Atualiza a escala horizontal
-	 # Ajusta o brilho
-	progres_brightness.scale.x = percentage
-	if percentage >= 1.0:
-		on_bar_full()
-	shader_bar.set_shader_parameter("progress", percentage)
-
-# Evento ao pressionar o botão
-func _on_progress_button_pressed():
-	if current_progress < max_progress:
-		current_progress += global.get_final_main_bar_speed()  # Incrementa linearmente
-		current_progress = clamp(current_progress, 0, max_progress) # Incrementa o progresso ao clicar
-		global.increment_clicks()
-		flash_effect()
-		shake_effect()
-		update_bar()
-		audio_click.play()
-
-func show_floating_number(value: int, position: Vector2, critical : bool = false):
-	var floating_number = floating_number_scene.instantiate()
-	if critical:
-		floating_number.modulate = Color.FIREBRICK
-	add_child(floating_number)
-	floating_number.show_number(value, position)
+	_update_bar()
 
 
-# Quando a barra é preenchida
-func on_bar_full():
-	current_progress = 0
-	var base_points = global.get_final_main_bar_points() 
-
-	# Check for critical hit
-	var critical_hit = randf() < global.get_critical_hit_main_bar()
-
-	# Calculate points with critical hit
-	var points = base_points 
-	if critical_hit:
-		points *= 2
-		audio_critical.play()
-
-	# Emit signal with calculated points
-	emit_signal("bar_full", points)
-	await get_tree().create_timer(0.1).timeout
-	progress_bar.scale.x = 0
-	progres_brightness.scale.x = 0
-	# Mostrar número flutuante
-	show_floating_number(points, get_global_mouse_position(), critical_hit)
-
-# Evento ao pressionar o botão "Done"
-func _on_done_button_pressed():
+func _on_progress_button_pressed() -> void:
+	GameState.add_click()
+	current_progress = minf(current_progress + GameState.get_main_bar_speed(), max_progress)
+	_play_feedback()
+	Sfx.play(audio_click)
+	_update_bar()
 	if current_progress >= max_progress:
-		emit_signal("done_button_pressed")
-	else:
-		# Caso clique antes de carregar, funciona como botão de progresso
-		_on_progress_button_pressed()
-		
-func update_description_values():
-	description_values.text = "bar/complited : " + str(global.get_final_main_bar_points()) + "............................bar/progress/click: " + str(global.get_final_main_bar_speed()) + "%."
+		_complete()
 
-# shinny effect
-func flash_effect():
-	bar.modulate = Color(1, 1, 1, 0.8) # Breve mudança de opacidade ou cor
-	await get_tree().create_timer(0.1).timeout
-	bar.modulate = original_color
 
-# Shack effect
-func shake_effect():
-	for i in range(5): # Número de tremores
-		bar.position.x += 1 # Move para a direita
-		await get_tree().create_timer(0.02).timeout
-		bar.position.x -= 2 # Move para a esquerda
-		await get_tree().create_timer(0.02).timeout
-		bar.position.x += 1 # Volta para o centro
-	bar.position = original_position # Restaura posição original
+func _update_bar() -> void:
+	var percentage := clampf(current_progress / max_progress, 0.0, 1.0)
+	progress_bar.scale.x = percentage
+	progres_brightness.scale.x = percentage
+	if shader_bar:
+		shader_bar.set_shader_parameter("progress", percentage)
+
+
+func _complete() -> void:
+	var points := GameState.get_main_bar_points()
+	var critical := randf() < GameState.get_critical_chance()
+	if critical:
+		points *= 2
+		Sfx.play(audio_critical)
+	EventBus.points_earned.emit(points, "main_bar")
+	bar_full.emit(points)
+	_show_floating_number(points, critical)
+	current_progress = 0.0
+	# Deixa a barra cheia aparecer por um instante antes de zerar
+	get_tree().create_timer(0.1).timeout.connect(_update_bar)
+
+
+func _show_floating_number(value: int, critical: bool) -> void:
+	var number := FLOATING_NUMBER.instantiate()
+	if critical:
+		number.modulate = Color.FIREBRICK
+	add_child(number)
+	number.show_number(value, progress_button.get_global_rect().get_center())
+
+
+func update_description_values() -> void:
+	description_values.text = "bar/complited : %d............................bar/progress/click: %s%%." % [
+		GameState.get_main_bar_points(), str(GameState.get_main_bar_speed())]
+
+
+# Flash + tremida num único Tween (antes eram 11 timers por clique)
+func _play_feedback() -> void:
+	if _fx_tween:
+		_fx_tween.kill()
+	bar.position = _original_position
+	bar.modulate = Color(1, 1, 1, 0.8)
+	_fx_tween = create_tween()
+	_fx_tween.tween_property(bar, "position:x", _original_position.x + 1.5, 0.02)
+	_fx_tween.parallel().tween_property(bar, "modulate", _original_color, 0.1)
+	_fx_tween.tween_property(bar, "position:x", _original_position.x - 1.5, 0.02)
+	for i in 2:
+		_fx_tween.tween_property(bar, "position:x", _original_position.x + 1.5, 0.02)
+		_fx_tween.tween_property(bar, "position:x", _original_position.x - 1.5, 0.02)
+	_fx_tween.tween_property(bar, "position", _original_position, 0.02)
