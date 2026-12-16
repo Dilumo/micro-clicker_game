@@ -6,12 +6,12 @@ extends VBoxContainer
 
 const SAVE_KEY := "statistics"
 const HUMAN_LIFE_S := 80.0 * 365.0 * 24.0 * 3600.0
-const COMMENTS := [
-	"Cosmic significance of all this: 0.0000000%.",
-	"Universes saved: 1 (unverified).",
-	"Your contribution has been noted. The note was lost.",
-	"Ranked #1 among all known clickers. Out of 1.",
-	"These numbers will be erased by the heat death of the universe. Enjoy them.",
+var COMMENTS := [
+	I18n.key("Cosmic significance of all this: 0.0000000%."),
+	I18n.key("Universes saved: 1 (unverified)."),
+	I18n.key("Your contribution has been noted. The note was lost."),
+	I18n.key("Ranked #1 among all known clickers. Out of 1."),
+	I18n.key("These numbers will be erased by the heat death of the universe. Enjoy them."),
 ]
 
 var data := {
@@ -56,9 +56,9 @@ func _build() -> void:
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 12)
 	col.add_child(grid)
-	for row in [["clicks", "Clicks, all lives"], ["bars", "/bars produced"], ["seconds", "Time served"],
-			["reboots", "Universe reboots"], ["best_rate", "Best clicks/s"], ["demands", "Boss demands (met/failed)"],
-			["halts", "Processes you let die"], ["life", "Human lifetimes spent"]]:
+	for row in [["clicks", I18n.key("Clicks, all lives")], ["bars", I18n.key("/bars produced")], ["seconds", I18n.key("Time served")],
+			["reboots", I18n.key("Universe reboots")], ["best_rate", I18n.key("Best clicks/s")], ["demands", I18n.key("Boss demands (met/failed)")],
+			["halts", I18n.key("Processes you let die")], ["life", I18n.key("Human lifetimes spent")]]:
 		var name_l := ProgramUI.label(row[1], "SmallLabel")
 		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(name_l)

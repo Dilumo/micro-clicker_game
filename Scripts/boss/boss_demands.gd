@@ -149,13 +149,13 @@ func finish(success: bool) -> void:
 	if success:
 		var mult := d.reward_multiplier + 0.5 * _kernel("generous_boss")
 		EventBus.points_boost_requested.emit(mult, d.reward_seconds)
-		_show_result("ACCEPTED. /bars x%s for %d s." % [str(mult), roundi(d.reward_seconds)])
+		_show_result(tr("ACCEPTED. /bars x%s for %d s.") % [str(mult), roundi(d.reward_seconds)])
 	else:
 		if d.penalty_lock_seconds > 0.0:
 			EventBus.main_bar_lock_requested.emit(d.penalty_lock_seconds)
-			_show_result("DISAPPOINTING. Main bar locked for %d s." % roundi(d.penalty_lock_seconds))
+			_show_result(tr("DISAPPOINTING. Main bar locked for %d s.") % roundi(d.penalty_lock_seconds))
 		else:
-			_show_result("DISAPPOINTING.")
+			_show_result(tr("DISAPPOINTING."))
 	EventBus.boss_demand_finished.emit(d.id, success)
 	_plan_next()
 
@@ -171,7 +171,7 @@ func _show_dialog(d: BossDemand) -> void:
 	var win := Win98Window.new()
 	win.name = "DemandDialog"
 	var is_error := d.type == "close_error"
-	win.title = "UNIVERSE.EXE" if is_error else "Message from THE BOSS"
+	win.title = "UNIVERSE.EXE" if is_error else I18n.key("Message from THE BOSS")
 	win.icon = error_icon if is_error else boss_icon
 	win.min_window_size = Vector2(240, 120)
 	_root.add_child(win)
@@ -218,7 +218,7 @@ func _show_dialog(d: BossDemand) -> void:
 		box.add_child(buttons)
 		var close := Button.new()
 		close.name = "btn_close"
-		close.text = "Close"
+		close.text = I18n.key("Close")
 		close.custom_minimum_size = Vector2(110, 44 if compact else 32)
 		close.focus_mode = Control.FOCUS_NONE
 		close.pressed.connect(finish.bind(true))

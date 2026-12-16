@@ -24,4 +24,4 @@ extends Resource
 
 
 func format_text() -> String:
-	return text.replace("{n}", str(target)).replace("{t}", str(roundi(seconds)))
+	return tr(text).replace("{n}", str(target)).replace("{t}", str(roundi(seconds)))

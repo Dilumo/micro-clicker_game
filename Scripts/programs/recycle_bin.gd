@@ -12,7 +12,7 @@ var _buttons: Array[Button] = []
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 6)
-	add_child(ProgramUI.label("Items in the bin are not deleted. Nothing is ever deleted. It just stops mattering.", "SmallLabel"))
+	add_child(ProgramUI.label(I18n.key("Items in the bin are not deleted. Nothing is ever deleted. It just stops mattering."), "SmallLabel"))
 	_list = ProgramUI.scroll_column(self, "Files")
 	_list.get_parent().size_flags_stretch_ratio = 0.8
 	var panel := PanelContainer.new()
@@ -24,7 +24,7 @@ func _ready() -> void:
 	_viewer.bbcode_enabled = false
 	_viewer.fit_content = false
 	_viewer.scroll_active = true
-	_viewer.text = "Select a file."
+	_viewer.text = I18n.key("Select a file.")
 	_viewer.add_theme_color_override("default_color", Color.BLACK)
 	panel.add_child(_viewer)
 	if files:
@@ -55,13 +55,13 @@ func _refresh() -> void:
 	for i in _buttons.size():
 		var open := is_unlocked(i)
 		_buttons[i].disabled = not open
-		_buttons[i].text = files.names[i] if open else "~%s.TMP (still being written by reality)" % str(i).pad_zeros(3)
+		_buttons[i].text = files.names[i] if open else tr("~%s.TMP (still being written by reality)") % str(i).pad_zeros(3)
 
 
 ## Abre o arquivo i (público para testes). Devolve false se ainda não liberou.
 func open_file(i: int) -> bool:
 	if files == null or not is_unlocked(i):
 		return false
-	_viewer.text = "%s\n\n%s" % [files.names[i], files.texts[i]]
+	_viewer.text = "%s\n\n%s" % [tr(files.names[i]), tr(files.texts[i])]
 	EventBus.lore_file_opened.emit(files.names[i])
 	return true

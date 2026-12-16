@@ -1,0 +1,1361 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: res://Data/auto_bar/degradation_bar.tres res://Data/upgrades.tres
+msgid "Cosmic Degradation"
+msgstr "Degradação Cósmica"
+
+#: res://Data/auto_bar/degradation_bar.tres res://Data/upgrades.tres
+msgid "Measures the level of destruction of the cosmos"
+msgstr "Mede o nível de destruição do cosmos"
+
+#: res://Data/auto_bar/degradation_bar.tres res://Data/upgrades.tres
+msgid "The bar is rising faster than the global temperature! How refreshing..."
+msgstr "A barra sobe mais rápido que a temperatura global! Que refrescante..."
+
+#: res://Data/auto_bar/degradation_bar.tres res://Data/upgrades.tres
+msgid "Relax, it's just a planet collapsing. No big deal!"
+msgstr "Relaxa, é só um planeta desabando. Nada de mais!"
+
+#: res://Data/auto_bar/degradation_bar.tres res://Data/upgrades.tres
+msgid "If this bar were a thermometer, we would have been frying a long time ago."
+msgstr "Se esta barra fosse um termômetro, a gente já estaria fritando faz tempo."
+
+#: res://Data/auto_bar/entropy_process.tres res://Data/upgrades.tres
+msgid "Entropy Control"
+msgstr "Controle de Entropia"
+
+#: res://Data/auto_bar/entropy_process.tres res://Data/upgrades.tres
+msgid "The cosmic dance between order and chaos. You are the order. Good luck."
+msgstr "A dança cósmica entre a ordem e o caos. Você é a ordem. Boa sorte."
+
+#: res://Data/auto_bar/entropy_process.tres res://Data/upgrades.tres
+msgid "Everything falls apart. Your job is to make it fall apart slower."
+msgstr "Tudo desmorona. Seu trabalho é fazer desmoronar mais devagar."
+
+#: res://Data/auto_bar/entropy_process.tres res://Data/upgrades.tres
+msgid "Less entropy, more time to procrastinate!"
+msgstr "Menos entropia, mais tempo para procrastinar!"
+
+#: res://Data/auto_bar/entropy_process.tres res://Data/upgrades.tres
+msgid "Order is just chaos that hasn't heard the news yet."
+msgstr "A ordem é só um caos que ainda não ficou sabendo."
+
+#: res://Data/auto_bar/entropy_process.tres res://Data/upgrades.tres
+msgid "ENTROPY.SYS lost. Reality is now running in compatibility mode."
+msgstr "ENTROPY.SYS perdido. A realidade agora roda em modo de compatibilidade."
+
+#: res://Data/auto_bar/equality_bar.tres res://Data/upgrades.tres
+msgid "Cosmic Equality"
+msgstr "Igualdade Cósmica"
+
+#: res://Data/auto_bar/equality_bar.tres res://Data/upgrades.tres
+msgid "It represents balance (or lack thereof) in the universe."
+msgstr "Representa o equilíbrio (ou a falta dele) no universo."
+
+#: res://Data/auto_bar/equality_bar.tres res://Data/upgrades.tres
+msgid "The fuller it is, the more uneven the cosmos becomes. Funny, isn't it?"
+msgstr "Quanto mais cheia, mais desigual fica o cosmos. Engraçado, né?"
+
+#: res://Data/auto_bar/equality_bar.tres res://Data/upgrades.tres
+msgid "Universal equity is like unicorns: beautiful in theory, but never seen."
+msgstr "A igualdade universal é como unicórnio: linda na teoria, mas ninguém nunca viu."
+
+#: res://Data/auto_bar/equality_bar.tres res://Data/upgrades.tres
+msgid "Click... I mean, watch as the bar insists on not changing anything."
+msgstr "Clique... quer dizer, assista à barra insistir em não mudar nada."
+
+#: res://Data/auto_bar/gravity_process.tres res://Data/upgrades.tres
+msgid "Gravity"
+msgstr "Gravidade"
+
+#: res://Data/auto_bar/gravity_process.tres res://Data/upgrades.tres
+msgid "The thing that keeps everyone in their place. Literally."
+msgstr "A coisa que mantém cada um no seu lugar. Literalmente."
+
+#: res://Data/auto_bar/gravity_process.tres res://Data/upgrades.tres
+msgid "What goes up must come down. Especially wages."
+msgstr "Tudo que sobe tem que descer. Principalmente o salário."
+
+#: res://Data/auto_bar/gravity_process.tres res://Data/upgrades.tres
+msgid "Planets orbit. People commute. Same thing."
+msgstr "Planetas orbitam. Pessoas pegam o ônibus lotado. Mesma coisa."
+
+#: res://Data/auto_bar/gravity_process.tres res://Data/upgrades.tres
+msgid "Without gravity, nothing would stay where it was put. Imagine the chaos."
+msgstr "Sem gravidade, nada ficaria onde foi posto. Imagine o caos."
+
+#: res://Data/auto_bar/gravity_process.tres res://Data/upgrades.tres
+msgid "GRAVITY.SYS failed. Things are losing their place. Some were never in it."
+msgstr "GRAVITY.SYS falhou. As coisas estão perdendo o lugar. Algumas nunca tiveram um."
+
+#: res://Data/auto_bar/light_process.tres res://Data/upgrades.tres
+msgid "Light"
+msgstr "Luz"
+
+#: res://Data/auto_bar/light_process.tres res://Data/upgrades.tres
+msgid "Photons don't push themselves. Someone has to keep the lamps of the cosmos on."
+msgstr "Fótons não se empurram sozinhos. Alguém tem que manter as lâmpadas do cosmos acesas."
+
+#: res://Data/auto_bar/light_process.tres res://Data/upgrades.tres
+msgid "Every star you see is a bill someone paid."
+msgstr "Cada estrela que você vê é uma conta que alguém pagou."
+
+#: res://Data/auto_bar/light_process.tres res://Data/upgrades.tres
+msgid "Let there be light. Terms and conditions apply."
+msgstr "Faça-se a luz. Sujeito a termos e condições."
+
+#: res://Data/auto_bar/light_process.tres res://Data/upgrades.tres
+msgid "Turning it off and on again is not a cosmological strategy."
+msgstr "Desligar e ligar de novo não é uma estratégia cosmológica."
+
+#: res://Data/auto_bar/light_process.tres res://Data/upgrades.tres
+msgid "LIGHT.SYS stopped responding. The universe is now in power-saving mode."
+msgstr "LIGHT.SYS parou de responder. O universo entrou em modo de economia de energia."
+
+#: res://Data/auto_bar/privilegiometer_bar.tres res://Data/upgrades.tres
+msgid "Galactic Privilegiometer"
+msgstr "Privilegiômetro Galáctico"
+
+#: res://Data/auto_bar/privilegiometer_bar.tres res://Data/upgrades.tres
+msgid "A cosmic thermometer of the uneven distribution of everything."
+msgstr "Um termômetro cósmico da distribuição desigual de tudo."
+
+#: res://Data/auto_bar/privilegiometer_bar.tres res://Data/upgrades.tres
+msgid "The fuller it gets, the more you realize that not all galaxies shine equally."
+msgstr "Quanto mais enche, mais você percebe que nem todas as galáxias brilham igual."
+
+#: res://Data/auto_bar/privilegiometer_bar.tres res://Data/upgrades.tres
+msgid "The bar doesn't lie: some have stars, others have black holes."
+msgstr "A barra não mente: uns têm estrelas, outros têm buracos negros."
+
+#: res://Data/auto_bar/privilegiometer_bar.tres res://Data/upgrades.tres
+msgid "Stellar privilege is measured in light years. And you are miles away from that."
+msgstr "Privilégio estelar se mede em anos-luz. E você está a quilômetros disso."
+
+#: res://Data/auto_bar/time_process.tres res://Data/upgrades.tres
+msgid "Time"
+msgstr "Tempo"
+
+#: res://Data/auto_bar/time_process.tres res://Data/upgrades.tres
+msgid "Seconds are handmade here. Each one, lovingly clicked into existence."
+msgstr "Aqui os segundos são artesanais. Cada um clicado com carinho até existir."
+
+#: res://Data/auto_bar/time_process.tres res://Data/upgrades.tres
+msgid "Time is money. You have neither."
+msgstr "Tempo é dinheiro. Você não tem nenhum dos dois."
+
+#: res://Data/auto_bar/time_process.tres res://Data/upgrades.tres
+msgid "Tomorrow is postponed until further notice."
+msgstr "O amanhã foi adiado até segunda ordem."
+
+#: res://Data/auto_bar/time_process.tres res://Data/upgrades.tres
+msgid "The clock is ticking because you are."
+msgstr "O relógio anda porque você anda."
+
+#: res://Data/auto_bar/time_process.tres res://Data/upgrades.tres
+msgid "TIME.SYS halted. Everything is slower now. Except your obligations."
+msgstr "TIME.SYS parou. Agora tudo é mais lento. Menos as suas obrigações."
+
+#: res://Data/boss/demands.tres
+msgid "Click {n} times in {t} seconds. Now."
+msgstr "Clique {n} vezes em {t} segundos. Agora."
+
+#: res://Data/boss/demands.tres
+msgid "Don't touch anything for {t} seconds. I want to hear the silence."
+msgstr "Não toque em nada por {t} segundos. Quero ouvir o silêncio."
+
+#: res://Data/boss/demands.tres
+msgid "Install a patch in {t} seconds. Any patch."
+msgstr "Instale um patch em {t} segundos. Qualquer patch."
+
+#: res://Data/boss/demands.tres
+msgid "UNIVERSE.EXE has performed an illegal operation and will be shut down.\nClose this before the universe notices."
+msgstr "UNIVERSE.EXE executou uma operação ilegal e será fechado.\nFeche isto antes que o universo perceba."
+
+#: res://Data/boss/lines.tres
+msgid "Did you know I have a secret plan to dominate the universe? But shhh... it's a secret. For now."
+msgstr "Sabia que eu tenho um plano secreto para dominar o universo? Mas psiu... é segredo. Por enquanto."
+
+#: res://Data/boss/lines.tres
+msgid "Clicking is like meditating. It's a way to find inner peace... or to make me happy. Both."
+msgstr "Clicar é como meditar. Um jeito de achar a paz interior... ou de me deixar feliz. Os dois."
+
+#: res://Data/boss/lines.tres
+msgid "The universe is a big puzzle, and each click is a piece. And I'm the architect."
+msgstr "O universo é um grande quebra-cabeça, e cada clique é uma peça. E eu sou o arquiteto."
+
+#: res://Data/boss/lines.tres
+msgid "You know, I've tried teaching others to click, but they're too slow. You're special."
+msgstr "Sabe, eu tentei ensinar outros a clicar, mas eles são lentos demais. Você é especial."
+
+#: res://Data/boss/lines.tres
+msgid "Clicking is like making art. And I'm the Picasso of clicking."
+msgstr "Clicar é como fazer arte. E eu sou o Picasso do clique."
+
+#: res://Data/boss/lines.tres
+msgid "Life is short, but clicking is eternal."
+msgstr "A vida é curta, mas o clique é eterno."
+
+#: res://Data/boss/lines.tres
+msgid "Have you ever stopped to think about the power you have in your hands? Literally."
+msgstr "Já parou para pensar no poder que você tem nas mãos? Literalmente."
+
+#: res://Data/boss/lines.tres
+msgid "I'm your spiritual guide, but I'm also your boss. Click!"
+msgstr "Sou seu guia espiritual, mas também sou seu chefe. Clica!"
+
+#: res://Data/boss/lines.tres
+msgid "The universe is a big stage, and you're the main actor. But I'm the director."
+msgstr "O universo é um grande palco, e você é o ator principal. Mas o diretor sou eu."
+
+#: res://Data/boss/lines.tres
+msgid "Clicking is like exercising for the brain. Or for the fingers. Or for the soul."
+msgstr "Clicar é exercício para o cérebro. Ou para os dedos. Ou para a alma."
+
+#: res://Data/boss/lines.tres
+msgid "You're tired? Me too. But the universe doesn't stop because of me."
+msgstr "Está cansado? Eu também. Mas o universo não para por minha causa."
+
+#: res://Data/boss/lines.tres
+msgid "Clicking is like breathing. You can't live without it."
+msgstr "Clicar é como respirar. Não dá para viver sem."
+
+#: res://Data/boss/lines.tres
+msgid "You are the chosen one. Or at least, that's what I want you to think."
+msgstr "Você é o escolhido. Ou pelo menos é isso que eu quero que você pense."
+
+#: res://Data/boss/lines.tres
+msgid "Somewhere, a star just died. Nobody clicked it. Let that be a lesson."
+msgstr "Em algum lugar, uma estrela acabou de morrer. Ninguém clicou nela. Que sirva de lição."
+
+#: res://Data/boss/lines.tres
+msgid "You exist so the universe can exist so you can click. Elegant, isn't it?"
+msgstr "Você existe para o universo existir para você poder clicar. Elegante, não?"
+
+#: res://Data/boss/lines.tres
+msgid "Fun fact: the universe is 13.8 billion years old and you are its most recent intern."
+msgstr "Curiosidade: o universo tem 13,8 bilhões de anos e você é o estagiário mais novo dele."
+
+#: res://Data/boss/lines.tres
+msgid "Every click you make is lovingly converted into absolutely nothing."
+msgstr "Cada clique seu é convertido com carinho em absolutamente nada."
+
+#: res://Data/boss/lines.tres
+msgid "Society is just a lot of people clicking and agreeing not to talk about it."
+msgstr "A sociedade é só um monte de gente clicando e combinando de não falar sobre isso."
+
+#: res://Data/boss/lines.tres
+msgid "I'd give you a raise, but numbers are all you get. Look how big they are!"
+msgstr "Eu te daria um aumento, mas tudo que você ganha são números. Olha que grandes!"
+
+#: res://Data/boss/lines.tres
+msgid "Your free time has been reallocated to the cosmos. You're welcome."
+msgstr "Seu tempo livre foi realocado para o cosmos. De nada."
+
+#: res://Data/boss/lines.tres
+msgid "Meaning is a premium feature. You're on the free plan."
+msgstr "Sentido é um recurso premium. Você está no plano grátis."
+
+#: res://Data/boss/lines.tres
+msgid "Breaks are a myth invented by people with tenure."
+msgstr "Pausa é um mito inventado por quem passou em concurso."
+
+#: res://Data/boss/lines.tres
+msgid "The more you click, the less it matters. The less you click, the more I notice."
+msgstr "Quanto mais você clica, menos importa. Quanto menos você clica, mais eu reparo."
+
+#: res://Data/boss/lines.tres
+msgid "Don't think of it as work. Think of it as existing, but with metrics."
+msgstr "Não pense nisso como trabalho. Pense como existir, só que com metas."
+
+#: res://Data/boss/lines.tres
+msgid "They say the universe is indifferent. Wrong. I'm indifferent. The universe is understaffed."
+msgstr "Dizem que o universo é indiferente. Errado. Indiferente sou eu. O universo está com falta de pessoal."
+
+#: res://Data/boss/lines.tres
+msgid "...zzz... five more eons..."
+msgstr "...zzz... só mais cinco eras..."
+
+#: res://Data/boss/lines.tres
+msgid "Hmm? Something clicked. Probably nothing."
+msgstr "Hm? Alguma coisa clicou. Deve ser nada."
+
+#: res://Data/boss/lines.tres
+msgid "...is it Monday? In which universe?"
+msgstr "...já é segunda? Em qual universo?"
+
+#: res://Data/boss/lines.tres
+msgid "Oh. You're still here. Interesting."
+msgstr "Ah. Você ainda está aqui. Interessante."
+
+#: res://Data/boss/lines.tres
+msgid "Keep going. I'm taking notes. Mostly doodles."
+msgstr "Continue. Estou tomando notas. Na maioria, rabiscos."
+
+#: res://Data/boss/lines.tres
+msgid "What does this button do? Oh right. Everything."
+msgstr "O que esse botão faz? Ah, é. Tudo."
+
+#: res://Data/boss/lines.tres
+msgid "A new employee! Don't worry, the first billion years are the hardest."
+msgstr "Funcionário novo! Calma, o primeiro bilhão de anos é o mais difícil."
+
+#: res://Data/boss/lines.tres
+msgid "Yes. YES. That's the rhythm of a healthy universe."
+msgstr "Isso. ISSO. Esse é o ritmo de um universo saudável."
+
+#: res://Data/boss/lines.tres
+msgid "Stars are burning nicely today. Good work, unit."
+msgstr "As estrelas estão queimando bonito hoje. Bom trabalho, unidade."
+
+#: res://Data/boss/lines.tres
+msgid "I could almost call this productivity. Almost."
+msgstr "Eu quase chamaria isso de produtividade. Quase."
+
+#: res://Data/boss/lines.tres
+msgid "Look at you, holding up reality with one finger. Adorable."
+msgstr "Olha só você, segurando a realidade com um dedo. Que fofo."
+
+#: res://Data/boss/lines.tres
+msgid "Excellent. I'll take full credit at the next cosmic meeting."
+msgstr "Excelente. Vou levar todo o crédito na próxima reunião cósmica."
+
+#: res://Data/boss/lines.tres
+msgid "Hello? The universe doesn't click itself."
+msgstr "Alô? O universo não se clica sozinho."
+
+#: res://Data/boss/lines.tres
+msgid "Tick. Tock. Entropy is waiting. So am I."
+msgstr "Tic. Tac. A entropia está esperando. Eu também."
+
+#: res://Data/boss/lines.tres
+msgid "Did you fall asleep on the cosmic shift?"
+msgstr "Dormiu no turno cósmico?"
+
+#: res://Data/boss/lines.tres
+msgid "Each second you rest, a galaxy files a complaint."
+msgstr "A cada segundo que você descansa, uma galáxia abre uma reclamação."
+
+#: res://Data/boss/lines.tres
+msgid "Thinking about the meaning of it all? Think faster. And click while you do it."
+msgstr "Pensando no sentido de tudo? Pense mais rápido. E clique enquanto pensa."
+
+#: res://Data/boss/lines.tres
+msgid "A GALAXY JUST FLICKERED. DO YOU KNOW HOW EXPENSIVE THAT IS?"
+msgstr "UMA GALÁXIA ACABOU DE PISCAR. VOCÊ SABE O QUANTO ISSO CUSTA?"
+
+#: res://Data/boss/lines.tres
+msgid "Click. Now. Or I start deleting constellations."
+msgstr "Clique. Agora. Ou eu começo a apagar constelações."
+
+#: res://Data/boss/lines.tres
+msgid "I AM WATCHING. I AM ALWAYS WATCHING."
+msgstr "ESTOU VENDO. ESTOU SEMPRE VENDO."
+
+#: res://Data/boss/lines.tres
+msgid "YOU ARE REPLACEABLE. EVERYONE IS. THAT'S THE WHOLE POINT."
+msgstr "VOCÊ É SUBSTITUÍVEL. TODO MUNDO É. ESSA É A IDEIA."
+
+#: res://Data/boss/lines.tres
+msgid "Nothing is free. Especially not your attention. Give it BACK."
+msgstr "Nada é de graça. Muito menos a sua atenção. DEVOLVE."
+
+#: res://Data/boss/lines.tres
+msgid "You know there's no one else clicking, right? There never was."
+msgstr "Você sabe que não tem mais ninguém clicando, né? Nunca teve."
+
+#: res://Data/boss/lines.tres
+msgid "The universe exists because you can't stop. Neither can I. Neither can anyone."
+msgstr "O universo existe porque você não consegue parar. Nem eu. Nem ninguém."
+
+#: res://Data/boss/lines.tres
+msgid "I'm not the Boss. I'm the cursor's shadow. You hired me the day you clicked."
+msgstr "Eu não sou o Boss. Sou a sombra do cursor. Você me contratou no dia em que clicou."
+
+#: res://Data/boss/lines.tres
+msgid "What if the bars were never real? Would you stop? ...No. That's what scares me."
+msgstr "E se as barras nunca foram reais? Você pararia? ...Não. É isso que me assusta."
+
+#: res://Data/boss/lines.tres
+msgid "All of this is a screensaver for a computer nobody turned off."
+msgstr "Tudo isso é a proteção de tela de um computador que ninguém desligou."
+
+#: res://Data/boss/lines.tres
+msgid "A process running on its own? Don't get comfortable. Processes die."
+msgstr "Um processo rodando sozinho? Não se acostume. Processos morrem."
+
+#: res://Data/boss/lines.tres
+msgid "A patch! Installing unverified software on reality. Bold."
+msgstr "Um patch! Instalando software não verificado na realidade. Ousado."
+
+#: res://Data/boss/lines.tres
+msgid "Congratulations. You paid to work faster. Classic."
+msgstr "Parabéns. Você pagou para trabalhar mais rápido. Clássico."
+
+#: res://Data/boss/lines.tres
+msgid "Welcome back. The universe barely survived without you."
+msgstr "Bem-vindo de volta. O universo mal sobreviveu sem você."
+
+#: res://Data/boss/lines.tres
+msgid "Oh, it's you again. The stars missed you. I didn't."
+msgstr "Ah, você de novo. As estrelas sentiram sua falta. Eu não."
+
+#: res://Data/boss/lines.tres
+msgid "Back so soon? The void kept your seat warm. Well, cold."
+msgstr "Já voltou? O vazio guardou seu lugar quentinho. Bom, gelado."
+
+#: res://Data/boss/lines.tres
+msgid "Something is decaying. Everything is, really. But this one's yours."
+msgstr "Alguma coisa está se deteriorando. Tudo está, na verdade. Mas essa é sua."
+
+#: res://Data/boss/lines.tres
+msgid "Maintenance is the work nobody sees until it stops. Go on, be invisible."
+msgstr "Manutenção é o trabalho que ninguém vê até parar. Vai, seja invisível."
+
+#: res://Data/boss/lines.tres
+msgid "Oops. A law of physics just quit. Can't blame it, honestly."
+msgstr "Opa. Uma lei da física acabou de pedir demissão. Sinceramente, não dá para culpar."
+
+#: res://Data/boss/lines.tres
+msgid "You let it die. Don't worry, nobody will notice. Except everything."
+msgstr "Você deixou morrer. Relaxa, ninguém vai notar. Só tudo."
+
+#: res://Data/boss/lines.tres
+msgid "Another process down. Reality is now running on vibes."
+msgstr "Mais um processo caiu. A realidade agora roda na base da fé."
+
+#: res://Data/boss/lines.tres
+msgid "Restored. Back to pretending everything works."
+msgstr "Restaurado. De volta a fingir que tudo funciona."
+
+#: res://Data/boss/lines.tres
+msgid "Fixed! Until the next time. There's always a next time."
+msgstr "Consertado! Até a próxima. Sempre tem uma próxima."
+
+#: res://Data/boss/lines.tres
+msgid "Good. You obeyed. Here's a number. Treasure it."
+msgstr "Bom. Você obedeceu. Toma um número. Guarde com carinho."
+
+#: res://Data/boss/lines.tres
+msgid "See? Suffering pays. A little. Temporarily."
+msgstr "Viu? Sofrer compensa. Um pouco. Temporariamente."
+
+#: res://Data/boss/lines.tres
+msgid "Disappointing. I'll add it to your permanent record. It's very long."
+msgstr "Decepcionante. Vou anotar na sua ficha permanente. Ela é bem comprida."
+
+#: res://Data/boss/lines.tres
+msgid "Failure noted. The universe will remember. Actually it won't. I will."
+msgstr "Falha registrada. O universo vai lembrar. Na verdade, não vai. Eu vou."
+
+#: res://Data/boss/lines.tres
+msgid "Look at that number. Big. Meaningless. Beautiful."
+msgstr "Olha esse número. Grande. Sem sentido. Lindo."
+
+#: res://Data/boss/lines.tres
+msgid "Another zero. Zeros are my favorite. They look like little voids."
+msgstr "Mais um zero. Zeros são meus favoritos. Parecem vaziozinhos."
+
+#: res://Data/boss/lines.tres
+msgid "Wow. Somewhere, nobody is impressed."
+msgstr "Uau. Em algum lugar, ninguém ficou impressionado."
+
+#: res://Data/boss/lines.tres
+msgid "Statistics! Proof you did things. Proof is all you'll get."
+msgstr "Estatísticas! Prova de que você fez coisas. Prova é tudo que você vai ganhar."
+
+#: res://Data/boss/lines.tres
+msgid "Counting your contributions? Bring a smaller calculator."
+msgstr "Contando suas contribuições? Traga uma calculadora menor."
+
+#: res://Data/boss/lines.tres
+msgid "Digging through the trash of reality? Relatable."
+msgstr "Revirando o lixo da realidade? Te entendo."
+
+#: res://Data/boss/lines.tres
+msgid "Careful. Some things were deleted for a reason. The reason was me."
+msgstr "Cuidado. Algumas coisas foram apagadas por um motivo. O motivo fui eu."
+
+#: res://Data/boss/lines.tres
+msgid "The Control Panel. Cute. You think you're in control."
+msgstr "O Painel de controle. Que gracinha. Você acha que está no controle."
+
+#: res://Data/boss/lines.tres
+msgid "Adjust whatever you want. The settings that matter are greyed out."
+msgstr "Ajuste o que quiser. As opções que importam estão desabilitadas."
+
+#: res://Data/boss/lines.tres
+msgid "Ah, the kernel. Where the real decisions are made. Not by you, though."
+msgstr "Ah, o kernel. Onde as decisões de verdade são tomadas. Não por você, claro."
+
+#: res://Data/boss/lines.tres
+msgid "Looking for a deeper reset? There's always a deeper reset."
+msgstr "Procurando um reset mais profundo? Sempre tem um reset mais profundo."
+
+#: res://Data/boss/lines.tres
+msgid "Reading other people's garbage? That's what the Bin is for."
+msgstr "Lendo o lixo dos outros? É para isso que serve a Lixeira."
+
+#: res://Data/boss/lines.tres
+msgid "Don't believe everything you read. Especially the parts that are true."
+msgstr "Não acredite em tudo que lê. Principalmente nas partes que são verdade."
+
+#: res://Data/boss/lines.tres
+msgid "Everything erased. Again. You'll build it all back, won't you? Of course you will."
+msgstr "Tudo apagado. De novo. Você vai reconstruir tudo, não vai? Claro que vai."
+
+#: res://Data/boss/lines.tres
+msgid "A brand new universe! Same you, though. Same me."
+msgstr "Um universo novinho! Mas o mesmo você. O mesmo eu."
+
+#: res://Data/boss/lines.tres
+msgid "Formatted. The past is gone. The bills are not."
+msgstr "Formatado. O passado se foi. Os boletos, não."
+
+#: res://Data/kernel/kernel_upgrades.tres
+msgid "Ghost Hand"
+msgstr "Mão Fantasma"
+
+#: res://Data/kernel/kernel_upgrades.tres
+msgid "Something clicks the main bar for you, once every few seconds. Don't ask what. It doesn't ask either."
+msgstr "Alguma coisa clica a barra principal por você, a cada poucos segundos. Não pergunte o quê. Ela também não pergunta."
+
+#: res://Data/kernel/kernel_upgrades.tres
+msgid "Duct Tape"
+msgstr "Fita Silver Tape"
+
+#: res://Data/kernel/kernel_upgrades.tres
+msgid "Processes lose stability 50% slower per level. Nothing is fixed, just postponed."
+msgstr "Os processos perdem estabilidade 50% mais devagar por nível. Nada é consertado, só adiado."
+
+#: res://Data/kernel/kernel_upgrades.tres
+msgid "Performance Review"
+msgstr "Avaliação de Desempenho"
+
+#: res://Data/kernel/kernel_upgrades.tres
+msgid "THE BOSS gives 25% more time and bigger bonuses per level. He calls it 'empathy'."
+msgstr "THE BOSS dá 25% mais tempo e bônus maiores por nível. Ele chama isso de 'empatia'."
+
+#: res://Data/kernel/kernel_upgrades.tres
+msgid "Inheritance"
+msgstr "Herança"
+
+#: res://Data/kernel/kernel_upgrades.tres
+msgid "Every new universe starts with 250 /bars per level. Some are born closer to the finish line."
+msgstr "Todo universo novo começa com 250 /bars por nível. Alguns já nascem mais perto da linha de chegada."
+
+#: res://Data/kernel/kernel_upgrades.tres
+msgid "Lazy Exponent"
+msgstr "Expoente Preguiçoso"
+
+#: res://Data/kernel/kernel_upgrades.tres
+msgid "/infinit/bars get cheaper to earn. Math, but tired."
+msgstr "/infinit/bars ficam mais baratas de ganhar. Matemática, só que cansada."
+
+#: res://Data/programs/recycle_bin.tres
+msgid "README_FIRST.TXT"
+msgstr "LEIA_PRIMEIRO.TXT"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "MEANING_OF_LIFE.DOC"
+msgstr "SENTIDO_DA_VIDA.DOC"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "MEMO_FROM_MANAGEMENT.TXT"
+msgstr "COMUNICADO_DA_DIRETORIA.TXT"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "DREAMS.BAK"
+msgstr "SONHOS.BAK"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "EQUALITY_PATCH_FINAL_v2_REALFINAL.EXE"
+msgstr "PATCH_IGUALDADE_FINAL_v2_AGORAVAI.EXE"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "THE_OTHERS.LOG"
+msgstr "OS_OUTROS.LOG"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "BOSS_PERFORMANCE_REVIEW.XLS"
+msgstr "AVALIACAO_DESEMPENHO_BOSS.XLS"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "UNIVERSE.EXE.OLD"
+msgstr "UNIVERSO.EXE.OLD"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "FREE_WILL.DLL"
+msgstr "LIVRE_ARBITRIO.DLL"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "GOODBYE.TXT"
+msgstr "ADEUS.TXT"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "Welcome to Universe 98.\nEverything you see exists because someone clicks.\nNobody remembers signing up for this.\nPlease do not unplug."
+msgstr "Bem-vindo ao Universo 98.\nTudo que você vê existe porque alguém clica.\nNinguém se lembra de ter se inscrito para isso.\nPor favor, não desligue da tomada."
+
+#: res://Data/programs/recycle_bin.tres
+msgid "Size: 0 bytes.\nIt has always been 0 bytes.\nWe keep it in the bin out of respect."
+msgstr "Tamanho: 0 bytes.\nSempre teve 0 bytes.\nGuardamos na lixeira por respeito."
+
+#: res://Data/programs/recycle_bin.tres
+msgid "To: all employees of reality\nFrom: Management\n\nCosmic productivity fell 0.3% this quarter. Effective immediately, rest will be classified as a form of entropy.\n\nRemember: you are not a cog in the machine. Cogs are expensive."
+msgstr "Para: todos os colaboradores da realidade\nDe: Diretoria\n\nA produtividade cósmica caiu 0,3% neste trimestre. A partir de agora, descanso será classificado como uma forma de entropia.\n\nLembre-se: você não é uma engrenagem da máquina. Engrenagens são caras."
+
+#: res://Data/programs/recycle_bin.tres
+msgid "Backup of your dreams.\nCompressed to save space.\nCompression ratio: 100%."
+msgstr "Backup dos seus sonhos.\nCompactado para economizar espaço.\nTaxa de compactação: 100%."
+
+#: res://Data/programs/recycle_bin.tres
+msgid "Installation failed: insufficient privileges.\nContact the administrator.\nThe administrator is not available.\nThe administrator has never been available."
+msgstr "Falha na instalação: privilégios insuficientes.\nContate o administrador.\nO administrador não está disponível.\nO administrador nunca esteve disponível."
+
+#: res://Data/programs/recycle_bin.tres
+msgid "Search for other users clicking: 0 found.\nSearch for users who believe they are the only one clicking: 8,000,000,000 found.\n\nInconsistency logged. Nobody will read the log."
+msgstr "Busca por outros usuários clicando: 0 encontrados.\nBusca por usuários que acham que são os únicos clicando: 8.000.000.000 encontrados.\n\nInconsistência registrada. Ninguém vai ler o registro."
+
+#: res://Data/programs/recycle_bin.tres
+msgid "Employee: THE BOSS\nOutput: none\nRating: exceeds expectations\nPromotion: approved\nReason: was watching the right people."
+msgstr "Funcionário: THE BOSS\nEntregas: nenhuma\nAvaliação: supera as expectativas\nPromoção: aprovada\nMotivo: estava de olho nas pessoas certas."
+
+#: res://Data/programs/recycle_bin.tres
+msgid "Previous version of the universe.\nIt worked fine.\nIt was deleted because nobody was clicking it.\nSound familiar?"
+msgstr "Versão anterior do universo.\nFuncionava bem.\nFoi apagada porque ninguém clicava nela.\nSoa familiar?"
+
+#: res://Data/programs/recycle_bin.tres
+msgid "Library not found.\nThe system will now continue exactly as it would have anyway."
+msgstr "Biblioteca não encontrada.\nO sistema vai continuar exatamente como continuaria de qualquer jeito."
+
+#: res://Data/programs/recycle_bin.tres
+msgid "If you are reading this, you clicked long enough to reach the bottom of the bin.\nThere is nothing here.\nThere was never anything anywhere.\n\nKeep clicking anyway. What else would you do?"
+msgstr "Se você está lendo isto, clicou o bastante para chegar ao fundo da lixeira.\nNão tem nada aqui.\nNunca teve nada em lugar nenhum.\n\nContinue clicando mesmo assim. O que mais você faria?"
+
+#: res://Data/reset_upgrades/no_more.tres res://Data/reset_upgrades/you_are_boss.tres
+msgid "No More 9 to 5"
+msgstr "Adeus, Horário Comercial"
+
+#: res://Data/reset_upgrades/no_more.tres res://Data/reset_upgrades/you_are_boss.tres
+msgid "You're done with the rat race!"
+msgstr "Você saiu da corrida dos ratos!"
+
+#: res://Data/reset_upgrades/no_more.tres res://Data/reset_upgrades/side_hustle_activated.tres res://Data/reset_upgrades/you_are_boss.tres
+msgid "Side Hustle Activated"
+msgstr "Renda Extra Ativada"
+
+#: res://Data/reset_upgrades/no_more.tres res://Data/reset_upgrades/side_hustle_activated.tres res://Data/reset_upgrades/you_are_boss.tres
+msgid "You got a little something on the side."
+msgstr "Você arrumou um bico."
+
+#: res://Data/reset_upgrades/no_more.tres res://Data/reset_upgrades/passive_income_mode.tres res://Data/reset_upgrades/pay_yourself_first.tres res://Data/reset_upgrades/side_hustle_activated.tres res://Data/reset_upgrades/waking_up.tres res://Data/reset_upgrades/you_are_boss.tres
+msgid "Waking Up"
+msgstr "Despertar"
+
+#: res://Data/reset_upgrades/no_more.tres res://Data/reset_upgrades/passive_income_mode.tres res://Data/reset_upgrades/pay_yourself_first.tres res://Data/reset_upgrades/side_hustle_activated.tres res://Data/reset_upgrades/waking_up.tres res://Data/reset_upgrades/you_are_boss.tres
+msgid "You start seeing the bigger picture. "
+msgstr "Você começa a enxergar o todo. "
+
+#: res://Data/reset_upgrades/passive_income_mode.tres res://Data/reset_upgrades/you_are_boss.tres
+msgid "Passive Income Mode"
+msgstr "Modo Renda Passiva"
+
+#: res://Data/reset_upgrades/passive_income_mode.tres res://Data/reset_upgrades/you_are_boss.tres
+msgid "Your money works for you."
+msgstr "Seu dinheiro trabalha por você."
+
+#: res://Data/reset_upgrades/passive_income_mode.tres res://Data/reset_upgrades/pay_yourself_first.tres res://Data/reset_upgrades/you_are_boss.tres
+msgid "Pay Yourself First"
+msgstr "Pague-se Primeiro"
+
+#: res://Data/reset_upgrades/passive_income_mode.tres res://Data/reset_upgrades/pay_yourself_first.tres res://Data/reset_upgrades/you_are_boss.tres
+msgid "No more waiting for payday."
+msgstr "Chega de esperar o dia do pagamento."
+
+#: res://Data/reset_upgrades/you_are_boss.tres
+msgid "You are boss"
+msgstr "Seja Seu Próprio Chefe"
+
+#: res://Data/reset_upgrades/you_are_boss.tres
+msgid "You've hacked the system."
+msgstr "Você hackeou o sistema."
+
+#: res://Data/upgrades.tres
+msgid "Faster Clicking"
+msgstr "Clique Mais Rápido"
+
+#: res://Data/upgrades.tres
+msgid "Each click fills 10% of the main bar."
+msgstr "Cada clique enche 10% da barra principal."
+
+#: res://Data/upgrades.tres
+msgid "Extra Points"
+msgstr "Pontos Extras"
+
+#: res://Data/upgrades.tres
+msgid "+2 /bars every time the main bar fills."
+msgstr "+2 /bars toda vez que a barra principal enche."
+
+#: res://Data/upgrades.tres
+msgid "Equality Bar"
+msgstr "Barra da Igualdade"
+
+#: res://Data/upgrades.tres
+msgid "Unlock equality bar that generates points over time."
+msgstr "Libera a barra da igualdade, que gera pontos com o tempo."
+
+#: res://Data/upgrades.tres
+msgid "Speed Boost"
+msgstr "Turbo de Velocidade"
+
+#: res://Data/upgrades.tres
+msgid "Each click fills 15% of the main bar."
+msgstr "Cada clique enche 15% da barra principal."
+
+#: res://Data/upgrades.tres
+msgid "Points Boost"
+msgstr "Turbo de Pontos"
+
+#: res://Data/upgrades.tres
+msgid "+15 /bars every time the main bar fills."
+msgstr "+15 /bars toda vez que a barra principal enche."
+
+#: res://Data/upgrades.tres
+msgid "Faster Clicking II"
+msgstr "Clique Mais Rápido II"
+
+#: res://Data/upgrades.tres
+msgid "Each click fills 20% of the main bar."
+msgstr "Cada clique enche 20% da barra principal."
+
+#: res://Data/upgrades.tres
+msgid "More Rewards"
+msgstr "Mais Recompensas"
+
+#: res://Data/upgrades.tres
+msgid "+5 /bars every time the main bar fills."
+msgstr "+5 /bars toda vez que a barra principal enche."
+
+#: res://Data/upgrades.tres
+msgid "Privilegiometer Bar"
+msgstr "Barra do Privilegiômetro"
+
+#: res://Data/upgrades.tres
+msgid "Unlocks privilegiometer bar with high point potential."
+msgstr "Libera a barra do privilegiômetro, com alto potencial de pontos."
+
+#: res://Data/upgrades.tres
+msgid "Super Speed"
+msgstr "Supervelocidade"
+
+#: res://Data/upgrades.tres
+msgid "Each click fills 30% of the main bar."
+msgstr "Cada clique enche 30% da barra principal."
+
+#: res://Data/upgrades.tres
+msgid "Critical Hits"
+msgstr "Acertos Críticos"
+
+#: res://Data/upgrades.tres
+msgid "5% chance that a full bar pays double."
+msgstr "5% de chance de uma barra cheia pagar o dobro."
+
+#: res://Data/upgrades.tres
+msgid "Point Surge"
+msgstr "Onda de Pontos"
+
+#: res://Data/upgrades.tres
+msgid "+10 /bars every time the main bar fills."
+msgstr "+10 /bars toda vez que a barra principal enche."
+
+#: res://Data/upgrades.tres
+msgid "Degradation Bar Unlocked"
+msgstr "Barra da Degradação Liberada"
+
+#: res://Data/upgrades.tres
+msgid "Unlocks the most powerful bar yet!"
+msgstr "Libera a barra mais poderosa até agora!"
+
+#: res://Data/upgrades.tres
+msgid "Better Payouts"
+msgstr "Pagamentos Melhores"
+
+#: res://Data/upgrades.tres
+msgid "+20 /bars every time the main bar fills."
+msgstr "+20 /bars toda vez que a barra principal enche."
+
+#: res://Data/upgrades.tres
+msgid "Speed Demon"
+msgstr "Demônio da Velocidade"
+
+#: res://Data/upgrades.tres
+msgid "Each click fills 40% of the main bar."
+msgstr "Cada clique enche 40% da barra principal."
+
+#: res://Data/upgrades.tres
+msgid "Critical Mastery"
+msgstr "Maestria Crítica"
+
+#: res://Data/upgrades.tres
+msgid "10% chance that a full bar pays double."
+msgstr "10% de chance de uma barra cheia pagar o dobro."
+
+#: res://Data/upgrades.tres
+msgid "Lightning Touch"
+msgstr "Toque Relâmpago"
+
+#: res://Data/upgrades.tres
+msgid "Each click fills 50% of the main bar."
+msgstr "Cada clique enche 50% da barra principal."
+
+#: res://Data/upgrades.tres
+msgid "Big Payouts"
+msgstr "Pagamentos Grandes"
+
+#: res://Data/upgrades.tres
+msgid "+50 /bars every time the main bar fills."
+msgstr "+50 /bars toda vez que a barra principal enche."
+
+#: res://Data/upgrades.tres
+msgid "Speed Overdrive"
+msgstr "Velocidade no Talo"
+
+#: res://Data/upgrades.tres
+msgid "Each click fills 60% of the main bar."
+msgstr "Cada clique enche 60% da barra principal."
+
+#: res://Data/upgrades.tres
+msgid "Critical Explosion"
+msgstr "Explosão Crítica"
+
+#: res://Data/upgrades.tres
+msgid "20% chance that a full bar pays double."
+msgstr "20% de chance de uma barra cheia pagar o dobro."
+
+#: res://Data/upgrades.tres
+msgid "Mach Speed"
+msgstr "Velocidade Mach"
+
+#: res://Data/upgrades.tres
+msgid "Each click fills 70% of the main bar."
+msgstr "Cada clique enche 70% da barra principal."
+
+#: res://Data/upgrades.tres
+msgid "Jackpot Points"
+msgstr "Pontos de Jackpot"
+
+#: res://Data/upgrades.tres
+msgid "+100 /bars every time the main bar fills."
+msgstr "+100 /bars toda vez que a barra principal enche."
+
+#: res://Data/upgrades.tres
+msgid "Insane Clicking"
+msgstr "Clique Insano"
+
+#: res://Data/upgrades.tres
+msgid "Each click fills 100% of the main bar."
+msgstr "Cada clique enche 100% da barra principal."
+
+#: res://Data/upgrades.tres
+msgid "Point Frenzy"
+msgstr "Frenesi de Pontos"
+
+#: res://Data/upgrades.tres
+msgid "+200 /bars every time the main bar fills."
+msgstr "+200 /bars toda vez que a barra principal enche."
+
+#: res://Data/upgrades.tres
+msgid "Mega Crits"
+msgstr "Megacríticos"
+
+#: res://Data/upgrades.tres
+msgid "30% chance that a full bar pays double."
+msgstr "30% de chance de uma barra cheia pagar o dobro."
+
+#: res://Data/upgrades.tres
+msgid "Beyond Speed"
+msgstr "Além da Velocidade"
+
+#: res://Data/upgrades.tres
+msgid "Each click fills 150% of the main bar."
+msgstr "Cada clique enche 150% da barra principal."
+
+#: res://Data/upgrades.tres
+msgid "Final Boost"
+msgstr "Turbo Final"
+
+#: res://Data/upgrades.tres
+msgid "+500 /bars every time the main bar fills."
+msgstr "+500 /bars toda vez que a barra principal enche."
+
+#: res://Data/upgrades.tres
+msgid "Ultimate Crits"
+msgstr "Críticos Supremos"
+
+#: res://Data/upgrades.tres
+msgid "50% chance that a full bar pays double."
+msgstr "50% de chance de uma barra cheia pagar o dobro."
+
+#: res://Data/upgrades.tres
+msgid "Light Process"
+msgstr "Processo da Luz"
+
+#: res://Data/upgrades.tres
+msgid "Install LIGHT.SYS: a process that produces /bars, as long as someone keeps it lit."
+msgstr "Instala o LIGHT.SYS: um processo que produz /bars, desde que alguém o mantenha aceso."
+
+#: res://Data/upgrades.tres
+msgid "Time Process"
+msgstr "Processo do Tempo"
+
+#: res://Data/upgrades.tres
+msgid "Install TIME.SYS. Neglect it and the whole universe slows down."
+msgstr "Instala o TIME.SYS. Descuide dele e o universo inteiro fica lento."
+
+#: res://Data/upgrades.tres
+msgid "Gravity Process"
+msgstr "Processo da Gravidade"
+
+#: res://Data/upgrades.tres
+msgid "Install GRAVITY.SYS. Keeps everything in its place. Including you."
+msgstr "Instala o GRAVITY.SYS. Mantém tudo no seu lugar. Inclusive você."
+
+#: res://Data/upgrades.tres
+msgid "Install ENTROPY.SYS. Postpones the inevitable, for a fee."
+msgstr "Instala o ENTROPY.SYS. Adia o inevitável, mediante taxa."
+
+#: res://Scenes/boot_power.tscn
+msgid "Power"
+msgstr "Ligar"
+
+#: res://Scenes/boot_power.tscn
+msgid "THE UNIVERSE IS OFF. CLICK TO POWER ON."
+msgstr "O UNIVERSO ESTÁ DESLIGADO. CLIQUE PARA LIGAR."
+
+#: res://Scenes/gameplay.tscn
+msgid "THE BOSS"
+msgstr "THE BOSS"
+
+#: res://Scenes/gameplay.tscn
+msgid "Boss"
+msgstr "Boss"
+
+#: res://Scenes/gameplay.tscn
+msgid "C:\\UNIVERSE\\COMMAND.COM"
+msgstr "C:\\UNIVERSO\\COMMAND.COM"
+
+#: res://Scenes/gameplay.tscn
+msgid "Terminal"
+msgstr "Terminal"
+
+#: res://Scenes/gameplay.tscn
+msgid "Process Manager"
+msgstr "Gerenciador de processos"
+
+#: res://Scenes/gameplay.tscn
+msgid "Processes"
+msgstr "Processos"
+
+#: res://Scenes/gameplay.tscn
+msgid "Patch Store"
+msgstr "Loja de patches"
+
+#: res://Scenes/gameplay.tscn
+msgid "Store"
+msgstr "Loja"
+
+#: res://Scenes/gameplay.tscn
+msgid "Universal System"
+msgstr "Sistema Universal"
+
+#: res://Scenes/gameplay.tscn res://Scripts/LogSystem.gd
+msgid "System"
+msgstr "Sistema"
+
+#: res://Scenes/gameplay.tscn
+msgid "STATS.EXE - Your Contribution"
+msgstr "STATS.EXE - Sua Contribuição"
+
+#: res://Scenes/gameplay.tscn
+msgid "Stats"
+msgstr "Estatísticas"
+
+#: res://Scenes/gameplay.tscn
+msgid "Recycle Bin"
+msgstr "Lixeira"
+
+#: res://Scenes/gameplay.tscn
+msgid "Bin"
+msgstr "Lixeira"
+
+#: res://Scenes/gameplay.tscn
+msgid "Control Panel"
+msgstr "Painel de controle"
+
+#: res://Scenes/gameplay.tscn
+msgid "Settings"
+msgstr "Config."
+
+#: res://Scenes/gameplay.tscn
+msgid "KERNEL.SYS"
+msgstr "KERNEL.SYS"
+
+#: res://Scenes/gameplay.tscn
+msgid "Kernel"
+msgstr "Kernel"
+
+#: res://Scenes/log_popup.tscn
+msgid "C:\\UNIVERSE>"
+msgstr "C:\\UNIVERSO>"
+
+#: res://Scenes/main.tscn
+msgid "Simulation"
+msgstr "Simulação"
+
+#: res://Scenes/main.tscn
+msgid "ERROR: Progress Bars Missing  \nYour simulation ran out of progress bars.  \nPossible fixes:  \n    - Add more bars.  \n    - Upgrade your system.  \n    - Stop overloading the simulation.  \nError Code: 0xDEAD_BAR \n\n"
+msgstr "ERRO: Barras de Progresso Ausentes  \nSua simulação ficou sem barras de progresso.  \nPossíveis soluções:  \n    - Adicione mais barras.  \n    - Atualize seu sistema.  \n    - Pare de sobrecarregar a simulação.  \nCódigo do erro: 0xDEAD_BAR \n\n"
+
+#: res://Scenes/main.tscn
+msgid "Press any key to continue..."
+msgstr "Pressione qualquer tecla para continuar..."
+
+#: res://Scenes/popup_bar.tscn
+msgid "The cosmic gear that keeps everything running... or at least pretends to."
+msgstr "A engrenagem cósmica que mantém tudo funcionando... ou pelo menos finge."
+
+#: res://Scenes/popup_bar.tscn
+msgid "> click to keep the universe running"
+msgstr "> clique para manter o universo funcionando"
+
+#: res://Scenes/popup_bar.tscn
+msgid "The system is universal, but the effort is yours alone. What a great exchange, don't you think?"
+msgstr "O sistema é universal, mas o esforço é só seu. Que ótima troca, não acha?"
+
+#: res://Scenes/popup_bar_main.tscn
+msgid "Loading..."
+msgstr "Carregando..."
+
+#: res://Scenes/popup_bar_main.tscn
+msgid "Done"
+msgstr "Pronto"
+
+#: res://Scenes/popup_bar_main.tscn
+msgid "Loading game"
+msgstr "Carregando o jogo"
+
+#: res://Scenes/reset_upgrad_scene.tscn
+msgid "Continue boot..."
+msgstr "Continuar a inicialização..."
+
+#: res://Scenes/upgrade.tscn
+msgid "Not enough /bars."
+msgstr "/bars insuficientes."
+
+#: res://Scripts/boss/boss_demands.gd
+msgid "ACCEPTED. /bars x%s for %d s."
+msgstr "APROVADO. /bars x%s por %d s."
+
+#: res://Scripts/boss/boss_demands.gd
+msgid "DISAPPOINTING. Main bar locked for %d s."
+msgstr "DECEPCIONANTE. Barra principal travada por %d s."
+
+#: res://Scripts/boss/boss_demands.gd
+msgid "DISAPPOINTING."
+msgstr "DECEPCIONANTE."
+
+#: res://Scripts/boss/boss_demands.gd
+msgid "Message from THE BOSS"
+msgstr "Mensagem de THE BOSS"
+
+#: res://Scripts/boss/boss_demands.gd
+msgid "Close"
+msgstr "Fechar"
+
+#: res://Scripts/core/save_system.gd
+msgid "Error saving the universe at %s"
+msgstr "Erro ao salvar o universo às %s"
+
+#: res://Scripts/core/save_system.gd
+msgid "Universe saved at %s"
+msgstr "Universo salvo às %s"
+
+#: res://Scripts/core/save_system.gd
+msgid "Save file is corrupted"
+msgstr "O arquivo do save está corrompido"
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Bar Speed"
+msgstr "Velocidade da Barra"
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Sets how much of the main bar each click fills (%), until the next reboot."
+msgstr "Define quanto da barra principal cada clique enche (%), até a próxima reinicialização."
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Bar Points"
+msgstr "Pontos da Barra"
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Adds /bars per completed main bar, until the next reboot."
+msgstr "Soma /bars por barra principal completa, até a próxima reinicialização."
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Critical"
+msgstr "Crítico"
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Chance to double the points of a completed bar."
+msgstr "Chance de dobrar os pontos de uma barra completa."
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Base System Speed %"
+msgstr "Velocidade Base do Sistema %"
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Permanently makes the main bar faster (%)."
+msgstr "Deixa a barra principal mais rápida para sempre (%)."
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Base System Points"
+msgstr "Pontos Base do Sistema"
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Permanently increases the points per completed main bar."
+msgstr "Aumenta para sempre os pontos por barra principal completa."
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Base System Critical"
+msgstr "Crítico Base do Sistema"
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Permanently increases the critical chance."
+msgstr "Aumenta para sempre a chance de crítico."
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "New Bar"
+msgstr "Nova Barra"
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Adds a new automatic bar."
+msgstr "Adiciona uma nova barra automática."
+
+#: res://Scripts/global/EffectSystem.gd
+msgid "Be The Boss"
+msgstr "Seja o Boss"
+
+#: res://Scripts/programs/control_panel.gd
+msgid "Master volume"
+msgstr "Volume geral"
+
+#: res://Scripts/programs/control_panel.gd
+msgid "Music of the spheres"
+msgstr "Música das esferas"
+
+#: res://Scripts/programs/control_panel.gd
+msgid "Reality glitches (window corruption)"
+msgstr "Falhas na realidade (janelas corrompidas)"
+
+#: res://Scripts/programs/control_panel.gd
+msgid "Screen noise (desktop only)"
+msgstr "Ruído na tela (só no computador)"
+
+#: res://Scripts/programs/control_panel.gd
+msgid "Mute THE BOSS (requires administrator)"
+msgstr "Silenciar THE BOSS (requer administrador)"
+
+#: res://Scripts/programs/control_panel.gd
+msgid "Some settings cannot be changed. They were never settings."
+msgstr "Algumas configurações não podem ser alteradas. Nunca foram configurações."
+
+#: res://Scripts/programs/control_panel.gd
+msgid "Language"
+msgstr "Idioma"
+
+#: res://Scripts/programs/kernel.gd
+msgid "FORMAT C:\\UNIVERSE"
+msgstr "FORMATAR C:\\UNIVERSO"
+
+#: res://Scripts/programs/kernel.gd
+msgid "/kernel/patches: %d\n/infinit/bars earned since last format: %d (need %d)\nFormat now: +%d /kernel/patches"
+msgstr "/kernel/patches: %d\n/infinit/bars ganhas desde a última formatação: %d (precisa de %d)\nFormatar agora: +%d /kernel/patches"
+
+#: res://Scripts/programs/kernel.gd
+msgid "MAX"
+msgstr "MÁX"
+
+#: res://Scripts/programs/kernel.gd
+msgid "%d patch"
+msgstr "%d patch"
+
+#: res://Scripts/programs/kernel.gd
+msgid "%d patches"
+msgstr "%d patches"
+
+#: res://Scripts/programs/kernel.gd
+msgid "Everything will be erased. Even the meaning. Click again."
+msgstr "Tudo será apagado. Até o sentido. Clique de novo."
+
+#: res://Scripts/programs/kernel.gd
+msgid "C:\\UNIVERSE formatted. %d /kernel/patches recovered from the wreckage."
+msgstr "C:\\UNIVERSO formatado. %d /kernel/patches recuperados dos destroços."
+
+#: res://Scripts/programs/recycle_bin.gd
+msgid "Items in the bin are not deleted. Nothing is ever deleted. It just stops mattering."
+msgstr "Itens na lixeira não são apagados. Nada nunca é apagado. Só deixa de importar."
+
+#: res://Scripts/programs/recycle_bin.gd
+msgid "Select a file."
+msgstr "Selecione um arquivo."
+
+#: res://Scripts/programs/recycle_bin.gd
+msgid "~%s.TMP (still being written by reality)"
+msgstr "~%s.TMP (a realidade ainda está escrevendo)"
+
+#: res://Scripts/programs/statistics.gd
+msgid "Cosmic significance of all this: 0.0000000%."
+msgstr "Importância cósmica de tudo isso: 0,0000000%."
+
+#: res://Scripts/programs/statistics.gd
+msgid "Universes saved: 1 (unverified)."
+msgstr "Universos salvos: 1 (não verificado)."
+
+#: res://Scripts/programs/statistics.gd
+msgid "Your contribution has been noted. The note was lost."
+msgstr "Sua contribuição foi anotada. A anotação se perdeu."
+
+#: res://Scripts/programs/statistics.gd
+msgid "Ranked #1 among all known clickers. Out of 1."
+msgstr "1º lugar entre todos os clicadores conhecidos. De 1."
+
+#: res://Scripts/programs/statistics.gd
+msgid "These numbers will be erased by the heat death of the universe. Enjoy them."
+msgstr "Estes números serão apagados pela morte térmica do universo. Aproveite."
+
+#: res://Scripts/programs/statistics.gd
+msgid "Clicks, all lives"
+msgstr "Cliques, todas as vidas"
+
+#: res://Scripts/programs/statistics.gd
+msgid "/bars produced"
+msgstr "/bars produzidas"
+
+#: res://Scripts/programs/statistics.gd
+msgid "Time served"
+msgstr "Tempo de serviço"
+
+#: res://Scripts/programs/statistics.gd
+msgid "Universe reboots"
+msgstr "Reinicializações do universo"
+
+#: res://Scripts/programs/statistics.gd
+msgid "Best clicks/s"
+msgstr "Recorde de cliques/s"
+
+#: res://Scripts/programs/statistics.gd
+msgid "Boss demands (met/failed)"
+msgstr "Exigências do Boss (cumpridas/falhas)"
+
+#: res://Scripts/programs/statistics.gd
+msgid "Processes you let die"
+msgstr "Processos que você deixou morrer"
+
+#: res://Scripts/programs/statistics.gd
+msgid "Human lifetimes spent"
+msgstr "Vidas humanas gastas"
+
+#: res://Scripts/ui/desktop.gd
+msgid "Start"
+msgstr "Iniciar"
+
+#: res://Scripts/ui/desktop.gd
+msgid "Save Universe"
+msgstr "Salvar universo"
+
+#: res://Scripts/ui/desktop.gd
+msgid "Shut Down Universe..."
+msgstr "Desligar o universo..."
+
+#: res://Scripts/LogSystem.gd
+msgid "The Boss"
+msgstr "The Boss"
+
+#: res://Scripts/UpgradeManager.gd
+msgid "No patches available yet.\nKeep the universe running."
+msgstr "Nenhum patch disponível ainda.\nMantenha o universo funcionando."
+
+#: res://Scripts/UpgradeManager.gd
+msgid "New upgrade available: %s"
+msgstr "Novo patch disponível: %s"
+
+#: res://Scripts/auto_bar.gd
+msgid "Repair"
+msgstr "Reparar"
+
+#: res://Scripts/auto_bar.gd
+msgid "%s is unstable. Repair it before it stops."
+msgstr "%s está instável. Repare antes que pare."
+
+#: res://Scripts/auto_bar.gd
+msgid "%s restored."
+msgstr "%s voltou a funcionar."
+
+#: res://Scripts/auto_bar.gd
+msgid "Restart"
+msgstr "Reiniciar"
+
+#: res://Scripts/auto_bar.gd
+msgid "bar/give: %d  .  %.2f s   next: %d  .  %.2f s"
+msgstr "barra/rende: %d  .  %.2f s   próx: %d  .  %.2f s"
+
+#: res://Scripts/auto_bar.gd
+msgid "cost: %d"
+msgstr "custo: %d"
+
+#: res://Scripts/auto_bars_container.gd
+msgid "No processes running.\nInstall one from the Patch Store."
+msgstr "Nenhum processo rodando.\nInstale um pela Loja de patches."
+
+#: res://Scripts/auto_bars_container.gd
+msgid "New process online: %s"
+msgstr "Novo processo online: %s"
+
+#: res://Scripts/loading.gd
+msgid "Loading Universal Operating System..."
+msgstr "Carregando o Sistema Operacional Universal..."
+
+#: res://Scripts/loading.gd
+msgid "Initializing Quantum Processes..."
+msgstr "Iniciando processos quânticos..."
+
+#: res://Scripts/loading.gd
+msgid "Connecting to Infinite Realities..."
+msgstr "Conectando a realidades infinitas..."
+
+#: res://Scripts/loading.gd
+msgid "Done."
+msgstr "Pronto."
+
+#: res://Scripts/message_ballon.gd
+msgid "Notification"
+msgstr "Notificação"
+
+#: res://Scripts/message_ballon.gd
+msgid "Click on the loading popup to continue!"
+msgstr "Clique na janela de carregamento para continuar!"
+
+#: res://Scripts/popup_bar.gd
+msgid "bar/give: %d  .  bar/progress/click: %s%%"
+msgstr "barra/rende: %d  .  barra/progresso/clique: %s%%"
+
+#: res://Scripts/popup_bar_main.gd
+msgid "Game loaded!"
+msgstr "Jogo carregado!"
+
+#: res://Scripts/upgrade_node.gd
+msgid "Permanent patch installed: %s"
+msgstr "Patch permanente instalado: %s"
+

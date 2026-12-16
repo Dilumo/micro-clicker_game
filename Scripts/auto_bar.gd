@@ -84,7 +84,7 @@ func _build_decay_ui() -> void:
 	row.add_child(_stability_bar)
 	_repair_button = Button.new()
 	_repair_button.name = "btnRepair"
-	_repair_button.text = "Repair"
+	_repair_button.text = I18n.key("Repair")
 	_repair_button.focus_mode = Control.FOCUS_NONE
 	_repair_button.custom_minimum_size = Vector2(84, 0)
 	_repair_button.pressed.connect(repair)
@@ -114,7 +114,7 @@ func _on_decay_tick() -> void:
 	if stability <= UNSTABLE_AT and not _warned:
 		_warned = true
 		EventBus.process_unstable.emit(autobar_data.key)
-		EventBus.notify.emit("System", "%s is unstable. Repair it before it stops." % autobar_data.bar_name, "warning")
+		EventBus.notify.emit("System", tr("%s is unstable. Repair it before it stops.") % tr(autobar_data.bar_name), "warning")
 	if stability <= 0.0:
 		_set_halted(true, true)
 	_refresh_stability()
@@ -142,14 +142,14 @@ func _set_halted(value: bool, announce: bool) -> void:
 			_fill_tween.pause()
 		modulate = Color(1.0, 0.6, 0.6)
 		if announce and not autobar_data.halt_message.is_empty():
-			EventBus.notify.emit("System", autobar_data.halt_message, "error")
+			EventBus.notify.emit("System", tr(autobar_data.halt_message), "error")
 	else:
 		timer.paused = false
 		if _fill_tween:
 			_fill_tween.play()
 		modulate = Color.WHITE
 		if announce:
-			EventBus.notify.emit("System", "%s restored." % autobar_data.bar_name, "info")
+			EventBus.notify.emit("System", tr("%s restored.") % tr(autobar_data.bar_name), "info")
 	EventBus.process_state_changed.emit(autobar_data.key, autobar_data.halt_effect, halted)
 	_save_state()
 
@@ -159,7 +159,7 @@ func _refresh_stability() -> void:
 		return
 	_stability_bar.value = stability
 	_stability_bar.modulate = Color(1, 0.45, 0.45) if stability <= UNSTABLE_AT else Color.WHITE
-	_repair_button.text = "Restart" if halted else "Repair"
+	_repair_button.text = I18n.key("Restart") if halted else I18n.key("Repair")
 
 
 func play_spawn_sound() -> void:
@@ -206,10 +206,10 @@ func _save_state() -> void:
 
 
 func _update_infos() -> void:
-	info_label.text = "bar/give: %d  .  %.2f s   next: %d  .  %.2f s" % [
+	info_label.text = tr("bar/give: %d  .  %.2f s   next: %d  .  %.2f s") % [
 		current_points, current_speed,
 		current_points + autobar_data.points_increase, current_speed * autobar_data.speed_increase]
-	cost_label.text = "cost: %d" % current_cost
+	cost_label.text = tr("cost: %d") % current_cost
 	_refresh_button()
 
 
@@ -222,3 +222,8 @@ func _rotate_subdescription() -> void:
 	subdescription_label.text = lines[randi() % lines.size()] if lines.size() > 0 else ""
 	if lines.size() > 1:
 		get_tree().create_timer(subdescription_interval).timeout.connect(_rotate_subdescription)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		if autobar_data:
+			_update_infos()

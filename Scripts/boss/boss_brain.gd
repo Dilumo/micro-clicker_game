@@ -175,7 +175,7 @@ func say(category: String, force := false) -> bool:
 	if not force and _now() - _last_talk < talk_cooldown:
 		return false
 	_last_talk = _now()
-	EventBus.notify.emit("The Boss", lines.pick(category), "boss")
+	EventBus.notify.emit("The Boss", tr(lines.pick(category)), "boss")
 	return true
 
 

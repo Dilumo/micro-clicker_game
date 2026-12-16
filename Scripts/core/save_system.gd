@@ -66,12 +66,12 @@ func save_game(silent: bool = false) -> bool:
 	var file := FileAccess.open(save_file_path, FileAccess.WRITE)
 	var time := Time.get_time_string_from_system().left(5)
 	if file == null:
-		EventBus.notify.emit("System", "Error saving the universe at %s" % time, "error")
+		EventBus.notify.emit("System", tr("Error saving the universe at %s") % time, "error")
 		return false
 	file.store_string(JSON.stringify(data))
 	file.close()
 	if not silent:
-		EventBus.notify.emit("System", "Universe saved at %s" % time, "system")
+		EventBus.notify.emit("System", tr("Universe saved at %s") % time, "system")
 	EventBus.game_saved.emit()
 	return true
 
@@ -81,7 +81,7 @@ func load_game() -> bool:
 		return false
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(save_file_path))
 	if typeof(parsed) != TYPE_DICTIONARY:
-		EventBus.notify.emit("System", "Save file is corrupted", "error")
+		EventBus.notify.emit("System", tr("Save file is corrupted"), "error")
 		return false
 	var sections: Dictionary
 	if int(parsed.get("version", 1)) < 2:

@@ -344,7 +344,7 @@ func _build_taskbar() -> void:
 
 	_start_button = Button.new()
 	_start_button.name = "btn_start"
-	_start_button.text = "Start"
+	_start_button.text = I18n.key("Start")
 	_start_button.icon = start_icon
 	_start_button.expand_icon = true
 	_start_button.add_theme_constant_override("icon_max_width", 20)
@@ -458,11 +458,11 @@ func _build_start_menu() -> void:
 	_menu_list.add_theme_constant_override("separation", 0)
 	row.add_child(_menu_list)
 	_menu_list.add_child(HSeparator.new())
-	var save := _make_menu_item("Save Universe", func() -> void:
+	var save := _make_menu_item(I18n.key("Save Universe"), func() -> void:
 		EventBus.save_requested.emit())
 	save.name = "menu_save"
 	_menu_list.add_child(save)
-	var shutdown := _make_menu_item("Shut Down Universe...", func() -> void:
+	var shutdown := _make_menu_item(I18n.key("Shut Down Universe..."), func() -> void:
 		EventBus.shutdown_requested.emit())
 	shutdown.name = "menu_shutdown"
 	_menu_list.add_child(shutdown)

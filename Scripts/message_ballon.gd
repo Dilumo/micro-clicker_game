@@ -1,7 +1,7 @@
 extends Control
 
-@export var title: String = "Notification"
-@export var message: String = "Click on the loading popup to continue!"
+@export var title: String = I18n.key("Notification")
+@export var message: String = I18n.key("Click on the loading popup to continue!")
 
 @onready var title_label = $Panel/Ballon/lblTitle
 @onready var message_label = $Panel/Ballon/lblMessage

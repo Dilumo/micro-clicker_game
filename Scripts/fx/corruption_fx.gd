@@ -87,7 +87,7 @@ func glitch(window: Node) -> void:
 
 
 func _scramble_title(window: Node) -> void:
-	var text: String = window.title
+	var text: String = tr(window.title)
 	var swaps := 1 + int(level * text.length() * 0.4)
 	for i in swaps:
 		var at := randi() % maxi(text.length(), 1)
