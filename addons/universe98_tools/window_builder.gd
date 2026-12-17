@@ -60,7 +60,7 @@ static func cascade_rect(parent: Node, size: Vector2) -> Rect2:
 
 
 ## Cria a janela (sem pôr na árvore). opts: title, short_title, icon (Texture2D),
-## content (PackedScene ou nulo), compact_dock ("none"/"side"), size (Vector2), name.
+## content (PackedScene ou nulo), compact_dock ("none"/"side"/"peek"), size (Vector2), name.
 static func build_window(parent: Node, opts: Dictionary) -> Container:
 	var win := Container.new()
 	win.set_script(load(WINDOW_SCRIPT))

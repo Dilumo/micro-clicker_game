@@ -8,6 +8,8 @@
 # - Mesa (largura >= 1000 e altura >= 560): janelas soltas, arrastáveis, barra de tarefas fina.
 # - Compacto (celular): uma janela por vez ocupando a tela, o Boss preso numa faixa
 #   (em cima no retrato, à esquerda deitado), barra de tarefas alta com botões grandes.
+#   Em pé, a janela com compact_dock "peek" (o terminal) fica numa faixa baixa embaixo,
+#   para ver o que está acontecendo sem trocar de janela.
 extends Control
 
 const COMPACT_WIDTH := 1000.0
@@ -17,6 +19,7 @@ const TASKBAR_H_COMPACT := 68
 const STATUS_H := 40
 const DOCK_PORTRAIT_H := 200
 const DOCK_LANDSCAPE_W := 220
+const PEEK_PORTRAIT_H := 150
 const DESIGN_AREA := Vector2(1152, 610)
 
 @export var windows_root: Control
@@ -142,7 +145,7 @@ func _first_window() -> Win98Window:
 	if is_instance_valid(start_window) and start_window in _windows:
 		return start_window
 	for w in _windows:
-		if w.compact_dock == "none" and not w.program:
+		if w.compact_dock != "side" and not _docked(w) and not w.program:
 			return w
 	return _windows[0] if _windows.size() > 0 else null
 
@@ -151,7 +154,7 @@ func _on_window_activated(w: Win98Window) -> void:
 	_active = w
 	for other in _windows:
 		other.set_active(other == w)
-		if compact and other != w and other.compact_dock == "none" and w.compact_dock == "none":
+		if compact and other != w and not _docked(other) and not _docked(w):
 			other.minimize()
 	_refresh_task_buttons()
 	_close_start_menu()
@@ -189,7 +192,7 @@ func _refresh_task_buttons() -> void:
 	for w in _task_buttons:
 		var b: Button = _task_buttons[w]
 		b.set_pressed_no_signal(w == _active and not w.is_minimized)
-		b.visible = not (compact and w.compact_dock != "none") and not (w.program and w.is_minimized)
+		b.visible = not _docked(w) and not (w.program and w.is_minimized)
 	_fit_task_buttons()
 
 
@@ -293,31 +296,47 @@ func _clamp_windows() -> void:
 		w.position.y = clampf(w.position.y, 0, maxf(area.y - Win98Window.TITLE_H, 0))
 
 
+## Presa numa faixa agora (só no modo compacto; "peek" só em pé).
+func _docked(w: Win98Window) -> bool:
+	if not compact:
+		return false
+	return w.compact_dock == "side" or (w.compact_dock == "peek" and portrait)
+
+
 func _layout_compact() -> void:
 	var area := windows_root.size
 	var dock: Win98Window = null
+	var peek: Win98Window = null
 	for w in _windows:
-		if w.compact_dock != "none":
+		if not _docked(w):
+			continue
+		if w.compact_dock == "peek":
+			if peek == null:
+				peek = w
+		elif dock == null:
 			dock = w
-			break
 	var main := Rect2(Vector2.ZERO, area)
+	if peek:
+		main.size.y -= PEEK_PORTRAIT_H
+		peek.place(Rect2(0, main.end.y, area.x, PEEK_PORTRAIT_H))
+		peek.restore()
 	if dock:
 		var dock_rect: Rect2
 		if portrait:
 			dock_rect = Rect2(0, 0, area.x, DOCK_PORTRAIT_H)
-			main = Rect2(0, DOCK_PORTRAIT_H, area.x, area.y - DOCK_PORTRAIT_H)
+			main = Rect2(0, DOCK_PORTRAIT_H, area.x, main.size.y - DOCK_PORTRAIT_H)
 		else:
-			dock_rect = Rect2(0, 0, DOCK_LANDSCAPE_W, area.y)
-			main = Rect2(DOCK_LANDSCAPE_W, 0, area.x - DOCK_LANDSCAPE_W, area.y)
+			dock_rect = Rect2(0, 0, DOCK_LANDSCAPE_W, main.size.y)
+			main = Rect2(DOCK_LANDSCAPE_W, 0, area.x - DOCK_LANDSCAPE_W, main.size.y)
 		dock.place(dock_rect)
 		dock.restore()
 	for w in _windows:
-		if w != dock:
+		if w != dock and w != peek:
 			w.place(main)
 	# Uma janela principal por vez
-	var shown := _active if (_active and _active != dock and not _active.is_minimized) else _first_window()
+	var shown := _active if (_active and not _docked(_active) and not _active.is_minimized) else _first_window()
 	for w in _windows:
-		if w != dock and w != shown:
+		if w != dock and w != peek and w != shown:
 			w.minimize()
 	if shown:
 		shown.activate()

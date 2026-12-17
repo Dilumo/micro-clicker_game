@@ -322,15 +322,6 @@
       "shot": "18_celular_processos"
     },
     {
-      "click": "Desktop/Taskbar/Row/Tasks/task_WinLog"
-    },
-    {
-      "wait": 0.3
-    },
-    {
-      "shot": "19_celular_terminal"
-    },
-    {
       "click": "Desktop/Taskbar/Row/Tasks/task_WinSystem"
     },
     {
@@ -370,6 +361,15 @@
     },
     {
       "shot": "22_celular_deitado"
+    },
+    {
+      "click": "Desktop/Taskbar/Row/Tasks/task_WinLog"
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "22b_celular_deitado_terminal"
     },
     {
       "call": [

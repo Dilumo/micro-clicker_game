@@ -21,8 +21,10 @@ signal minimized_changed(window: Win98Window, is_minimized: bool)
 ## Posição e tamanho na área de trabalho de 1152x648
 @export var desktop_rect := Rect2(20, 20, 400, 300)
 @export var min_window_size := Vector2(180, 110)
-## No modo compacto, fica presa numa faixa ("top" ou "left") em vez de disputar a tela
-@export_enum("none", "side") var compact_dock := "none"
+## No modo compacto, fica presa numa faixa em vez de disputar a tela:
+## "side" sempre (em cima no celular em pé, à esquerda deitado); "peek" só no celular em pé,
+## numa faixa baixa logo acima da barra de tarefas (deitado é uma janela normal)
+@export_enum("none", "side", "peek") var compact_dock := "none"
 ## Programa: começa fechado, abre pelo menu Iniciar, tem botão de fechar e só aparece na
 ## barra de tarefas enquanto aberto
 @export var program := false
