@@ -250,8 +250,12 @@ func set_compact(value: bool) -> void:
 
 
 func place(rect: Rect2) -> void:
-	position = rect.position
-	size = rect.size
+	# Pelos offsets (âncoras no canto): com position e size, um NaN que tenha entrado num
+	# deles contamina o outro e a janela nunca mais volta para a tela
+	offset_left = rect.position.x
+	offset_top = rect.position.y
+	offset_right = rect.end.x
+	offset_bottom = rect.end.y
 
 
 ## Título temporário (usado pela corrupção); vazio volta ao normal.
