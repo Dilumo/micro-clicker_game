@@ -232,6 +232,11 @@ func _layout() -> void:
 	if _taskbar == null:
 		return
 	var s := size
+	# Janela zerada (celular saindo da tela cheia, aba escondida): com stretch "expand" o motor
+	# divide por zero e o tamanho vira NaN. Arrumar as janelas com isso as deixaria presas em
+	# posição NaN para sempre (só o fundo aparece). Espera o próximo tamanho de verdade.
+	if not s.is_finite() or s.x < 1.0 or s.y < 1.0:
+		return
 	compact = s.x < COMPACT_WIDTH or s.y < COMPACT_HEIGHT
 	portrait = s.y > s.x
 	var bar_h := TASKBAR_H_COMPACT if compact else TASKBAR_H
@@ -253,7 +258,7 @@ func _layout() -> void:
 		w.set_compact(compact)
 	if compact:
 		_layout_compact()
-	elif not _laid_out_once or _was_compact:
+	elif not _laid_out_once or _was_compact or _has_broken_window():
 		_layout_desktop()
 	else:
 		_clamp_windows()
@@ -271,6 +276,14 @@ func _layout_desktop() -> void:
 			w.restore()
 	if _active:
 		_active.activate()
+
+
+## Janela com posição ou tamanho inválido (NaN) precisa voltar ao lugar de mesa.
+func _has_broken_window() -> bool:
+	for w in _windows:
+		if not (w.position.is_finite() and w.size.is_finite()):
+			return true
+	return false
 
 
 func _clamp_windows() -> void:

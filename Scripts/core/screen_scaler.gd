@@ -14,12 +14,14 @@ const PORTRAIT := Vector2i(540, 960)
 const SMALL_HEIGHT := 560.0
 
 var _current := Vector2i.ZERO
+var _scale_mode := Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 ## Só web e celular trocam a base; no PC a janela fica sempre na base de mesa
 ## (a escala do Windows faria uma janela de 648 px "parecer" baixa). simulate() liga isto.
 var adaptive := OS.has_feature("web") or OS.has_feature("mobile")
 
 
 func _ready() -> void:
+	_scale_mode = get_tree().root.content_scale_mode
 	get_tree().root.size_changed.connect(_apply)
 	_apply()
 
@@ -27,6 +29,14 @@ func _ready() -> void:
 func _apply() -> void:
 	var win := get_tree().root
 	var px := Vector2(DisplayServer.window_get_size())
+	# Janela zerada (no celular, ao sair da tela cheia o canvas passa por 0x0): com stretch
+	# "expand" o motor divide por zero e espalha NaN pelos Controls. Sem escala até voltar.
+	if px.x < 1.0 or px.y < 1.0:
+		if win.content_scale_mode != Window.CONTENT_SCALE_MODE_DISABLED:
+			win.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+		return
+	if win.content_scale_mode != _scale_mode:
+		win.content_scale_mode = _scale_mode
 	# Na web a escala da tela é o devicePixelRatio do navegador
 	var density := maxf(DisplayServer.screen_get_scale(), 1.0)
 	var logical := px / density
