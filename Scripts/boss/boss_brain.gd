@@ -43,6 +43,8 @@ var _last_click := 0.0
 var _mood_since := -INF
 var _pleased_until := -INF
 var _last_talk := -INF
+var _times_minimized := 0  # Nesta sessão: a partir da 3ª vez ele perde a paciência
+var _last_window_talk := -INF
 
 
 func _ready() -> void:
@@ -70,6 +72,7 @@ func _ready() -> void:
 	add_child(timer)
 	if GameState.clicks > 0:
 		_event("event_welcome_back", true)
+	_watch_window.call_deferred()
 	_evaluate()
 
 
@@ -145,7 +148,9 @@ func set_mood(new_mood: String) -> void:
 	mood = new_mood
 	_mood_since = _now()
 	EventBus.boss_mood_changed.emit(mood, previous)
-	if not previous.is_empty():
+	if previous == "sleeping" and not seen_events.has("event_first_wake"):
+		_event("event_first_wake")  # "Funcionário novo!": só na primeira vez que acorda
+	elif not previous.is_empty():
 		say(mood)
 
 
@@ -158,6 +163,27 @@ func _on_demand_finished(_id: String, success: bool) -> void:
 		fail_streak += 1
 	_mood_since = -INF  # Reação imediata
 	_evaluate()
+
+
+## Reclama quando a janela onde ele está é minimizada (e comenta quando volta). Procura a
+## janela subindo pelos pais; fora de uma janela, não faz nada.
+func _watch_window() -> void:
+	var node := get_parent()
+	while node and not node.has_signal("minimized_changed"):
+		node = node.get_parent()
+	if node:
+		node.minimized_changed.connect(_on_window_minimized)
+
+
+func _on_window_minimized(_window: Node, minimized: bool) -> void:
+	if _now() - _last_window_talk < 3.0:
+		return  # Minimizar e restaurar sem parar não vira metralhadora de falas
+	_last_window_talk = _now()
+	if minimized:
+		_times_minimized += 1
+		say("event_minimized_again" if _times_minimized >= 3 else "event_minimized", true)
+	else:
+		say("event_restored", true)
 
 
 ## Fala de "primeira vez" (uma vez por save) ou, com always, toda vez.

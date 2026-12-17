@@ -299,7 +299,11 @@ msgid "What does this button do? Oh right. Everything."
 msgstr ""
 
 #: res://Data/boss/lines.tres
-msgid "A new employee! Don't worry, the first billion years are the hardest."
+msgid "Still here? Most things don't last this long. Stars, for example."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "I wonder what you'd do if you stopped. Don't find out."
 msgstr ""
 
 #: res://Data/boss/lines.tres
@@ -512,6 +516,50 @@ msgstr ""
 
 #: res://Data/boss/lines.tres
 msgid "Formatted. The past is gone. The bills are not."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "A new employee! Don't worry, the first billion years are the hardest."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "Minimizing me? Cute. I live in the taskbar now. Rent-free."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "Out of sight is not out of payroll."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "You can minimize the window. You can't minimize me."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "I'm still watching. Through the taskbar. It's a very small hole."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "Again? Every minimize is logged. Every. Single. One."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "Keep hiding me and I'll start hiding your /bars."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "HR has been notified. I am HR."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "There you are. Did you miss me? Don't answer, I know."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "Back to full size. Like my ego."
+msgstr ""
+
+#: res://Data/boss/lines.tres
+msgid "Restored. Let's pretend that never happened. I won't."
 msgstr ""
 
 #: res://Data/kernel/kernel_upgrades.tres

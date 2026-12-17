@@ -1,5 +1,5 @@
 {
-  "descricao": "Boss vivo: liga o jogo (save de teste isolado), passa pelos 6 humores do olho (set_mood), cumpre a exigência de cliques (bônus no GameState), falha a de silêncio (barra principal travada e destrava), fecha o erro falso a tempo, falha mais duas e confere o humor furioso, e mostra o erro falso no celular em pé. Atualize quando o Boss mudar.",
+  "descricao": "Boss vivo: liga o jogo (save de teste isolado), passa pelos 6 humores do olho (set_mood), cumpre a exigência de cliques (bônus no GameState), falha a de silêncio (barra principal travada e destrava), fecha o erro falso a tempo, falha mais duas e confere o humor furioso, e mostra o erro falso no celular em pé. Atualize quando o Boss mudar. Minimizar e restaurar a janela do Boss: reclama, perde a paciência na 3ª vez e não dispara em rajada.",
   "steps": [
     {
       "delete": "user://teste_save.json"
@@ -440,6 +440,112 @@
         [
           true
         ]
+      ]
+    },
+    {
+      "set": [
+        "/root/Language",
+        "persist",
+        false
+      ]
+    },
+    {
+      "call": [
+        "/root/Language",
+        "set_language",
+        [
+          "en"
+        ]
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss",
+        "minimize"
+      ]
+    },
+    {
+      "wait": 3.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss",
+        "activate"
+      ]
+    },
+    {
+      "wait": 3.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss",
+        "minimize"
+      ]
+    },
+    {
+      "wait": 3.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss",
+        "activate"
+      ]
+    },
+    {
+      "wait": 3.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss",
+        "minimize"
+      ]
+    },
+    {
+      "wait": 3.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss",
+        "activate"
+      ]
+    },
+    {
+      "wait": 3.3
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss",
+        "minimize"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss",
+        "activate"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss",
+        "minimize"
+      ]
+    },
+    {
+      "call": [
+        "Desktop/Windows/WinBoss",
+        "activate"
+      ]
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "30_boss_minimizado"
+    },
+    {
+      "probe": "/root/NotificationSystem",
+      "props": [
+        "history"
       ]
     },
     {

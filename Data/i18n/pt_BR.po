@@ -300,8 +300,12 @@ msgid "What does this button do? Oh right. Everything."
 msgstr "O que esse botão faz? Ah, é. Tudo."
 
 #: res://Data/boss/lines.tres
-msgid "A new employee! Don't worry, the first billion years are the hardest."
-msgstr "Funcionário novo! Calma, o primeiro bilhão de anos é o mais difícil."
+msgid "Still here? Most things don't last this long. Stars, for example."
+msgstr "Ainda aqui? A maioria das coisas não dura tanto. Estrelas, por exemplo."
+
+#: res://Data/boss/lines.tres
+msgid "I wonder what you'd do if you stopped. Don't find out."
+msgstr "Fico pensando no que você faria se parasse. Não descubra."
 
 #: res://Data/boss/lines.tres
 msgid "Yes. YES. That's the rhythm of a healthy universe."
@@ -514,6 +518,50 @@ msgstr "Um universo novinho! Mas o mesmo você. O mesmo eu."
 #: res://Data/boss/lines.tres
 msgid "Formatted. The past is gone. The bills are not."
 msgstr "Formatado. O passado se foi. Os boletos, não."
+
+#: res://Data/boss/lines.tres
+msgid "A new employee! Don't worry, the first billion years are the hardest."
+msgstr "Funcionário novo! Calma, o primeiro bilhão de anos é o mais difícil."
+
+#: res://Data/boss/lines.tres
+msgid "Minimizing me? Cute. I live in the taskbar now. Rent-free."
+msgstr "Me minimizando? Que fofo. Agora eu moro na barra de tarefas. Sem pagar aluguel."
+
+#: res://Data/boss/lines.tres
+msgid "Out of sight is not out of payroll."
+msgstr "Longe dos olhos não é longe da folha de pagamento."
+
+#: res://Data/boss/lines.tres
+msgid "You can minimize the window. You can't minimize me."
+msgstr "Você pode minimizar a janela. A mim, não."
+
+#: res://Data/boss/lines.tres
+msgid "I'm still watching. Through the taskbar. It's a very small hole."
+msgstr "Continuo de olho. Pela barra de tarefas. É um buraco bem pequeno."
+
+#: res://Data/boss/lines.tres
+msgid "Again? Every minimize is logged. Every. Single. One."
+msgstr "De novo? Cada minimizada fica registrada. Cada. Uma."
+
+#: res://Data/boss/lines.tres
+msgid "Keep hiding me and I'll start hiding your /bars."
+msgstr "Continue me escondendo e eu começo a esconder suas /bars."
+
+#: res://Data/boss/lines.tres
+msgid "HR has been notified. I am HR."
+msgstr "O RH foi avisado. Eu sou o RH."
+
+#: res://Data/boss/lines.tres
+msgid "There you are. Did you miss me? Don't answer, I know."
+msgstr "Aí está você. Sentiu minha falta? Não responde, eu sei."
+
+#: res://Data/boss/lines.tres
+msgid "Back to full size. Like my ego."
+msgstr "De volta ao tamanho original. Igual ao meu ego."
+
+#: res://Data/boss/lines.tres
+msgid "Restored. Let's pretend that never happened. I won't."
+msgstr "Restaurado. Vamos fingir que isso não aconteceu. Eu não vou."
 
 #: res://Data/kernel/kernel_upgrades.tres
 msgid "Ghost Hand"
