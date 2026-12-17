@@ -7,7 +7,9 @@
 #
 # Formato: { "version": 2, "saved_at": "...", "sections": { "<chave>": {...} } }
 # Saves antigos (v1, sem "version") são do global.gd e vão inteiros para a seção "game_state".
-# Na web, user:// fica no IndexedDB do navegador.
+# Na web, user:// fica no IndexedDB do navegador, que o motor sincroniza só no quadro seguinte.
+# Quem fecha a aba ou troca de app no celular perde esse quadro, então na web o save também vai
+# para o localStorage (gravação na hora) e o load usa a cópia mais nova das duas.
 extends Node
 
 const VERSION := 2
@@ -15,10 +17,12 @@ const LEGACY_SECTION := "game_state"
 
 var save_file_path: String = "user://save_data.json"
 ## Intervalo do autosave, em segundos. Só começa depois que o gameplay abre.
-var autosave_interval: float = 120.0
+var autosave_interval: float = 30.0
 
 var _timer: Timer
 var _pending_sections: Dictionary = {}  # seções carregadas antes do módulo existir
+var _web := OS.has_feature("web")
+var _page_hidden_cb: JavaScriptObject  # referência viva do callback JS (senão o motor o solta)
 
 
 func _ready() -> void:
@@ -29,6 +33,8 @@ func _ready() -> void:
 	add_child(_timer)
 	EventBus.gameplay_started.connect(_on_gameplay_started)
 	EventBus.save_requested.connect(save_game)
+	if _web:
+		_listen_page_hidden()
 
 
 func _notification(what: int) -> void:
@@ -42,10 +48,26 @@ func _notification(what: int) -> void:
 func _on_gameplay_started() -> void:
 	if _timer.is_stopped():
 		_timer.start(autosave_interval)
+		# Já grava ao abrir: quem sai antes do primeiro autosave não volta para a intro
+		save_game.call_deferred(true)
+
+
+## Na web, aba escondida ou página fechando (o navegador não avisa o motor a tempo): salva já.
+func _listen_page_hidden() -> void:
+	var document := JavaScriptBridge.get_interface("document")
+	var window := JavaScriptBridge.get_interface("window")
+	if document == null or window == null:
+		return
+	_page_hidden_cb = JavaScriptBridge.create_callback(func(args: Array) -> void:
+		var leaving := args.size() > 0 and str(args[0].type) == "pagehide"
+		if (leaving or str(document.visibilityState) == "hidden") and not _timer.is_stopped():
+			save_game(true))
+	document.addEventListener("visibilitychange", _page_hidden_cb)
+	window.addEventListener("pagehide", _page_hidden_cb)
 
 
 func has_save() -> bool:
-	return FileAccess.file_exists(save_file_path)
+	return FileAccess.file_exists(save_file_path) or not _web_read().is_empty()
 
 
 func save_game(silent: bool = false) -> bool:
@@ -61,15 +83,19 @@ func save_game(silent: bool = false) -> bool:
 	var data := {
 		"version": VERSION,
 		"saved_at": Time.get_datetime_string_from_system(),
+		"saved_unix": Time.get_unix_time_from_system(),
 		"sections": sections,
 	}
+	var text := JSON.stringify(data)
+	var web_ok := _web_write(text)
 	var file := FileAccess.open(save_file_path, FileAccess.WRITE)
 	var time := Time.get_time_string_from_system().left(5)
-	if file == null:
+	if file == null and not web_ok:
 		EventBus.notify.emit("System", tr("Error saving the universe at %s") % time, "error")
 		return false
-	file.store_string(JSON.stringify(data))
-	file.close()
+	if file:
+		file.store_string(text)
+		file.close()
 	if not silent:
 		EventBus.notify.emit("System", tr("Universe saved at %s") % time, "system")
 	EventBus.game_saved.emit()
@@ -79,8 +105,8 @@ func save_game(silent: bool = false) -> bool:
 func load_game() -> bool:
 	if not has_save():
 		return false
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(save_file_path))
-	if typeof(parsed) != TYPE_DICTIONARY:
+	var parsed = _newest(_parse(FileAccess.get_file_as_string(save_file_path)), _parse(_web_read()))
+	if parsed == null:
 		EventBus.notify.emit("System", tr("Save file is corrupted"), "error")
 		return false
 	var sections: Dictionary
@@ -109,8 +135,57 @@ func peek_section(key: String) -> Dictionary:
 
 func delete_save() -> void:
 	_pending_sections = {}
-	if has_save():
+	if FileAccess.file_exists(save_file_path):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_file_path))
+	_web_storage_call("removeItem")
+
+
+func _parse(text: String) -> Variant:
+	if text.is_empty():
+		return null
+	var parsed = JSON.parse_string(text)
+	return parsed if typeof(parsed) == TYPE_DICTIONARY else null
+
+
+## O save mais novo entre o arquivo e a cópia da web (o que existir, se só um existir).
+func _newest(a: Variant, b: Variant) -> Variant:
+	if a == null:
+		return b
+	if b == null:
+		return a
+	return b if float(b.get("saved_unix", 0)) > float(a.get("saved_unix", 0)) else a
+
+
+# ---------------------------------------------------------------- cópia no localStorage (web)
+
+func _web_key() -> String:
+	return "micro-clicker:" + save_file_path
+
+
+func _web_write(text: String) -> bool:
+	return _web_storage_call("setItem", text) != null
+
+
+func _web_read() -> String:
+	var value = _web_storage_call("getItem")
+	return value if value is String else ""
+
+
+## Chama o localStorage protegido (modo privado ou cookies bloqueados podem negar acesso).
+## Devolve null se falhar.
+func _web_storage_call(method: String, value: String = "") -> Variant:
+	if not _web:
+		return null
+	var js := "(function(){try{var s=window.localStorage;%s}catch(e){return null}})()"
+	var key := JSON.stringify(_web_key())
+	match method:
+		"setItem":
+			return JavaScriptBridge.eval(js % ("s.setItem(%s,%s);return true" % [key, JSON.stringify(value)]))
+		"getItem":
+			return JavaScriptBridge.eval(js % ("return s.getItem(%s)" % key))
+		"removeItem":
+			return JavaScriptBridge.eval(js % ("s.removeItem(%s);return true" % key))
+	return null
 
 
 func _find_saveable(key: String) -> Node:
