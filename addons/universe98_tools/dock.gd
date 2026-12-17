@@ -69,6 +69,7 @@ func _build_window_tab() -> Control:
 	_dock_option = OptionButton.new()
 	_dock_option.add_item("Janela normal (uma por vez)")
 	_dock_option.add_item("Presa na faixa (como o Boss)")
+	_dock_option.add_item("Faixa embaixo no celular em pé (como o terminal)")
 	box.add_child(_dock_option)
 
 	box.add_child(_label("Tamanho na mesa (1152x648)"))
@@ -103,7 +104,7 @@ func _on_create_window() -> void:
 	var opts := {
 		"title": _title.text.strip_edges(),
 		"short_title": _short.text.strip_edges(),
-		"compact_dock": "side" if _dock_option.selected == 1 else "none",
+		"compact_dock": ["none", "side", "peek"][_dock_option.selected],
 		"size": Vector2(_width.value, _height.value),
 	}
 	if ResourceLoader.exists(_icon_path.text):

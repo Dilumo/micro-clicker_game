@@ -87,6 +87,7 @@ title = "C:\\UNIVERSE\\COMMAND.COM"
 icon = ExtResource("16_ierr")
 short_title = "Terminal"
 desktop_rect = Rect2(10, 240, 340, 362)
+compact_dock = "peek"
 
 [node name="Log_popup" parent="Desktop/Windows/WinLog" instance=ExtResource("3_gtyio")]
 layout_mode = 2
